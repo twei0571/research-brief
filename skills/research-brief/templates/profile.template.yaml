@@ -1,4 +1,4 @@
-# Weekly Research Brief profile (schema_version 1)
+# Research Brief profile (schema_version 1)
 # Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
 # Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
 schema_version: 1
@@ -14,7 +14,7 @@ reader:
     This is what every item is judged against.
   identity:                         # optional; enables "new papers citing your work"
     orcid: ""                       # 0000-0000-0000-0000
-    openalex_author_id: ""          # A5xxxxxxxxx
+    openalex_author_id: ""          # A5xxxxxxxxx; several: ["A5...", "A5..."]
     google_scholar_url: ""
     homepage: ""
     works: []                       # DOIs of your own papers; used for citation tracking when
@@ -103,7 +103,7 @@ policy:
 #   search_terms: []                # e.g. ["hydrology postdoc"]
 
 brief:
-  title: "Weekly Research Brief"
+  title: "Research Brief"
   # window: previous_week           # optional; when not set it follows schedule.cadence (daily ->
                                     # last_n_days with days: 1, weekly -> previous_week, biweekly ->
                                     # previous_two_weeks, monthly -> previous_month). Set it only to

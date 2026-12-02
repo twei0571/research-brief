@@ -1,4 +1,4 @@
-# Weekly Research Brief profile (schema_version 1)
+# Research Brief profile (schema_version 1)
 # Example profile: a PhD student in natural language processing who studies factual accuracy and hallucination in large language models (fictional reader).
 # Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar).
 # Its first brief is in examples/briefs/nlp-llm-factuality/. Copy it to ~/.research-brief/profile.yaml to try it.

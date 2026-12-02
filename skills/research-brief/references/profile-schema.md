@@ -21,10 +21,11 @@ A commented starting point is [../templates/profile.template.yaml](../templates/
 | `reader.role`, `reader.field`, `reader.country` | Used to judge relevance and funding eligibility | empty |
 | `reader.language` | Language the brief is written in (`en`, `zh-CN`, `es`, …); titles stay as published | `en` |
 | `reader.summary` | 2–5 sentences describing the research; the main yardstick for relevance | required in practice |
-| `reader.identity.orcid` / `.openalex_author_id` | Enables "new papers citing your work" | empty |
+| `reader.identity.orcid` / `.openalex_author_id` | Enables "new papers citing your work". `openalex_author_id` may hold several ids (a list, or separated by commas) when OpenAlex splits the reader into more than one record | empty |
 | `reader.identity.works` | DOIs of the reader's own papers; citation tracking uses them when OpenAlex has no author record | empty |
 | `reader.identity.google_scholar_url` / `.homepage` | Kept for reference and for re-running setup | empty |
 | `audience.type` | `individual` or `team` | `individual` |
+| `audience.team_name` | Name of the team; in a team brief it takes the place of `reader.name` in the greeting line | empty |
 | `audience.members[]` | `name`, `focus`, `keywords` for each team member; items get a "For:" line | none |
 | `topics.core[]` | `name` + `keywords`; weight 3 in screening | required |
 | `topics.adjacent[]` | `name` + `keywords`; weight 1 | none |
@@ -44,7 +45,7 @@ A commented starting point is [../templates/profile.template.yaml](../templates/
 | `opportunities.kinds` | Any of `fellowships`, `internships`, `jobs`, `awards`, `summer_schools` | all five |
 | `opportunities.sources[]` | `name`, `url`: official pages checked every run | none |
 | `opportunities.search_terms` | Web search phrases, for example "hydrology postdoc" | none |
-| `brief.title` | Title and subject prefix | `Weekly Research Brief` |
+| `brief.title` | Title and subject prefix | `Research Brief` |
 | `brief.window` | `previous_week`, `previous_two_weeks`, `previous_month`, `last_n_days` (with `brief.days`). When not set it follows `schedule.cadence`; an explicit value wins | from the cadence (`previous_week`) |
 | `brief.week_starts` | First day of the week for the window | `monday` |
 | `brief.timezone` | Shown in the header | `America/New_York` |
@@ -57,7 +58,7 @@ A commented starting point is [../templates/profile.template.yaml](../templates/
 | `delivery.body` | `full` (whole brief in the body) or `glance` (short body, full brief attached) | `full` |
 | `delivery.attach_references` | `true`: attach `references.ris` and `references.bib` | `false` |
 | `delivery.webhook.kind` | `slack`, `discord`, `teams`, `feishu`, `wecom` or `generic` | `generic` |
-| `delivery.to` | Recipient addresses; setup proposes the email of the reader's AI account (when the agent knows it) and writes it only after the reader confirms it | empty (→ file) |
+| `delivery.to` | Recipient addresses; setup proposes the email of the reader's AI account (when the agent knows it) and writes it only after the reader confirms it. `send_email.py` sends to no other address | empty (`gmail` and `smtp` need at least one) |
 | `delivery.subject` | Template with `{title}`, `{start}`, `{end}` | `{title} \| {start} to {end}` |
 | `delivery.format` | `html` (with plain-text alternative) or `text` | `html` |
 | `schedule.cadence` | `daily`, `weekly`, `biweekly` or `monthly`; used to create the scheduled task and to set the window | `weekly` |

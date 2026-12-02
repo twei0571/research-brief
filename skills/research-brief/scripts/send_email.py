@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Send a rendered brief by SMTP as multipart/alternative (plain text + HTML).
+"""Send a rendered brief by SMTP as multipart/alternative (plain text + HTML), or as plain text.
 
 Settings come from environment variables (WRB_SMTP_HOST, WRB_SMTP_PORT, WRB_SMTP_USER,
 WRB_SMTP_PASSWORD, WRB_SMTP_FROM, WRB_SMTP_SECURITY) or from the `smtp:` block of
 <workspace>/secrets.yaml; an environment variable wins over the file, key by key.
-The password is never printed.
+The password is never printed. The script sends only files from a run folder
+(<workspace>/runs/...) and only to addresses listed in `delivery.to` of the profile.
 """
 from __future__ import annotations
 
@@ -62,10 +63,13 @@ accounts may have app passwords turned off; use your agent's email connector (if
 delivery instead. Keep secrets.yaml private; it lives in the workspace, never
 in the skill folder.
 
+Safety: --html, --text and --attach must be files inside <workspace>/runs/, and every
+--to address must be listed in delivery.to of <workspace>/profile.yaml.
+
 Example:
   python send_email.py --html runs/2026-11-23_2026-11-29/brief.html \\
       --text runs/2026-11-23_2026-11-29/brief.txt \\
-      --subject "Weekly Research Brief | 2026-11-23 to 2026-11-29" \\
+      --subject "Research Brief | 2026-11-23 to 2026-11-29" \\
       --to you@example.edu --dry-run
 """
 
@@ -165,7 +169,20 @@ def load_attachments(values: list[str] | None) -> list[tuple[Path, str, str]]:
     return found
 
 
-def build_message(subject: str, sender: str, recipients: list[str], text: str, html_body: str,
+def allowed_recipients(workspace: Path) -> set[str]:
+    """Lower-cased addresses in delivery.to of the profile (a list or a comma-separated string)."""
+    raw = wc.get_path(wc.load_profile(workspace), "delivery.to")
+    values = raw if isinstance(raw, list) else [raw] if isinstance(raw, str) else []
+    allowed: set[str] = set()
+    for value in values:
+        for part in re.split(r"[,;]", str(value or "")):
+            address = parseaddr(part)[1].strip().lower()
+            if address:
+                allowed.add(address)
+    return allowed
+
+
+def build_message(subject: str, sender: str, recipients: list[str], text: str, html_body: str | None,
                   attachments: list[tuple[Path, str, str]] | None = None) -> EmailMessage:
     msg = EmailMessage()
     msg["Subject"] = subject
@@ -175,7 +192,8 @@ def build_message(subject: str, sender: str, recipients: list[str], text: str, h
     domain = parseaddr(sender)[1].rpartition("@")[2] or None
     msg["Message-ID"] = make_msgid(domain=domain)
     msg.set_content(text)
-    msg.add_alternative(html_body, subtype="html")
+    if html_body is not None:
+        msg.add_alternative(html_body, subtype="html")
     for path, maintype, subtype in attachments or []:
         try:
             data = path.read_bytes()
@@ -247,12 +265,18 @@ def read_text_file(path_value: str, label: str) -> str:
 def run(args: argparse.Namespace) -> int:
     workspace = wc.workspace_dir(args.workspace)
     recipients = parse_recipients(args.to)
+    allowed = allowed_recipients(workspace)
+    outside = [r for r in recipients if r.lower() not in allowed]
+    if outside:
+        raise wc.ConfigError(f"Not in delivery.to of {wc.profile_path(workspace)}: {', '.join(outside)}. "
+                             "send_email.py sends only to the addresses listed there; add an address only "
+                             "after the reader confirms it.")
     subject = " ".join(args.subject.split())
     if not subject:
         raise wc.ConfigError("--subject must not be empty")
-    html_body = read_text_file(args.html, "HTML")
-    text_body = read_text_file(args.text, "Text")
-    attachments = load_attachments(args.attach)
+    html_body = read_text_file(str(wc.run_file(workspace, args.html, "--html")), "HTML") if args.html else None
+    text_body = read_text_file(str(wc.run_file(workspace, args.text, "--text")), "Text")
+    attachments = load_attachments([str(wc.run_file(workspace, v, "--attach")) for v in args.attach or []])
     settings, problems = load_settings(workspace)
     msg = build_message(subject, settings["from"] or "unset@invalid.example", recipients, text_body, html_body,
                         attachments)
@@ -267,8 +291,8 @@ def run(args: argparse.Namespace) -> int:
         print(f"  From:    {settings['from'] or '(not set)'}")
         print(f"  SMTP:    {settings['host'] or '(host not set)'}:{settings['port']} "
               f"({settings['security']}), {login}")
-        print(f"  Sizes:   text {len(text_body.encode('utf-8')):,} bytes · HTML "
-              f"{len(html_body.encode('utf-8')):,} bytes · message {size:,} bytes")
+        html_size = f" · HTML {len(html_body.encode('utf-8')):,} bytes" if html_body is not None else " (no HTML)"
+        print(f"  Sizes:   text {len(text_body.encode('utf-8')):,} bytes{html_size} · message {size:,} bytes")
         for path, maintype, subtype in attachments:
             print(f"  Attach:  {path.name} ({maintype}/{subtype}, {path.stat().st_size:,} bytes)")
         if problems:
@@ -304,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=EPILOG,
     )
-    parser.add_argument("--html", required=True, help="HTML version (brief.html)")
+    parser.add_argument("--html", help="HTML version (brief.html); leave it out to send plain text only")
     parser.add_argument("--text", required=True, help="Plain-text version (brief.txt)")
     parser.add_argument("--subject", required=True, help="Subject line")
     parser.add_argument("--to", required=True, action="append",

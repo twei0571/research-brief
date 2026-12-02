@@ -26,7 +26,9 @@ caches or archives. Use the bibliographic record and say so in the summary.
 
 ## Facts
 
-- Titles exactly as published, including capitalization and special characters.
+- Titles exactly as published, including capitalization and special characters. In
+  `brief.md`, put a backslash before any `[`, `]`, `<` or `>` in copied text (titles, names,
+  quotes) so it stays plain text; the renderer and the ledger remove the backslash.
 - Every name, number, date, deadline and amount must appear on the source you opened. If it
   does not, write "not stated". Never estimate, round up, or fill in a "typical" value.
 - Summaries describe what the source says. Do not add claims about importance that the source
@@ -61,8 +63,11 @@ caches or archives. Use the bibliographic record and say so in the summary.
 ## No repeats
 
 - Skip items with `previously_reported: true` in the script outputs.
-- For items found by web search (conferences, funding, policy, watch pages), check
-  `ledger.py seen --url <url> --title "<title>"` before writing them in.
+- For items found by web search (conferences, funding, policy, watch pages), check them
+  before writing them in: list their URLs and titles in `R/seen.json`
+  (`{"url": ["https://…"], "title": ["…"]}`) with your file tool and run
+  `python "S/scripts/ledger.py" seen --workspace W --from-file "R/seen.json"`. Titles copied
+  from pages never go onto the command line.
 - A reminder about a deadline that was announced in an earlier brief is not a repeat; it is
   labeled "Reminder".
 

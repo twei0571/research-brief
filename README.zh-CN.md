@@ -139,13 +139,14 @@ GitHub Copilot、Cursor 等支持 skill 的 AI 工具（见[适用的 AI 工具]
 
 ```bash
 PROMPT="Use the research-brief skill to compile and deliver this week's brief. This is an unattended run: do not ask questions."
-claude -p "$PROMPT" --allowedTools "Bash(python *),WebSearch,WebFetch,Read,Write"
+claude -p "$PROMPT" --allowedTools "Bash(python *scripts/*.py*),WebSearch,WebFetch,Read,Write"
 codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true -c web_search=live "$PROMPT"
-gemini -p "$PROMPT" --approval-mode=yolo
+gemini -p "$PROMPT"    # with a policy file that allows python and the web tools
 copilot -p "$PROMPT" -s --allow-tool='shell(python:*)' --allow-url=<host> --no-ask-user
 ```
 
-Copilot 需要为「环境要求」里的每个域名各加一个 `--allow-url`。本 skill 遵循
+Copilot 需要为「环境要求」里的每个域名各加一个 `--allow-url`。Gemini CLI 的 policy 文件见
+[scheduling.md](skills/research-brief/references/scheduling.md)；不要用 `--approval-mode=yolo`，它会放行所有工具调用，而运行时读取的网页是陌生人写的。本 skill 遵循
 [Agent Skills 规范](https://agentskills.io/specification)，各家官方文档见表中链接。
 
 ### 安装

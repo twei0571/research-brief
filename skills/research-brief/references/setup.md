@@ -74,7 +74,8 @@ a homepage or the DOIs of their papers.
 If `footprint.json` reports `status: "ambiguous"`, show the candidates (name, institution,
 number of works, top topics) and ask the reader which one is theirs, or whether several are.
 OpenAlex sometimes splits one person into several records; pass them together
-(`--openalex-author A1,A2`) to merge them. Never pick for the reader. With `not_found`, ask
+(`--openalex-author A1,A2`) to merge them, and write all of them in
+`reader.identity.openalex_author_id` (a list, or separated by commas). Never pick for the reader. With `not_found`, ask
 for an ORCID or a homepage, or draft from the reader's own description.
 
 Read `footprint.md` together with what the reader wrote. Their own words take priority over
@@ -91,7 +92,7 @@ Draft, then show it compactly in one message and ask the reader to correct it:
   - Prefer specific phrases ("wildfire smoke exposure") over single generic words
     ("water", "energy"), which flood the screening list.
   - Include spelling variants and abbreviations (modeling / modelling, LCA / life cycle
-    flow analysis).
+    assessment).
   - Put methods the reader uses (a model name, a technique) in a core topic of their own.
     Each core topic also runs one discovery search across all of OpenAlex, so tie method
     phrases to the field ("methane inversion" rather than "inverse modeling") and put generic

@@ -1,6 +1,6 @@
 # Sample brief: energy and environment (oil and gas methane)
 
-A real brief, compiled on 2026-12-02 (UTC) by the skill in Claude Code for a fictional PhD
+A real brief, compiled on 2026-12-01 (US Eastern time) by the skill in Claude Code for a fictional PhD
 student who studies methane emissions from oil and gas, for the week of Monday 2026-11-23 to
 Sunday 2026-11-29.
 

@@ -203,6 +203,29 @@ def _keywords(r: Report, parent: Any, key: str, path: str) -> list[str]:
 # Sections
 # ---------------------------------------------------------------------------
 
+def _author_ids(r: Report, raw: Any, path: str) -> list[str]:
+    """OpenAlex author ids: one id, or several (a YAML list, or separated by commas) when OpenAlex
+    has split the reader into more than one author record."""
+    if raw is None or raw == "":
+        return []
+    if isinstance(raw, list):
+        values = [str(v).strip() for v in raw if v is not None and str(v).strip()]
+    elif isinstance(raw, (str, int)):
+        values = [v for v in re.split(r"[,\s|]+", str(raw)) if v]
+    else:
+        r.error(path, "wrong_type", f"must be an OpenAlex author id or a list of them, got {_kind(raw)}")
+        return []
+    ids = []
+    for value in values:
+        if OPENALEX_AUTHOR.match(value):
+            ids.append(value)
+        else:
+            r.error(path, "bad_openalex_author_id",
+                    f"{value!r} is not an OpenAlex author id; write A followed by digits, e.g. A5023888391, "
+                    "without https://openalex.org/ (several ids: a list, or separated by commas)")
+    return ids
+
+
 def _check_reader(r: Report, profile: dict) -> tuple[bool, bool]:
     """Checks reader.identity; returns (an ORCID or OpenAlex author id is set, valid works DOIs are set)."""
     reader = _mapping(r, profile, "reader", "reader")
@@ -215,11 +238,8 @@ def _check_reader(r: Report, profile: dict) -> tuple[bool, bool]:
                     "without https://orcid.org/")
         elif not orcid_checksum_ok(orcid):
             r.warn("reader.identity.orcid", "orcid_checksum", f"{orcid} fails the ORCID check digit; probably a typo")
-    author = _text(identity, "openalex_author_id")
-    if author and not OPENALEX_AUTHOR.match(author):
-        r.error("reader.identity.openalex_author_id", "bad_openalex_author_id",
-                f"{author!r} is not an OpenAlex author id; write A followed by digits, e.g. A5023888391, "
-                "without https://openalex.org/")
+    authors = _author_ids(r, identity.get("openalex_author_id") if isinstance(identity, dict) else None,
+                          "reader.identity.openalex_author_id")
     for key in ("google_scholar_url", "homepage"):
         _url(r, identity, key, f"reader.identity.{key}")
     works = 0
@@ -230,7 +250,7 @@ def _check_reader(r: Report, profile: dict) -> tuple[bool, bool]:
                     f"{doi!r} is not a DOI; write it like 10.1029/2026GL000001")
         else:
             works += 1
-    return bool(orcid or author), works > 0
+    return bool(orcid or authors), works > 0
 
 
 def _check_audience(r: Report, profile: dict) -> int:
@@ -375,12 +395,17 @@ def _check_people(r: Report, profile: dict, has_identity: bool, has_works: bool)
             r.error(path, "wrong_type", f"each author must be a mapping with name and openalex_author_id, got {_kind(author)}")
             continue
         author_id = _text(author, "openalex_author_id")
+        author_orcid = _text(author, "orcid")
         name = _text(author, "name") or f"author {i}"
-        if not author_id:
+        if author_orcid and not ORCID.match(author_orcid):
+            r.error(f"{path}.orcid", "bad_orcid",
+                    f"{author_orcid!r} is not an ORCID iD; write the 16-digit form, e.g. 0000-0002-1825-0097, "
+                    "without https://orcid.org/")
+        if not author_id and not author_orcid:
             r.warn(f"{path}.openalex_author_id", "follow_author_without_id",
-                   f"{name} has no OpenAlex author id and cannot be followed "
-                   "(find it with research_footprint.py --name)")
-        elif not OPENALEX_AUTHOR.match(author_id):
+                   f"{name} has no OpenAlex author id or ORCID and cannot be followed "
+                   "(find the id with research_footprint.py --name)")
+        elif author_id and not OPENALEX_AUTHOR.match(author_id):
             r.error(f"{path}.openalex_author_id", "bad_openalex_author_id",
                     f"{author_id!r} is not an OpenAlex author id; write A followed by digits, e.g. A5023888391")
 

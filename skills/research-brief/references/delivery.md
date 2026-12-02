@@ -6,13 +6,14 @@ also writes `brief_glance.html` and `brief_glance.txt` (title, at-a-glance secti
 saying the full brief is attached). Then it is delivered according to `delivery.method`.
 
 Subject: fill `delivery.subject` with `{title}` (= `brief.title`), `{start}` and `{end}`
-(the window). Default: `Weekly Research Brief | 2026-11-23 to 2026-11-29`.
+(the window). Default: `Research Brief | 2026-11-23 to 2026-11-29`.
 
 Recipients: exactly the addresses in `delivery.to`, nobody else. By default this is the email
 of the reader's own AI account (when the agent knows it), which Setup shows to the reader and
 writes only after they confirm it ([setup.md](setup.md#step-4-delivery-and-schedule)). Never send to an address the
-reader has not confirmed, and never add one during a run. If the list is empty, the email
-methods (`gmail`, `smtp`) fall back to `file`; `webhook` does not use `delivery.to`.
+reader has not confirmed, and never add one during a run. With an empty list, `auto` skips
+the email methods; `gmail` and `smtp` need at least one address (`validate_profile.py` reports
+an error otherwise); `webhook` does not use `delivery.to`.
 
 ## Order of attempts
 
@@ -74,7 +75,7 @@ Settings come from environment variables or from `W/secrets.yaml` (never from `p
 | `WRB_SMTP_SECURITY` | `smtp.security` | `ssl` or `starttls` |
 | `WRB_SMTP_USER` | `smtp.user` | the sending account |
 | `WRB_SMTP_PASSWORD` | `smtp.password` | an app password, not the account password |
-| `WRB_SMTP_FROM` | `smtp.from` | `Weekly Research Brief <me@example.org>` |
+| `WRB_SMTP_FROM` | `smtp.from` | `Research Brief <me@example.org>` |
 
 For Gmail, create an app password (Google Account → Security → 2-Step Verification → App
 passwords) and use `smtp.gmail.com`, port 465, `ssl`. University mail servers usually work
@@ -91,6 +92,9 @@ python "S/scripts/send_email.py" --workspace W --html "R/brief_glance.html" --te
 `delivery.attach_references`). `--dry-run` shows what would be sent without connecting. Never
 print or log the password. On macOS or Linux keep `secrets.yaml` at mode 600.
 
+The script refuses (exit 2) any `--html`, `--text` or `--attach` file outside the run folders
+(`W/runs/`) and any `--to` address that is not in `delivery.to`.
+
 ## Webhook
 
 `delivery.method: webhook` posts the plain-text brief to a chat channel:
@@ -103,8 +107,10 @@ python "S/scripts/send_webhook.py" --workspace W --text "R/brief.txt" --kind sla
 `generic`. The script splits the text into chunks within each platform's limit (Slack 40,000
 characters; Discord 2,000; Feishu 30,000 bytes; WeCom 4,096 bytes; Teams and generic 20,000);
 the first chunk starts with the title and the at-a-glance section. The URL comes from
-`WRB_WEBHOOK_URL` or `webhook.url` in `W/secrets.yaml`, never from the profile, and the script
-never prints it. `--dry-run` shows the chunks. Exit code 1 means an HTTP failure: retry once,
+`WRB_WEBHOOK_URL` or `webhook.url` in `W/secrets.yaml`, never from the profile; it must be
+https, and the script never prints it. The text file must be in the run folder. Copied text
+cannot ping a whole channel: Discord mentions are switched off, Slack's `<!channel>`-style
+codes are escaped and Feishu @-tags are broken. `--dry-run` shows the chunks. Exit code 1 means an HTTP failure: retry once,
 then fall back to file. The webhook has no recipients list; whoever is in the channel sees the
 brief, so confirm the channel with the reader.
 
@@ -122,4 +128,9 @@ email. Exit code 1 means some DOIs failed; send what exists and mention it in th
 
 ## Plain-text only
 
-`delivery.format: text` sends `brief.txt` only. Use it for mail systems that strip HTML.
+`delivery.format: text` sends `brief.txt` only. Use it for mail systems that strip HTML. With
+the email connector, send only `body`; with SMTP, leave out `--html`:
+
+```
+python "S/scripts/send_email.py" --workspace W --text "R/brief.txt" --subject "<subject>" --to "a@example.org"
+```

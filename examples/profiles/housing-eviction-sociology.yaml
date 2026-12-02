@@ -1,4 +1,4 @@
-# Weekly Research Brief profile (schema_version 1)
+# Research Brief profile (schema_version 1)
 # Example profile: a PhD student in sociology who studies housing insecurity, eviction and neighborhood inequality in US cities (fictional reader).
 # Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar).
 # Its first brief is in examples/briefs/housing-eviction-sociology/. Copy it to ~/.research-brief/profile.yaml to try it.

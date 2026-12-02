@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wrb_common as wc  # noqa: E402
 
-DEFAULT_TITLE = "Weekly Research Brief"
+DEFAULT_TITLE = "Research Brief"
 GMAIL_CLIP_BYTES = 100 * 1024      # Gmail clips messages larger than about 102 KB
 
 # ---------------------------------------------------------------------------
@@ -318,8 +318,8 @@ def inline_text(nodes: list[tuple]) -> str:
     return "".join(out)
 
 
-def _html(text: str) -> str:
-    return inline_html(parse_inline(text))
+def _html(text: str, links: bool = True) -> str:
+    return inline_html(parse_inline(text, links))
 
 
 def _plain(text: str) -> str:
@@ -410,19 +410,20 @@ def render_html(blocks: list[dict], lang: str | None = None) -> str:
                 close_notes()
             if level == 1:
                 title = title or _plain(text)
-                parts.append(f"<h1>{_html(text)}</h1>")
+                parts.append(f"<h1>{_html(text, links=False)}</h1>")
             elif level == 2:
                 if _RUN_NOTES.match(_plain(text)):
                     parts.append(f'<div class="n" style="{INLINE["notes"]}">')
                     in_notes = True
-                parts.append(f"<h2>{_html(text)}</h2>")
+                parts.append(f"<h2>{_html(text, links=False)}</h2>")
             elif item:
-                parts.append(f'<h3><span class="id">[{html.escape(item.group(1))}]</span> {_html(item.group(2))}</h3>')
+                parts.append(f'<h3><span class="id">[{html.escape(item.group(1))}]</span> '
+                             f'{_html(item.group(2), links=False)}</h3>')
                 parts.append('<div class="it">')
                 in_item = True
             else:
                 tag = "h3" if level == 3 else "h4"
-                parts.append(f"<{tag}>{_html(text)}</{tag}>")
+                parts.append(f"<{tag}>{_html(text, links=False)}</{tag}>")
                 compact_next = bool(_TITLE_ONLY.search(_plain(text)))
         elif kind == "hr":
             parts.append("<hr>")

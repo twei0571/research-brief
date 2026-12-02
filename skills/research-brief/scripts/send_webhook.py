@@ -2,16 +2,22 @@
 """Post the plain-text brief to a chat webhook (Slack, Discord, Teams, Feishu, WeCom or generic).
 
 The webhook URL comes from the environment variable WRB_WEBHOOK_URL or from `webhook.url`
-in <workspace>/secrets.yaml (the environment wins). The URL is a secret: it is never
-printed, and error messages show only its host. The text is cut into chunks that fit the
-platform's limit, always at line boundaries (a single line longer than the limit is split
-at a space), and the first chunk starts with the title and the at-a-glance section.
+in <workspace>/secrets.yaml (the environment wins); it must be https. The URL is a secret: it
+is never printed, and error messages show only its host. The text file must be inside a run
+folder (<workspace>/runs/...). Copied text cannot ping a whole channel: Discord mentions are
+switched off, Slack control characters are escaped and Feishu @-tags are broken.
+
+The text is cut into chunks that fit the platform's limit, always at line boundaries (a single
+line longer than the limit is split at a space), and the first chunk starts with the title and
+the at-a-glance section.
 """
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -44,8 +50,9 @@ Webhook URL (a secret; never printed):
 
 Limits per message: slack 40,000 chars; discord 2,000 chars; feishu 30,000 bytes;
 wecom 4,096 bytes; teams and generic 20,000 chars. Longer briefs are sent as several
-messages. Payloads: slack/teams/generic {"text"}; discord {"content"};
+messages. Payloads: slack/teams/generic {"text"}; discord {"content"} with mentions off;
 feishu {"msg_type":"text","content":{"text"}}; wecom {"msgtype":"text","text":{"content"}}.
+The URL must be https; the text file must be in a run folder (<workspace>/runs/...).
 
 Network: the host of your webhook URL. If this runs in a sandbox, allow outbound access to it.
 
@@ -123,9 +130,18 @@ def chunk_text(text: str, limit: int, unit: str) -> list[str]:
     return [c.rstrip() for c in chunks if c.strip()]
 
 
+def neutralize(kind: str, text: str) -> str:
+    """Keep text copied from web pages from acting as platform markup (mass mentions, hidden links)."""
+    if kind == "slack":     # <!channel>, <!here>, <@U123>, <https://x|label> need a literal < and >
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    if kind == "feishu":    # <at user_id="all"></at> mentions everyone
+        return re.sub(r"<(?=at\b)", "<\u200b", text, flags=re.I)
+    return text
+
+
 def build_payload(kind: str, text: str) -> dict:
-    if kind == "discord":
-        return {"content": text}
+    if kind == "discord":   # no @everyone, @here, role or user pings
+        return {"content": text, "allowed_mentions": {"parse": []}}
     if kind == "feishu":
         return {"msg_type": "text", "content": {"text": text}}
     if kind == "wecom":
@@ -138,11 +154,20 @@ def webhook_url(workspace: Path) -> str | None:
 
 
 def check_url(url: str) -> str:
-    parts = urllib.parse.urlsplit(url.strip())
-    if parts.scheme not in ("https", "http") or not parts.hostname:
-        raise wc.ConfigError("The webhook URL must start with https:// (check WRB_WEBHOOK_URL or webhook.url "
-                             "in secrets.yaml)")
-    return parts.hostname
+    """The host of a usable webhook URL; the error messages never contain the URL."""
+    url = url.strip()
+    where = "check WRB_WEBHOOK_URL or webhook.url in secrets.yaml"
+    if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
+        raise wc.ConfigError(f"The webhook URL contains a space, line break or control character; "
+                             f"write it on one line ({where})")
+    try:
+        parts = urllib.parse.urlsplit(url)
+        host = parts.hostname
+    except ValueError:
+        raise wc.ConfigError(f"The webhook URL is not a valid URL ({where})") from None
+    if parts.scheme != "https" or not host:
+        raise wc.ConfigError(f"The webhook URL must start with https:// ({where})")
+    return host
 
 
 def _scrub(message: str, url: str, host: str) -> str:
@@ -195,6 +220,10 @@ def post(url: str, payload: dict, kind: str) -> None:
         except (urllib.error.URLError, OSError) as exc:
             last = _scrub(f"cannot reach {host}: {getattr(exc, 'reason', exc)}. If this runs in a sandbox, "
                           f"allow outbound access to {host}.", url, host)
+        except (http.client.HTTPException, ValueError) as exc:
+            # the message of these may quote the URL's path or query, which hold the secret
+            last = f"the request to {host} failed ({type(exc).__name__})"
+            retry = False
         if not retry or attempt == RETRIES - 1:
             break
         time.sleep(wait)
@@ -203,7 +232,7 @@ def post(url: str, payload: dict, kind: str) -> None:
 
 def run(args: argparse.Namespace) -> int:
     workspace = wc.workspace_dir(args.workspace)
-    path = Path(args.text).expanduser()
+    path = wc.run_file(workspace, args.text, "--text")
     try:
         text = path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
@@ -211,7 +240,7 @@ def run(args: argparse.Namespace) -> int:
     except (OSError, UnicodeDecodeError) as exc:
         raise wc.ConfigError(f"Cannot read {path}: {exc}") from None
     limit, unit = LIMITS[args.kind]
-    chunks = chunk_text(text, limit, unit)
+    chunks = chunk_text(neutralize(args.kind, text), limit, unit)
     if not chunks:
         raise wc.ConfigError(f"{path} is empty; nothing to send")
     url = webhook_url(workspace)
@@ -253,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="send_webhook.py",
         description="Post the plain-text brief to a Slack, Discord, Teams, Feishu, WeCom or generic webhook.",
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=EPILOG)
-    parser.add_argument("--text", required=True, help="Plain-text brief (brief.txt)")
+    parser.add_argument("--text", required=True, help="Plain-text brief (brief.txt in a run folder)")
     parser.add_argument("--kind", required=True, choices=KINDS, help="Platform (sets payload and size limit)")
     parser.add_argument("--workspace", help="Workspace holding secrets.yaml "
                                             "(default: $WRB_HOME or ~/.research-brief)")

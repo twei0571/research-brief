@@ -151,13 +151,16 @@ Python and reach the web without asking):
 
 ```bash
 PROMPT="Use the research-brief skill to compile and deliver this week's brief. This is an unattended run: do not ask questions."
-claude -p "$PROMPT" --allowedTools "Bash(python *),WebSearch,WebFetch,Read,Write"
+claude -p "$PROMPT" --allowedTools "Bash(python *scripts/*.py*),WebSearch,WebFetch,Read,Write"
 codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true -c web_search=live "$PROMPT"
-gemini -p "$PROMPT" --approval-mode=yolo
+gemini -p "$PROMPT"    # with a policy file that allows python and the web tools
 copilot -p "$PROMPT" -s --allow-tool='shell(python:*)' --allow-url=<host> --no-ask-user
 ```
 
-For Copilot, repeat `--allow-url` for each host listed under Requirements. The skill follows
+For Copilot, repeat `--allow-url` for each host listed under Requirements. For Gemini CLI,
+the policy file is in [scheduling.md](skills/research-brief/references/scheduling.md); avoid
+`--approval-mode=yolo`, which approves every tool call while the run reads pages written by
+strangers. The skill follows
 the [Agent Skills specification](https://agentskills.io/specification); vendor pages are
 linked in the table.
 

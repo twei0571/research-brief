@@ -83,6 +83,22 @@ def workspace_dir(arg: str | None = None) -> Path:
     return DEFAULT_WORKSPACE
 
 
+def run_file(workspace: Path, value: str, label: str) -> Path:
+    """A file the delivery scripts may send: it must be inside <workspace>/runs/.
+
+    A relative path is taken from the current folder, or else from the workspace.
+    """
+    path = Path(value).expanduser()
+    if not path.is_absolute() and not path.exists() and (workspace / path).exists():
+        path = workspace / path
+    resolved = path.resolve()
+    runs = (workspace / "runs").resolve()
+    if runs not in resolved.parents:
+        raise ConfigError(f"{label} {path} is not inside the run folders ({runs}); the delivery scripts "
+                          "send only files from a run folder")
+    return resolved
+
+
 def load_yaml(path: Path) -> dict:
     try:
         import yaml  # type: ignore

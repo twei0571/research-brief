@@ -33,7 +33,6 @@ import importlib.util
 import os
 import shutil
 import stat
-import subprocess
 import sys
 from pathlib import Path
 
@@ -192,14 +191,15 @@ def make_link(dest: Path, source: Path) -> str:
     except OSError:
         if os.name != "nt":
             raise
-    # Windows without the symlink privilege: a directory junction needs none.
-    result = subprocess.run(
-        ["cmd", "/c", "mklink", "/J", str(dest), str(source)],
-        capture_output=True, text=True,
-    )
-    if result.returncode != 0 or not os.path.exists(dest):
-        detail = (result.stderr or result.stdout or "").strip()
-        raise OSError(f"could not create a symlink or junction: {detail}")
+    # Windows without the symlink privilege: a directory junction needs none. _winapi creates it
+    # directly, so no command line (and no cmd.exe parsing of & or ^ in a path) is involved.
+    import _winapi  # Windows-only module of the standard library
+    try:
+        _winapi.CreateJunction(str(source), str(dest))
+    except OSError as exc:
+        raise OSError(f"could not create a symlink or junction: {exc}") from None
+    if not os.path.exists(dest):
+        raise OSError("could not create a symlink or junction")
     return "junction"
 
 

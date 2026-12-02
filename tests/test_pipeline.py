@@ -7,6 +7,7 @@ scripts folder in which the fetch steps are stubs.
 from __future__ import annotations
 
 import contextlib
+import http.client
 import datetime as dt
 import io
 import json
@@ -373,6 +374,19 @@ class WebhookTests(unittest.TestCase):
     TEXT = (FIX / "long_brief.txt").read_text(encoding="utf-8")
     SECRET_URL = "https://hooks.example.com/services/T000/B000/SECRETTOKEN"
 
+    def setUp(self) -> None:
+        self.ws = Path(tempfile.mkdtemp(prefix="wrb_hook_"))
+        self.addCleanup(shutil.rmtree, self.ws, True)
+        run = self.ws / "runs" / RUN_ID
+        run.mkdir(parents=True)
+        self.long = run / "long_brief.txt"
+        self.refs = run / "references_brief.md"
+        shutil.copy(FIX / "long_brief.txt", self.long)
+        shutil.copy(FIX / "references_brief.md", self.refs)
+        patcher = mock.patch.dict(os.environ, {"WRB_HOME": str(self.ws)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_chunks_respect_limits_and_line_boundaries(self) -> None:
         original_lines = set(self.TEXT.splitlines())
         for kind, (limit, unit) in send_webhook.LIMITS.items():
@@ -404,7 +418,8 @@ class WebhookTests(unittest.TestCase):
 
     def test_payload_shapes(self) -> None:
         self.assertEqual(send_webhook.build_payload("slack", "t"), {"text": "t"})
-        self.assertEqual(send_webhook.build_payload("discord", "t"), {"content": "t"})
+        self.assertEqual(send_webhook.build_payload("discord", "t"),
+                         {"content": "t", "allowed_mentions": {"parse": []}})
         self.assertEqual(send_webhook.build_payload("feishu", "t"), {"msg_type": "text", "content": {"text": "t"}})
         self.assertEqual(send_webhook.build_payload("wecom", "t"), {"msgtype": "text", "text": {"content": "t"}})
         self.assertEqual(send_webhook.build_payload("teams", "t"), {"text": "t"})
@@ -413,7 +428,7 @@ class WebhookTests(unittest.TestCase):
     def test_dry_run_never_prints_the_url(self) -> None:
         for kind in send_webhook.KINDS:
             with self.subTest(kind=kind):
-                code, out, err = run_main(send_webhook.main, ["--text", str(FIX / "long_brief.txt"), "--kind", kind,
+                code, out, err = run_main(send_webhook.main, ["--text", str(self.long), "--kind", kind,
                                                               "--dry-run"], {"WRB_WEBHOOK_URL": self.SECRET_URL})
                 self.assertEqual(code, 0, err)
                 self.assertIn(f"Kind:    {kind}", out)
@@ -423,12 +438,11 @@ class WebhookTests(unittest.TestCase):
                 self.assertNotIn("hooks.example.com", out + err)
 
     def test_missing_url_is_a_configuration_error(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            env = {"WRB_HOME": tmp}
-            with mock.patch.dict(os.environ, env):
+        if True:
+            with mock.patch.dict(os.environ, {}):
                 os.environ.pop("WRB_WEBHOOK_URL", None)
-                code, _, err = run_main(send_webhook.main, ["--text", str(FIX / "long_brief.txt"), "--kind", "slack"])
-                dry, _, _ = run_main(send_webhook.main, ["--text", str(FIX / "long_brief.txt"), "--kind", "slack",
+                code, _, err = run_main(send_webhook.main, ["--text", str(self.long), "--kind", "slack"])
+                dry, _, _ = run_main(send_webhook.main, ["--text", str(self.long), "--kind", "slack",
                                                          "--dry-run"])
         self.assertEqual(code, 2)
         self.assertEqual(dry, 2)
@@ -436,11 +450,12 @@ class WebhookTests(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_YAML, "PyYAML is needed to read secrets.yaml")
     def test_url_from_secrets_yaml(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        if True:
+            tmp = str(self.ws)
             (Path(tmp) / "secrets.yaml").write_text(f'webhook:\n  url: "{self.SECRET_URL}"\n', encoding="utf-8")
             with mock.patch.dict(os.environ, {}):
                 os.environ.pop("WRB_WEBHOOK_URL", None)
-                code, out, _ = run_main(send_webhook.main, ["--text", str(FIX / "long_brief.txt"), "--kind", "slack",
+                code, out, _ = run_main(send_webhook.main, ["--text", str(self.long), "--kind", "slack",
                                                             "--workspace", tmp, "--dry-run"])
         self.assertEqual(code, 0)
         self.assertIn("Webhook: configured", out)
@@ -458,7 +473,7 @@ class WebhookTests(unittest.TestCase):
             return Resp()
 
         with mock.patch("urllib.request.urlopen", fake_urlopen), mock.patch("time.sleep"):
-            code, out, err = run_main(send_webhook.main, ["--text", str(FIX / "long_brief.txt"), "--kind", "discord"],
+            code, out, err = run_main(send_webhook.main, ["--text", str(self.long), "--kind", "discord"],
                                       {"WRB_WEBHOOK_URL": self.SECRET_URL})
         expected = send_webhook.chunk_text(self.TEXT, 2000, "chars")
         self.assertEqual(code, 0, err)
@@ -471,7 +486,7 @@ class WebhookTests(unittest.TestCase):
             raise urllib.error.HTTPError(request.full_url, 500, "Server Error", {}, io.BytesIO(b"oops"))
 
         with mock.patch("urllib.request.urlopen", boom), mock.patch("time.sleep"):
-            code, out, err = run_main(send_webhook.main, ["--text", str(FIX / "references_brief.md"),
+            code, out, err = run_main(send_webhook.main, ["--text", str(self.refs),
                                                           "--kind", "slack"], {"WRB_WEBHOOK_URL": self.SECRET_URL})
         self.assertEqual(code, 1)
         self.assertIn("hooks.example.com", err)
@@ -482,7 +497,7 @@ class WebhookTests(unittest.TestCase):
             raise urllib.error.URLError(f"tunnel to {request.full_url} failed")
 
         with mock.patch("urllib.request.urlopen", boom), mock.patch("time.sleep"):
-            code, out, err = run_main(send_webhook.main, ["--text", str(FIX / "references_brief.md"),
+            code, out, err = run_main(send_webhook.main, ["--text", str(self.refs),
                                                           "--kind", "generic"], {"WRB_WEBHOOK_URL": self.SECRET_URL})
         self.assertEqual(code, 1)
         self.assertNotIn("SECRETTOKEN", out + err)
@@ -495,10 +510,47 @@ class WebhookTests(unittest.TestCase):
             def read(self): return b'{"code": 19024, "msg": "Key Words Not Found"}'
 
         with mock.patch("urllib.request.urlopen", lambda r, timeout=None: Resp()), mock.patch("time.sleep"):
-            code, _, err = run_main(send_webhook.main, ["--text", str(FIX / "references_brief.md"), "--kind", "feishu"],
+            code, _, err = run_main(send_webhook.main, ["--text", str(self.refs), "--kind", "feishu"],
                                     {"WRB_WEBHOOK_URL": self.SECRET_URL})
         self.assertEqual(code, 1)
         self.assertIn("19024", err)
+
+    def test_copied_text_cannot_ping_or_link(self) -> None:
+        text = "Item <!channel> @everyone <https://evil.example|Download> & more <at user_id=\"all\"></at>"
+        slack = send_webhook.neutralize("slack", text)
+        self.assertNotIn("<!channel>", slack)
+        self.assertIn("&lt;!channel&gt;", slack)
+        self.assertIn("&amp; more", slack)
+        self.assertNotIn('<at user_id', send_webhook.neutralize("feishu", text))
+        self.assertEqual(send_webhook.neutralize("teams", text), text)
+        self.assertEqual(send_webhook.build_payload("discord", text)["allowed_mentions"], {"parse": []})
+
+    def test_bad_urls_are_refused_without_echo(self) -> None:
+        for url in ("http://hooks.example.com/services/T000/B000/SECRETTOKEN",
+                    "https://hooks.example.com/services/T000/B000/ SECRETTOKEN",
+                    "https://hooks.example.com/services/T000/B000/SECRET\nTOKEN"):
+            with self.subTest(url=url):
+                code, out, err = run_main(send_webhook.main, ["--text", str(self.long), "--kind", "slack"],
+                                          {"WRB_WEBHOOK_URL": url})
+                self.assertEqual(code, 2)
+                self.assertNotIn("SECRET", out + err)
+
+    def test_invalid_url_error_from_http_client_is_redacted(self) -> None:
+        def boom(request, timeout=None):
+            raise http.client.InvalidURL(f"URL can't contain control characters. {request.full_url!r}")
+
+        with mock.patch("urllib.request.urlopen", boom), mock.patch("time.sleep"):
+            code, out, err = run_main(send_webhook.main, ["--text", str(self.refs), "--kind", "wecom"],
+                                      {"WRB_WEBHOOK_URL": self.SECRET_URL})
+        self.assertEqual(code, 1)
+        self.assertNotIn("SECRETTOKEN", out + err)
+        self.assertIn("InvalidURL", err)
+
+    def test_text_outside_a_run_folder_is_refused(self) -> None:
+        code, _, err = run_main(send_webhook.main, ["--text", str(FIX / "long_brief.txt"), "--kind", "slack",
+                                                    "--dry-run"], {"WRB_WEBHOOK_URL": self.SECRET_URL})
+        self.assertEqual(code, 2)
+        self.assertIn("not inside the run folders", err)
 
 
 class SendEmailAttachTests(unittest.TestCase):
@@ -508,19 +560,22 @@ class SendEmailAttachTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp(prefix="wrb_mail_"))
         self.addCleanup(shutil.rmtree, self.tmp, True)
-        (self.tmp / "brief.html").write_text("<p>Hello</p>", encoding="utf-8")
-        (self.tmp / "brief.txt").write_text("Hello", encoding="utf-8")
-        (self.tmp / "full.html").write_text("<p>Full brief</p>", encoding="utf-8")
-        (self.tmp / "refs.pdf").write_bytes(b"%PDF-1.4 fake")
-        (self.tmp / "data.unknownext").write_bytes(b"\x00\x01\x02")
+        self.run = self.tmp / "runs" / RUN_ID
+        self.run.mkdir(parents=True)
+        (self.tmp / "profile.yaml").write_text('delivery:\n  to: ["you@example.org"]\n', encoding="utf-8")
+        (self.run / "brief.html").write_text("<p>Hello</p>", encoding="utf-8")
+        (self.run / "brief.txt").write_text("Hello", encoding="utf-8")
+        (self.run / "full.html").write_text("<p>Full brief</p>", encoding="utf-8")
+        (self.run / "refs.pdf").write_bytes(b"%PDF-1.4 fake")
+        (self.run / "data.unknownext").write_bytes(b"\x00\x01\x02")
 
     def argv(self, *extra: str) -> list[str]:
-        return ["--html", str(self.tmp / "brief.html"), "--text", str(self.tmp / "brief.txt"),
+        return ["--html", str(self.run / "brief.html"), "--text", str(self.run / "brief.txt"),
                 "--subject", "Test", "--to", "you@example.org", "--workspace", str(self.tmp)] + list(extra)
 
     def test_message_structure_with_attachments(self) -> None:
-        attachments = send_email.load_attachments([str(self.tmp / "full.html"), str(self.tmp / "refs.pdf"),
-                                                   str(self.tmp / "data.unknownext")])
+        attachments = send_email.load_attachments([str(self.run / "full.html"), str(self.run / "refs.pdf"),
+                                                   str(self.run / "data.unknownext")])
         msg = send_email.build_message("S", "me@example.com", ["you@example.org"], "text", "<p>html</p>", attachments)
         self.assertEqual(msg.get_content_type(), "multipart/mixed")
         parts = list(msg.iter_parts())
@@ -543,8 +598,8 @@ class SendEmailAttachTests(unittest.TestCase):
         server.__enter__.return_value = server
         server.send_message.return_value = {}
         with mock.patch.object(send_email.smtplib, "SMTP_SSL", return_value=server) as smtp:
-            code, out, err = run_main(send_email.main, self.argv("--attach", str(self.tmp / "full.html"),
-                                                                 "--attach", str(self.tmp / "refs.pdf")), self.ENV)
+            code, out, err = run_main(send_email.main, self.argv("--attach", str(self.run / "full.html"),
+                                                                 "--attach", str(self.run / "refs.pdf")), self.ENV)
         self.assertEqual(code, 0, err)
         smtp.assert_called_once()
         msg = server.send_message.call_args[0][0]
@@ -555,14 +610,14 @@ class SendEmailAttachTests(unittest.TestCase):
 
     def test_dry_run_lists_attachments_and_sends_nothing(self) -> None:
         with mock.patch.object(send_email.smtplib, "SMTP_SSL") as smtp:
-            code, out, err = run_main(send_email.main, self.argv("--attach", str(self.tmp / "refs.pdf"), "--dry-run"),
+            code, out, err = run_main(send_email.main, self.argv("--attach", str(self.run / "refs.pdf"), "--dry-run"),
                                       self.ENV)
         self.assertEqual(code, 0, err)
         smtp.assert_not_called()
         self.assertIn("Attach:  refs.pdf (application/pdf, 13 bytes)", out)
 
     def test_missing_attachment_is_a_configuration_error(self) -> None:
-        code, _, err = run_main(send_email.main, self.argv("--attach", str(self.tmp / "missing.pdf"), "--dry-run"),
+        code, _, err = run_main(send_email.main, self.argv("--attach", str(self.run / "missing.pdf"), "--dry-run"),
                                 self.ENV)
         self.assertEqual(code, 2)
         self.assertIn("Attachment not found", err)

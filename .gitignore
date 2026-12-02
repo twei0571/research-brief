@@ -2,12 +2,18 @@
 # (The default workspace is ~/.research-brief/, outside the repo; these lines are a
 # safety net in case someone points WRB_HOME at the repository folder.)
 /profile.yaml
+/profile.backup-*.yaml
 /ledger/
 /runs/
 /setup/
+footprint.json
+footprint.md
+zotero_footprint.json
+zotero_footprint.md
 secrets.yaml
 *.secrets.yaml
 .env
+.claude/settings.local.json
 
 # Python
 __pycache__/

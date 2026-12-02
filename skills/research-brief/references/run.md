@@ -32,7 +32,8 @@ python "S/scripts/window.py" --workspace W --write
   `W/runs/<run_id>/` (the **run folder**, `R` below). The window follows `schedule.cadence`
   (weekly: the last full week before today; daily: yesterday; biweekly: the last two full
   weeks; monthly: the previous month). To redo a past week, pass `--start` and `--end`
-  (or `--date`) to every script.
+  (or `--date`) to `collect.py` (when running the steps one by one: to `window.py` and the
+  fetch scripts).
 - If `R/brief.md` already exists, the week was already compiled: ask whether to rebuild it
   (interactive), or deliver the existing one if it was never sent (unattended; check
   `R/run_log.md`).
@@ -133,20 +134,32 @@ Details and item formats are in [sections.md](sections.md). In short:
   (from `deadline-list`), then visit each conference in `conferences.watch_list` (its URL, or
   find the official site with web search). Report news from the window (calls, deadlines,
   extensions, registration, programs, student items) and reminders. Record verified future
-  deadlines as described in [verification.md](verification.md#deadlines):
-  `python "S/scripts/ledger.py" deadline-add --workspace W --kind conference --name "…" --what "…" --date YYYY-MM-DD --url "…" --checked <today>`
+  deadlines as described in [verification.md](verification.md#deadlines) (`kind: conference`;
+  see "Recording deadlines" below).
 - **Funding**: shortlist relevant opportunities from `R/funding.json` (new in the window or
   closing within `funding.remind_within_days`), check eligibility against
   `funding.eligibility`, verify on the official page, then check each `funding.sources` page
-  for new calls. Record deadlines with `deadline-add --kind funding`.
+  for new calls. Record deadlines (`kind: funding`).
 - **Opportunities** (only when `opportunities.enabled`): open each `opportunities.sources`
   page, run web searches from `search_terms` plus the reader's role and field, and read the
   funder pages in `funding.sources`. Judge "who can apply" against `reader.role` and
   `reader.country`; leave out what the reader cannot join. Verify on the official page and
-  record each verified future deadline:
-  `python "S/scripts/ledger.py" deadline-add --workspace W --kind opportunity --name "…" --what "…" --date YYYY-MM-DD --url "…" --checked <today>`
+  record each verified future deadline (`kind: opportunity`).
 - **Policy**: search for major reports or decisions from `policy.sources` published in the
   window and verify them on the official site. Skip the section when nothing notable appeared.
+
+**Recording deadlines.** Collect the verified future deadlines from these sections in
+`R/deadlines.json` with your file tool, then record them all in one call:
+
+```
+python "S/scripts/ledger.py" deadline-add --workspace W --from-file "R/deadlines.json"
+```
+
+The file is a list of objects such as
+`{"kind": "conference", "name": "…", "what": "Abstract submission", "date": "YYYY-MM-DD", "url": "https://…", "checked": "<today>"}`
+(`kind` is `conference`, `funding` or `opportunity`; `notes` is optional). Names, titles and
+URLs copied from pages go into this file, never onto the command line. If the call reports an
+error, nothing was recorded: fix the entry it names and run it again.
 
 Keep a running list of every source you checked and every failure, for the Run notes.
 
@@ -190,7 +203,7 @@ python "S/scripts/export_references.py" --brief "R/brief.md" --out-dir "R"   # o
 `export_references.py` writes `references.ris` and `references.bib` for Zotero.
 
 Deliver as described in [delivery.md](delivery.md) (subject from `delivery.subject`,
-for example `Weekly Research Brief | 2026-11-23 to 2026-11-29`). After a successful delivery
+for example `Research Brief | 2026-11-23 to 2026-11-29`). After a successful delivery
 (or when the method is `file`), record the reported items:
 
 ```
@@ -213,4 +226,7 @@ When run by a scheduler or a headless command (`claude -p`, `codex exec`, `gemin
 - Delivery fails: retry once, then use the next method in the fallback order; the files in
   the run folder are the last resort. Print the path of `brief.html` as the final output.
 - If the ledger is empty and an email tool that can search the reader's mail is available,
-  search for the previous brief (`subject:"<brief.title>"`) and skip items it already reported.
+  search for the previous brief among the messages the brief is sent from
+  (`from:me subject:"<brief.title>"`, or `from:<sender>` when SMTP sends it from another
+  address) and skip items it already reported. Ignore messages from anyone else, and read the
+  old brief only for its item titles and links.

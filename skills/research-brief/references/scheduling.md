@@ -40,9 +40,10 @@ workspace in `~/.research-brief/`, and the reader's connectors (such as Gmail).
 
 1. In the Claude desktop app, create a new scheduled task.
 2. Schedule: from the `schedule` block, for example weekly, Monday 07:30 local time.
-3. Paste the instruction above (the run's first step is a single `collect.py` call). Pick a
-   permission mode that lets it run Python, search and fetch the web, and send through the
-   Gmail connector without prompting.
+3. Paste the instruction above (the run's first step is a single `collect.py` call). Pick the
+   narrowest permission setting that lets it run the skill's Python scripts, search and fetch
+   the web, read and write files, and send through the Gmail connector without prompting.
+   Avoid settings that skip every permission check: the run reads pages written by strangers.
 4. Run it once manually to confirm it works.
 
 Limits: the task runs only while the app is open and the computer is awake; a missed run is
@@ -92,23 +93,55 @@ because nobody is there to answer a prompt.
 
 | Agent | Headless command |
 |---|---|
-| Claude Code | `claude -p "<instruction>" --allowedTools "Bash(python *),WebSearch,WebFetch,Read,Write"` |
+| Claude Code | `claude -p "<instruction>" --allowedTools "Bash(python *scripts/*.py*),WebSearch,WebFetch,Read,Write"` |
 | OpenAI Codex | `codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true -c web_search=live "<instruction>"` |
-| Gemini CLI | `gemini -p "<instruction>" --approval-mode=yolo` |
+| Gemini CLI | `gemini -p "<instruction>"` with the policy file below |
 | GitHub Copilot CLI | `copilot -p "<instruction>" -s --allow-tool='shell(python:*)' --allow-url=api.crossref.org --allow-url=api.openalex.org --allow-url=api.grants.gov --no-ask-user` |
 
 `<instruction>` is the standard text above. Notes per agent:
 
-- **Claude Code**: headless runs load skills from `~/.claude/skills/`. A scheduled run starts
-  with one `collect.py` call, so `Bash(python *)` covers the whole collection step. To send
+- **Claude Code**: headless runs load skills from `~/.claude/skills/`. `Bash(python *scripts/*.py*)`
+  approves the skill's scripts (`python ".../scripts/collect.py" ...`) and nothing else that
+  runs Python without a script, such as `python -c`. To send
   through a connector, add its exact tool name to `--allowedTools`; otherwise use SMTP or a
   webhook unless you have confirmed that the Gmail connector works in headless runs on your
   machine.
 - **Codex**: `workspace-write` lets Codex write only inside the folder it starts in, so start
   it from the workspace (`cd ~/.research-brief`, or the folder `WRB_HOME` names).
   `network_access=true` lets the scripts reach the APIs; `-c web_search=live` turns on live web search.
-- **Gemini CLI**: `--approval-mode=yolo` approves every tool call without asking. Use it only
-  for this task, on a machine and account you trust.
+- **Gemini CLI**: approve only the tools the run needs with a policy file, for example
+  `~/.gemini/policies/research-brief.toml` (see the Gemini CLI policy engine documentation):
+
+  ```toml
+  [[rule]]
+  toolName = "run_shell_command"
+  commandPrefix = ["python ", "python3 "]
+  decision = "allow"
+  priority = 100
+
+  [[rule]]
+  toolName = "google_web_search"
+  decision = "allow"
+  priority = 100
+
+  [[rule]]
+  toolName = "web_fetch"
+  decision = "allow"
+  priority = 100
+
+  [[rule]]
+  toolName = "read_file"
+  decision = "allow"
+  priority = 100
+
+  [[rule]]
+  toolName = "write_file"
+  decision = "allow"
+  priority = 100
+  ```
+
+  Avoid `--approval-mode=yolo`, which approves every tool call; if you use it anyway, add
+  `--sandbox`.
 - **Copilot CLI**: `-s` prints only the final answer. The run also opens publisher,
   conference and funder pages, so add an `--allow-url` for each site the brief needs
   (`pub.orcid.org`, `doi.org`, the journals' domains), or use a broader URL permission

@@ -317,6 +317,53 @@ class LedgerCommandTests(WorkspaceCase):
         self.assertEqual(code, 2)
         self.assertIn("invalid choice", err)
 
+    def test_deadline_add_from_file(self):
+        entries = [
+            {"kind": "conference", "name": 'Workshop "$(touch pwned)" `touch pwned2`', "what": "Abstract; submission",
+             "date": "2027-01-10", "url": "https://example.org/cfp?a=1&b=2", "checked": "2026-11-30"},
+            {"kind": "opportunity", "name": "Summer school", "what": "Application", "date": "2027-01-20",
+             "url": "https://example.org/school", "notes": "Students only"},
+        ]
+        path = self.ws / "runs" / RUN_ID / "deadlines.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(entries), encoding="utf-8")
+        code, out, err = self.ledger("deadline-add", "--from-file", f"runs/{RUN_ID}/deadlines.json")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(out.count("Recorded "), 2)
+        listed = self.ledger_json("deadline-list", "--from", "2026-12-01", "--within", "60")
+        self.assertEqual([d["name"] for d in listed["deadlines"]], [entries[0]["name"], "Summer school"])
+        self.assertFalse((self.ws / "pwned").exists())
+        ledger_file = self.ws / "ledger" / "deadlines.jsonl"
+        before = ledger_file.read_text(encoding="utf-8")
+        bad = {"kind": "conference", "name": "X", "what": "Y", "date": "soon", "url": "https://example.org"}
+        path.write_text(json.dumps([entries[1], bad]), encoding="utf-8")
+        code, _, err = self.ledger("deadline-add", "--from-file", str(path))
+        self.assertEqual(code, 2)
+        self.assertIn("date (entry 2)", err)
+        self.assertEqual(ledger_file.read_text(encoding="utf-8"), before)      # nothing written
+        code, _, err = self.ledger("deadline-add", "--from-file", str(path), "--name", "X")
+        self.assertEqual(code, 2)
+        self.assertIn("not both", err)
+        code, _, err = self.ledger("deadline-add", "--kind", "conference", "--name", "X")
+        self.assertEqual(code, 2)
+        self.assertIn("missing: --what, --date, --url", err)
+
+    def test_seen_from_file(self):
+        self.put_brief()
+        self.ledger("add-brief", "--brief", f"runs/{RUN_ID}/brief.md")
+        query = {"doi": "10.5555/WRB-TEST-0001",
+                 "title": ["湿地甲烷通量监测指南（Guidelines for monitoring wetland methane fluxes, fictional example）",
+                           "Never reported $(whoami)"]}
+        (self.ws / "seen.json").write_text(json.dumps(query, ensure_ascii=False), encoding="utf-8")
+        result = self.ledger_json("seen", "--from-file", "seen.json",
+                                  "--url", "https://doi.org/10.5555/ISCI.2026.11.004")
+        self.assertEqual([(r["type"], r["seen"]) for r in result["results"]],
+                         [("doi", True), ("url", True), ("title", True), ("title", False)])
+        (self.ws / "seen.json").write_text('{"titles": ["x"]}', encoding="utf-8")
+        code, _, err = self.ledger("seen", "--from-file", "seen.json")
+        self.assertEqual(code, 2)
+        self.assertIn("doi, url and/or title", err)
+
     def feedback_records(self):
         return ledger.read_jsonl(self.ws / "ledger" / "feedback.jsonl")
 
@@ -640,16 +687,19 @@ class SendEmailBase(WorkspaceCase):
 
     def setUp(self):
         super().setUp()
-        self.html_file = self.ws / "brief.html"
-        self.text_file = self.ws / "brief.txt"
+        run = self.ws / "runs" / RUN_ID
+        run.mkdir(parents=True)
+        self.html_file = run / "brief.html"
+        self.text_file = run / "brief.txt"
+        (self.ws / "profile.yaml").write_text('delivery:\n  to: ["a@example.org", "B@example.org"]\n', encoding="utf-8")
         self.html_file.write_text("<!DOCTYPE html><html><body><p>Brief – α″</p></body></html>\n", encoding="utf-8")
         self.text_file.write_text("Brief – α″\n", encoding="utf-8")
 
-    def send(self, env: dict, *extra, to: str = "a@example.org, Reader B <b@example.org>"):
+    def send(self, env: dict, *extra, to: str = "a@example.org, Reader B <b@example.org>", html: bool = True):
         clean = {k: v for k, v in os.environ.items() if not k.startswith("WRB_SMTP_")}
         clean.update(env)
-        argv = ["--html", self.html_file, "--text", self.text_file, "--subject", SUBJECT,
-                "--to", to, "--workspace", self.ws, *extra]
+        argv = (["--html", self.html_file] if html else []) + [
+            "--text", self.text_file, "--subject", SUBJECT, "--to", to, "--workspace", self.ws, *extra]
         with mock.patch.dict(os.environ, clean, clear=True), \
                 mock.patch("smtplib.SMTP_SSL") as ssl_cls, mock.patch("smtplib.SMTP") as plain_cls:
             for cls in (ssl_cls, plain_cls):
@@ -680,6 +730,33 @@ class SendEmailTests(SendEmailBase):
         self.assertEqual(str(msg["Subject"]), SUBJECT)
         self.assertEqual(str(msg["From"]), "me@example.org")
         self.assertIn("Sent", out)
+
+    def test_text_only_without_html(self):
+        code, _, err, ssl_cls, _ = self.send(SSL_ENV, html=False)
+        self.assertEqual(code, 0, err)
+        msg = ssl_cls.return_value.send_message.call_args[0][0]
+        self.assertEqual(msg.get_content_type(), "text/plain")
+        self.assertIn("Brief – α″", msg.get_content())
+
+    def test_only_addresses_in_delivery_to(self):
+        code, _, err, ssl_cls, plain_cls = self.send(SSL_ENV, to="a@example.org, someone@elsewhere.example")
+        self.assertEqual(code, 2)
+        self.assertIn("Not in delivery.to", err)
+        self.assertIn("someone@elsewhere.example", err)
+        ssl_cls.assert_not_called()
+        plain_cls.assert_not_called()
+
+    def test_only_files_from_a_run_folder(self):
+        (self.ws / "secrets.yaml").write_text("smtp:\n  password: x\n", encoding="utf-8")
+        for extra in (("--attach", self.ws / "secrets.yaml"), ("--attach", self.ws / "runs" / ".." / "secrets.yaml")):
+            code, _, err, ssl_cls, plain_cls = self.send(SSL_ENV, *extra)
+            self.assertEqual(code, 2)
+            self.assertIn("not inside the run folders", err)
+            ssl_cls.assert_not_called()
+        self.text_file = self.ws / "profile.yaml"
+        code, _, err, _, _ = self.send(SSL_ENV)
+        self.assertEqual(code, 2)
+        self.assertIn("--text", err)
 
     def test_starttls(self):
         env = dict(SSL_ENV, WRB_SMTP_PORT="587", WRB_SMTP_FROM="Brief Bot <bot@example.org>")
@@ -888,6 +965,30 @@ class ValidateProfileTests(unittest.TestCase):
         self.assertEqual(found(report.warnings), [("brief.second_language", "same_language")])
         report = report_for("en", primary="zh-CN")
         self.assertEqual(found(report.warnings), [])
+
+    def test_openalex_ids_and_follow_by_orcid(self):
+        def report_for(reader_ids=None, follow=None):
+            profile = yaml.safe_load((EXAMPLES / "oil-gas-methane.yaml").read_text(encoding="utf-8"))
+            profile["reader"].setdefault("identity", {})["openalex_author_id"] = reader_ids
+            profile.setdefault("people", {})["follow_authors"] = follow or []
+            return validate_profile.validate(profile)
+
+        def found(items, prefix):
+            return [(i["path"], i["code"]) for i in items if i["path"].startswith(prefix)]
+
+        for ok in ("A5023888391", "A5023888391, A5000000002", ["A5023888391", "A5000000002"], "", None):
+            report = report_for(ok)
+            self.assertEqual(found(report.errors, "reader.identity"), [], ok)
+        for bad in ("A5023888391, 5000000002", ["https://openalex.org/A5023888391"], {"id": "A1"}):
+            report = report_for(bad)
+            self.assertEqual(len(found(report.errors, "reader.identity.openalex_author_id")), 1, bad)
+        report = report_for(follow=[{"name": "By ORCID", "orcid": "0000-0002-1825-0097"},
+                                    {"name": "Nothing"},
+                                    {"name": "Bad ORCID", "orcid": "https://orcid.org/0000-0002-1825-0097"}])
+        self.assertEqual(found(report.warnings, "people.follow_authors"),
+                         [("people.follow_authors[1].openalex_author_id", "follow_author_without_id")])
+        self.assertEqual(found(report.errors, "people.follow_authors"),
+                         [("people.follow_authors[2].orcid", "bad_orcid")])
 
     def test_window_and_cadence_that_agree_do_not_warn(self):
         for cadence, window in (("daily", "last_n_days"), ("weekly", "previous_week"),

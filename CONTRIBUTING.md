@@ -30,7 +30,7 @@ check a change to a fetch script end to end.
 - `docs/DESIGN.md` is the contract between the scripts, the skill instructions and the tests.
   Change it first when an interface changes.
 - Scripts use the Python standard library plus PyYAML, and must work from any current folder (each script puts its own folder on `sys.path`).
-- Tests are offline by default; set `WRB_LIVE_TESTS=1` to run the few that call real APIs.
+- Tests are all offline (HTTP and SMTP are mocked); keep new tests that way.
 - Keep `SKILL.md` under 150 lines; put details in `references/`.
 - Keep the skill instructions agent-neutral: name capabilities ("your shell tool", "your web
   search tool"), not one vendor's tools, and say "Claude" only where a statement is

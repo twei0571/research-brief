@@ -16,8 +16,8 @@ the skill does the judgment. `tools/` holds the installer and the zip builder.
   When an interface changes, change DESIGN.md first, then the code, then the tests.
 - Run scripts with plain `python`, not `python -I` (isolated mode hides user-level PyYAML).
   Scripts use the standard library plus PyYAML and must work from any current folder.
-- Tests: `python -m unittest discover -s tests`. They are offline; `WRB_LIVE_TESTS=1` enables
-  the few that call real APIs.
+- Tests: `python -m unittest discover -s tests`. They are all offline (HTTP and SMTP are
+  mocked).
 - Never commit `profile.yaml`, `secrets.yaml`, a ledger, run output (`runs/`) or any personal
   data (names, email addresses, local paths). Example profiles use fictional readers.
 - Keep `SKILL.md` under 150 lines; put details in `references/`.

@@ -10,6 +10,9 @@ Subcommands:
   seen           which of the given DOIs / URLs / titles were already reported (JSON)
   recent         items from the last N runs (JSON)
   deadline-add   record a deadline (kind conference | funding | opportunity; key = slug of kind + name + what)
+
+`seen` and `deadline-add` also read their values from a JSON file (--from-file), so text copied
+from web pages never has to pass through a shell command line.
   deadline-list  upcoming open deadlines (JSON)
   feedback       record "more like / less like" item ids of a brief (ledger/feedback.jsonl)
   feedback-list  recorded feedback of the last N runs (JSON)
@@ -265,6 +268,27 @@ def resolve_input(value: str, workspace: Path) -> Path:
     raise wc.ConfigError(f"File not found: {path}{where}")
 
 
+def read_json_file(value: str, workspace: Path) -> object:
+    """The parsed content of a --from-file JSON file."""
+    path = resolve_input(value, workspace)
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError) as exc:
+        raise wc.ConfigError(f"Cannot read {path}: {exc}") from None
+    except ValueError as exc:
+        raise wc.ConfigError(f"{path} is not valid JSON: {exc}") from None
+
+
+def _string_list(value: object, where: str) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list) and all(isinstance(v, str) for v in value):
+        return list(value)
+    raise wc.ConfigError(f"{where} must be a string or a list of strings")
+
+
 # ---------------------------------------------------------------------------
 # Matching keys
 # ---------------------------------------------------------------------------
@@ -347,10 +371,17 @@ def _public(rec: dict) -> dict:
 
 
 def cmd_seen(args: argparse.Namespace, workspace: Path) -> int:
-    queries = ([("doi", v) for v in args.doi or []] + [("url", v) for v in args.url or []]
-               + [("title", v) for v in args.title or []])
+    values = {"doi": list(args.doi or []), "url": list(args.url or []), "title": list(args.title or [])}
+    if args.from_file:
+        data = read_json_file(args.from_file, workspace)
+        if not isinstance(data, dict) or set(data) - set(values):
+            raise wc.ConfigError("--from-file must hold a JSON object with the keys doi, url and/or title, "
+                                 'each a string or a list of strings, e.g. {"title": ["..."], "url": ["https://..."]}')
+        for key in values:
+            values[key] += _string_list(data.get(key), f"{key} in {args.from_file}")
+    queries = [(kind, v) for kind in ("doi", "url", "title") for v in values[kind]]
     if not queries:
-        raise wc.ConfigError("Give at least one --doi, --url or --title.")
+        raise wc.ConfigError("Give at least one --doi, --url or --title, or a --from-file.")
     path = ledger_dir(workspace) / REPORTED_FILE
     records = read_jsonl(path)
     by_doi: dict[str, list[dict]] = {}
@@ -436,25 +467,68 @@ def latest_deadlines(path: Path) -> dict[str, dict]:
     return latest
 
 
-def cmd_deadline_add(args: argparse.Namespace, workspace: Path) -> int:
-    name, what, url = args.name.strip(), args.what.strip(), args.url.strip()
+DEADLINE_FIELDS = ("kind", "name", "what", "date", "url", "checked", "status", "notes")
+DEADLINE_STATUSES = ["open", "closed", "changed"]
+
+
+def _deadline_record(entry: dict, label) -> dict:
+    """Validate one deadline (from the command line or a --from-file entry); return the record."""
+    def text(field: str) -> str:
+        value = entry.get(field)
+        if value is not None and not isinstance(value, str):
+            raise wc.ConfigError(f"{label(field)} must be text, got {value!r}")
+        return (value or "").strip()
+
+    kind, name, what, url = text("kind"), text("name"), text("what"), text("url")
+    status = text("status") or "open"
+    if kind not in DEADLINE_KINDS:
+        raise wc.ConfigError(f"{label('kind')} must be one of {', '.join(DEADLINE_KINDS)}, got {kind!r}")
+    if status not in DEADLINE_STATUSES:
+        raise wc.ConfigError(f"{label('status')} must be one of {', '.join(DEADLINE_STATUSES)}, got {status!r}")
     if not name or not what:
-        raise wc.ConfigError("--name and --what must not be empty")
+        raise wc.ConfigError(f"{label('name')} and {label('what')} must not be empty")
     if not re.match(r"^https?://\S+$", url, re.I):
-        raise wc.ConfigError(f"--url must start with http:// or https://, got {args.url!r}")
-    date = _iso_date(args.date, "--date")
-    checked = _iso_date(args.checked, "--checked") if args.checked else dt.date.today()
-    key = deadline_key(args.kind, name, what)
+        raise wc.ConfigError(f"{label('url')} must start with http:// or https://, got {url!r}")
+    date = _iso_date(text("date"), label("date"))
+    checked = _iso_date(text("checked"), label("checked")) if text("checked") else dt.date.today()
+    return {"key": deadline_key(kind, name, what), "kind": kind, "name": name, "what": what,
+            "date": date.isoformat(), "url": url, "checked": checked.isoformat(), "status": status,
+            "notes": text("notes") or None, "recorded_at": wc.now_iso()}
+
+
+def cmd_deadline_add(args: argparse.Namespace, workspace: Path) -> int:
+    flags = {field: getattr(args, field) for field in DEADLINE_FIELDS if field != "status"}
+    if args.from_file:
+        if any(value is not None for value in flags.values()):
+            raise wc.ConfigError("Give either --from-file or the --kind, --name, --what, --date and --url "
+                                 "options, not both")
+        data = read_json_file(args.from_file, workspace)
+        entries = data if isinstance(data, list) else [data]
+        if not entries or not all(isinstance(e, dict) for e in entries):
+            raise wc.ConfigError("--from-file must hold a JSON object, or a list of objects, with the keys "
+                                 f"{', '.join(DEADLINE_FIELDS)} (checked, status and notes are optional)")
+        records = []
+        for n, entry in enumerate(entries, 1):
+            unknown = sorted(set(entry) - set(DEADLINE_FIELDS))
+            if unknown:
+                raise wc.ConfigError(f"entry {n} in {args.from_file} has unknown keys: {', '.join(unknown)}")
+            records.append(_deadline_record(entry, lambda f, n=n: f"{f} (entry {n})"))
+    else:
+        missing = [f"--{field}" for field in ("kind", "name", "what", "date", "url") if flags[field] is None]
+        if missing:
+            raise wc.ConfigError("Give --from-file, or all of --kind, --name, --what, --date and --url "
+                                 f"(missing: {', '.join(missing)})")
+        records = [_deadline_record(dict(flags, status=args.status), lambda f: f"--{f}")]
     path = ledger_dir(workspace) / DEADLINES_FILE
-    previous = latest_deadlines(path).get(key)
-    record = {"key": key, "kind": args.kind, "name": name, "what": what, "date": date.isoformat(),
-              "url": url, "checked": checked.isoformat(), "status": args.status,
-              "notes": (args.notes or "").strip() or None, "recorded_at": wc.now_iso()}
-    append_jsonl(path, [record])
-    print(f"Recorded {args.kind} deadline {key}: {record['date']} ({args.status})")
-    if previous:
-        print(f"Replaces the earlier record: {previous.get('date')} ({previous.get('status')}, "
-              f"checked {previous.get('checked')})")
+    known = latest_deadlines(path)
+    append_jsonl(path, records)
+    for record in records:
+        previous = known.get(record["key"])
+        print(f"Recorded {record['kind']} deadline {record['key']}: {record['date']} ({record['status']})")
+        if previous:
+            print(f"Replaces the earlier record: {previous.get('date')} ({previous.get('status')}, "
+                  f"checked {previous.get('checked')})")
+        known[record["key"]] = record
     print(f"Ledger: {path}")
     return wc.EXIT_OK
 
@@ -583,9 +657,11 @@ def build_parser() -> argparse.ArgumentParser:
         epilog="Examples:\n"
                "  python ledger.py add-brief --brief runs/2026-11-23_2026-11-29/brief.md\n"
                "  python ledger.py seen --doi 10.1029/2026GL000001 --title \"Some title\"\n"
+               "  python ledger.py seen --from-file runs/2026-11-23_2026-11-29/seen.json\n"
                "  python ledger.py recent --runs 4\n"
                "  python ledger.py deadline-add --kind conference --name \"EGU27\" "
                "--what \"Abstract submission\" --date 2027-01-15 --url https://example.org/cfp\n"
+               "  python ledger.py deadline-add --from-file runs/2026-11-23_2026-11-29/deadlines.json\n"
                "  python ledger.py deadline-list --within 45\n"
                "  python ledger.py feedback --run-id latest --more B2,C1 --less D5 --note \"fewer policy items\"\n"
                "  python ledger.py feedback-list --runs 8\n",
@@ -609,6 +685,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--doi", action="append", help="DOI or https://doi.org/... (repeatable)")
     p.add_argument("--url", action="append", help="URL (repeatable)")
     p.add_argument("--title", action="append", help="Title (repeatable; case and punctuation are ignored)")
+    p.add_argument("--from-file", metavar="JSON",
+                   help='JSON object {"doi": [...], "url": [...], "title": [...]} (each key optional); '
+                        "use it for text copied from web pages")
     p.set_defaults(func=cmd_seen)
 
     p = with_workspace(sub.add_parser("recent", help="items from the last N runs (JSON)"))
@@ -616,14 +695,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_recent)
 
     p = with_workspace(sub.add_parser("deadline-add", help="record a conference, funding or opportunity deadline"))
-    p.add_argument("--kind", required=True, choices=DEADLINE_KINDS)
-    p.add_argument("--name", required=True, help="Conference or program name")
-    p.add_argument("--what", required=True, help="Which deadline, e.g. 'Abstract submission'")
-    p.add_argument("--date", required=True, help="Deadline date YYYY-MM-DD")
-    p.add_argument("--url", required=True, help="Official page where the date was checked")
+    p.add_argument("--kind", choices=DEADLINE_KINDS)
+    p.add_argument("--name", help="Conference or program name")
+    p.add_argument("--what", help="Which deadline, e.g. 'Abstract submission'")
+    p.add_argument("--date", help="Deadline date YYYY-MM-DD")
+    p.add_argument("--url", help="Official page where the date was checked")
     p.add_argument("--checked", help="Date the page was checked, YYYY-MM-DD (default: today)")
-    p.add_argument("--status", choices=["open", "closed", "changed"], default="open")
+    p.add_argument("--status", choices=DEADLINE_STATUSES, default="open")
     p.add_argument("--notes", help="Free text")
+    p.add_argument("--from-file", metavar="JSON",
+                   help="JSON object, or list of objects, with kind, name, what, date, url and optional "
+                        "checked, status and notes; replaces the options above (use it for text copied "
+                        "from web pages)")
     p.set_defaults(func=cmd_deadline_add)
 
     p = with_workspace(sub.add_parser("deadline-list", help="upcoming open deadlines (JSON)"))
