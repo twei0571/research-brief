@@ -13,6 +13,9 @@ career opportunities and guideline sources. During setup the journal resolver pi
 Chinese-language edition for "The BMJ"; its ISSNs were corrected by hand after a Crossref check
 (setup.md now asks for that check).
 
+After the run, the title line was set to the skill's default title, "Research Brief", and the
+HTML and text files were rendered again; nothing else in the brief was changed.
+
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`
 - [brief.txt](brief.txt): the plain-text alternative

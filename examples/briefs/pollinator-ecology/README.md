@@ -11,6 +11,9 @@ suggestions from its Run notes were applied to it (three broad method keywords m
 core topics; "prairie strip", "flower cover" and "floral resources" added) and the official
 ESA 2027 URL was filled in.
 
+After the run, the title line was set to the skill's default title, "Research Brief", and the
+HTML and text files were rendered again; nothing else in the brief was changed.
+
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`
 - [brief.txt](brief.txt): the plain-text alternative

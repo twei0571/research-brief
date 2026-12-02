@@ -143,7 +143,7 @@ opportunities:
                  "pollinator summer school", "bee ecology internship"]
 
 brief:
-  title: "Weekly Research Brief"
+  title: "Research Brief"
   week_starts: monday
   timezone: "America/New_York"
   length_words: [800, 2000]

@@ -13,6 +13,9 @@ federal and foundation funders, dissertation fellowships and housing policy sour
 journals had only book reviews and editorials that week, so that section is left out and named
 in the Run notes.
 
+After the run, the title line was set to the skill's default title, "Research Brief", and the
+HTML and text files were rendered again; nothing else in the brief was changed.
+
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`
 - [brief.txt](brief.txt): the plain-text alternative

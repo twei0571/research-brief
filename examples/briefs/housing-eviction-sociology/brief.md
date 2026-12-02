@@ -1,4 +1,4 @@
-# Weekly Research Brief | 2026-11-23 to 2026-11-29
+# Research Brief | 2026-11-23 to 2026-11-29
 
 _Prepared for Example Reader (fictional) · Coverage Monday 2026-11-23 to Sunday 2026-11-29 (America/Chicago) · 217 items screened_
 

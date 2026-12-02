@@ -18,6 +18,9 @@ hand afterwards: the Chinese version of the [E1] note, which the rules now requi
 `brief.second_language: zh-CN` 写成中英双语：栏目标题中英并列，导语和每条的摘要、相关性说明都附有中文，
 论文另附中文标题；日期、链接、金额和编号只写一次，两种语言不会互相矛盾；运行说明保留英文。
 
+After the run, the title line was set to the skill's default title, "Research Brief", and the
+HTML and text files were rendered again; nothing else in the brief was changed.
+
 - [brief.md](brief.md) · [brief.html](brief.html) · [brief.txt](brief.txt) ·
   [brief_glance.html](brief_glance.html) / [brief_glance.txt](brief_glance.txt)
 - [screenshot.png](screenshot.png): the top of the HTML as an email client shows it

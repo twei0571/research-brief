@@ -150,7 +150,7 @@ opportunities:                      # for students, postdocs and early-career re
                  "summer institute poverty inequality graduate students", "assistant professor sociology urban housing"]
 
 brief:
-  title: "Weekly Research Brief"
+  title: "Research Brief"
   # window: previous_week           # optional; when not set it follows schedule.cadence
   week_starts: monday
   timezone: "America/Chicago"

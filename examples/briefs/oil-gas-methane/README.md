@@ -14,9 +14,10 @@ an adjacent topic, because it pulled off-topic papers into discovery; "beef catt
 the exclude list. The suggested exclusion "rice paddy" was left out, because it would also drop
 national inversions such as [B2].
 
-Two edits were made to the brief after the run: the units in [B2] and [B4] were set as
-superscripts (Tg a⁻¹, kg h⁻¹), and the last sentence of the [D2] summary was rewritten from the
-abstract for clarity.
+Three edits were made to the brief after the run: the units in [B2] and [B4] were set as
+superscripts (Tg a⁻¹, kg h⁻¹), the last sentence of the [D2] summary was rewritten from the
+abstract for clarity, and the title line was set to the skill's default title, "Research Brief"
+(the HTML and text files were rendered again).
 
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`

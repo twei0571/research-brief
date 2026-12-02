@@ -19,6 +19,9 @@ tracked as journals. Each topic search reads its first 50 results, so in a week 
 of new arXiv papers the brief samples them rather than covering all of them; the Run notes say
 so.
 
+After the run, the title line was set to the skill's default title, "Research Brief", and the
+HTML and text files were rendered again; nothing else in the brief was changed.
+
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`
 - [brief.txt](brief.txt): the plain-text alternative

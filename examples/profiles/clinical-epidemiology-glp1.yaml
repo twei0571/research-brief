@@ -161,7 +161,7 @@ opportunities:                      # for students, postdocs and early-career re
                  "cardiometabolic epidemiology postdoctoral fellowship"]
 
 brief:
-  title: "Weekly Research Brief"
+  title: "Research Brief"
   # window: previous_week           # optional; when not set it follows schedule.cadence (daily ->
                                     # last_n_days with days: 1, weekly -> previous_week, biweekly ->
                                     # previous_two_weeks, monthly -> previous_month). Set it only to
