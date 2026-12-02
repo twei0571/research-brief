@@ -69,8 +69,9 @@ caches or archives. Use the bibliographic record and say so in the summary.
 ## Deadlines
 
 Conference, funding and opportunity deadlines are counted from the run date (the day the
-brief is compiled). Report only deadlines on or after the run date. An opportunity that takes
-applications at any time is labeled "rolling" and has no deadline to record. Record every verified future
+brief is compiled). Report only deadlines on or after the run date. A funding program or
+opportunity that takes applications at any time (or states no deadline) is labeled "rolling"
+and has no deadline to record. Record every verified future
 deadline that is relevant and that the reader can meet, whether or not it is reported this
 week (`ledger.py deadline-add`), so a later brief can remind the reader. Do not record past
 deadlines or calls the reader cannot apply for.
@@ -107,8 +108,8 @@ Before rendering, confirm every line of this list. Fix the brief, or remove the 
    standard mode, papers reported from records are checked against the record: title, DOI,
    venue and date match it.
 2. Every paper's date is inside the window (or the paper is labeled "newly indexed"); every
-   conference, funding and opportunity item is labeled `New`, `Reminder` or (opportunities
-   only) `rolling`.
+   conference, funding and opportunity item is labeled `New`, `Reminder` or (funding and
+   opportunities) `rolling`.
 3. No item appears in `ledger/reported.jsonl`; no item appears twice in this brief.
 4. Every number and date in each summary appears in its source (the abstract or the page).
    Title-only entries carry a DOI or URL and an in-window date, and no summary.
@@ -117,6 +118,8 @@ Before rendering, confirm every line of this list. Fix the brief, or remove the 
 6. IDs are unique and the "at a glance" bullets cite existing IDs.
 7. Watch sections contain only items that match their rule.
 8. The brief is in `reader.language` and within `brief.length_words` (quiet weeks may be shorter).
+   If `brief.second_language` is set, the lead and every summary and relevance line also appear
+   in that language, with the same numbers.
 9. Run notes list the window, what was screened, every failure, the "Checked, nothing new"
    line, and (standard mode) the verification line.
 10. Recipients are exactly `delivery.to`.

@@ -1,0 +1,22 @@
+Weekly Research Brief | 2026-11-23 to 2026-11-29
+================================================
+
+Prepared for Example Reader (fictional) · Coverage Monday 2026-11-23 to Sunday
+2026-11-29 (America/Los_Angeles) · 230 items screened
+
+A. This week
+------------
+
+The item most worth your time is an arXiv preprint that audits a claim-level
+verify-and-revise pipeline against human judgment [C1]. Only 44.7–50.6% of the
+claims the verifier flagged were true hallucinations, and 35% of the genuine
+errors left at the end were introduced by the correction step. Two more
+preprints bear directly on your evaluation work: relative uncertainty ranks
+for hallucination detection [C2], and length and position bias in LLM judges
+[C3]. On the calendar, NAACL 2027 commitment closes 23 December [D1] and Ai2's
+open-model internship takes applications until 8 January [E1].
+
+- Counts: 2 journal papers (plus 2 titles only) · 6 from other journals and
+  preprints · 3 conference reminders · 2 opportunities · 2 policy items
+
+The full brief is attached (brief.html).

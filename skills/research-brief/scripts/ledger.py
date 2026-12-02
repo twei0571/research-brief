@@ -157,7 +157,8 @@ def parse_brief_items(text: str) -> list[dict]:
             if level == 1:
                 section = None
             elif level == 2:
-                section = plain_inline(heading_text) or None
+                # A bilingual heading ("B. New papers · 新论文") is filed under its first language.
+                section = plain_inline(heading_text).split(" · ")[0].strip() or None
             elif level == 3:
                 item = _ITEM.match(heading_text)
                 if item:

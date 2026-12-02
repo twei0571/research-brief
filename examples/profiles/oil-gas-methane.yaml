@@ -2,7 +2,7 @@
 # Example profile: a PhD student who studies methane emissions from oil and gas (fictional reader).
 # Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar),
 # then tuned once with the suggestions from the first run's Run notes. Its first brief is in
-# examples/sample-brief/. Copy it to ~/.research-brief/profile.yaml to try it.
+# examples/briefs/oil-gas-methane/. Copy it to ~/.research-brief/profile.yaml to try it.
 # Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
 # Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
 schema_version: 1

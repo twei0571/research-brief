@@ -1,0 +1,20 @@
+Weekly Research Brief | 2026-11-23 to 2026-11-29
+================================================
+
+Prepared for Example Reader (fictional) · Coverage Monday 2026-11-23 to Sunday
+2026-11-29 (America/New_York) · 450 items screened
+
+A. This week
+------------
+
+In a Taipei hospital research database, starting an SGLT2 inhibitor rather
+than a DPP-4 inhibitor in type 2 diabetes with CKD was associated with a lower
+risk of a 50% or greater eGFR decline (aHR 0.59) [D1], and an All of Us
+preprint finds that only 6.85% of eligible adults with type 2 diabetes and
+cardiorenal disease started one within a year [D4]. For methods, Diabetes Care
+published a sequential target trial emulation with kidney biomarker outcomes
+[B1], and Pharmacoepidemiology and Drug Safety has two propensity score
+methods papers [C2] [C3]. PCORI's new methods funding call names real-world
+data and study design as priorities; letters of intent are due 6 January [E1].
+
+The full brief is attached (brief.html).

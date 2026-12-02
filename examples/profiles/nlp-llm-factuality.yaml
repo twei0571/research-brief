@@ -1,0 +1,172 @@
+# Weekly Research Brief profile (schema_version 1)
+# Example profile: a PhD student in natural language processing who studies factual accuracy and hallucination in large language models (fictional reader).
+# Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar).
+# Its first brief is in examples/briefs/nlp-llm-factuality/. Copy it to ~/.research-brief/profile.yaml to try it.
+# Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
+# Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
+schema_version: 1
+
+reader:
+  name: "Example Reader (fictional)"   # used in the greeting line only
+  role: "PhD student (third year)"     # e.g. PhD student, postdoc, faculty, research staff
+  field: "Natural language processing (computer science)"
+  country: "United States"             # used to judge funding eligibility
+  language: "en"                       # language of the brief: en, zh-CN, es, ...
+  summary: >-
+    Third-year computer science PhD student at a US university, working in natural language
+    processing. I study how to evaluate large language models for factual accuracy and how to
+    reduce hallucinations with retrieval and verification. I run experiments on open-weight
+    models and build benchmarks and human evaluation studies. I publish at ACL, EMNLP and NAACL
+    and in TACL; most new work in my area appears first on arXiv.
+  identity:                            # optional; enables "new papers citing your work"
+    orcid: ""                          # left empty: no citation tracking for this reader
+    openalex_author_id: ""
+    google_scholar_url: ""
+    homepage: ""
+    works: []
+
+topics:
+  core:                                # 2-4 topics; specific multi-word phrases work best
+    - name: "LLM factuality and hallucination"
+      keywords: ["hallucination detection", "hallucination mitigation", "hallucination benchmark",
+                 "LLM hallucination", "hallucinations in large language models", "factuality",
+                 "factual accuracy", "factual consistency", "factual errors", "long-form factuality"]
+    - name: "Retrieval-augmented generation and verification"
+      keywords: ["retrieval-augmented generation", "retrieval augmented language model",
+                 "fact verification", "claim verification", "automated fact-checking",
+                 "fact-checking", "self-verification", "chain-of-verification",
+                 "citation generation", "grounded generation"]
+    - name: "Evaluating large language models: benchmarks and human evaluation"
+      keywords: ["LLM evaluation", "evaluation of large language models", "LLM benchmark",
+                 "LLM-as-a-judge", "LLM as a judge", "benchmark contamination",
+                 "data contamination", "human evaluation", "evaluation benchmark"]
+  adjacent:                            # 2-4 topics of secondary interest
+    - name: "Uncertainty, calibration and abstention"
+      keywords: ["uncertainty estimation", "confidence calibration", "semantic entropy",
+                 "abstention", "selective prediction", "knowledge boundary"]
+    - name: "Knowledge in language models"
+      keywords: ["parametric knowledge", "knowledge conflicts", "knowledge editing",
+                 "question answering", "open-domain question answering", "multi-hop reasoning"]
+    - name: "Open-weight models and methods"
+      keywords: ["open-weight", "open-source LLM", "open-source language model", "Llama",
+                 "instruction tuning", "preference optimization", "large language model",
+                 "large language models"]
+  exclude_keywords: ["schizophrenia", "psychosis", "auditory hallucinations",
+                     "auditory verbal hallucinations", "psychiatric"]   # medical meaning of "hallucination"
+
+papers:
+  groups:                              # one section per group, each with its own cap
+    - name: "Key venues"
+      cap: 5
+      journals:                        # issn filled by resolve_journals.py
+        - {name: "Transactions of the Association for Computational Linguistics", issn: ["2307-387X"]}
+        - {name: "Computational Linguistics", issn: ["0891-2017", "1530-9312"]}
+        - {name: "Natural Language Processing (Cambridge)", issn: ["2977-0424"]}
+        - {name: "Natural Language Processing Journal", issn: ["2949-7191"]}
+        - {name: "Language Resources and Evaluation", issn: ["1574-020X", "1574-0218"]}
+        - {name: "Journal of Artificial Intelligence Research", issn: ["1076-9757"]}
+    - name: "Field journals"
+      cap: 4
+      journals:
+        - {name: "Nature Machine Intelligence", issn: ["2522-5839"]}
+        - {name: "ACM Transactions on Information Systems", issn: ["1046-8188", "1558-2868"]}
+        - {name: "ACM Computing Surveys", issn: ["0360-0300", "1557-7341"], scored_only: true}
+        - {name: "Artificial Intelligence", issn: ["0004-3702", "1872-7921"]}
+        - {name: "Patterns", issn: ["2666-3899"]}
+        - {name: "Information Processing & Management", issn: ["0306-4573"], scored_only: true}
+    # Not added: ACL, EMNLP and NAACL proceedings (ACL Anthology, DOI prefix 10.18653) have no
+    # ISSN in Crossref or OpenAlex, so the journal channel cannot list them. TMLR and JMLR
+    # register no Crossref DOIs.
+  preprints:
+    enabled: true
+    cap: 6                             # raised after the first run (arXiv-first field)
+    servers: ["arXiv"]                 # e.g. ["arXiv", "SSRN"]; empty = any server
+  discovery:
+    enabled: true                      # also search beyond the listed journals
+    cap: 3
+    openalex_topics: ["T10028", "T10181"]   # T10028 "Topic Modeling" (OpenAlex's label for LLM
+                                            # work), T10181 "Natural Language Processing Techniques":
+                                            # keyword-free "topic feed" of new journal papers
+
+watch: []                              # pages whose matching items are always reported
+
+people:
+  enabled: false
+  citations_of_my_work: false          # needs reader.identity
+  follow_authors: []                   # e.g. {name: "", openalex_author_id: "A..."}
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 5
+  remind_within_days: 45            # raised after the first run: paper deadlines show earlier
+  include_student_items: true
+  watch_list:
+    - {name: "ACL Rolling Review (ARR)", url: "https://aclrollingreview.org/dates", notes: "Review cycles behind ACL, NAACL, EMNLP, EACL, COLING; submission, author response and commitment dates"}
+    - {name: "ACL 2027", url: "https://2027.aclweb.org/", notes: "65th Annual Meeting, Kyoto, Japan, 17-22 Aug 2027; ARR submission 4 Jan 2027"}
+    - {name: "NAACL 2027", url: "https://2027.naacl.org/calls/main_conference_papers/", notes: "San Francisco, 1-5 Jun 2027; commitment 23 Dec 2026"}
+    - {name: "EMNLP 2027", url: "", notes: "official site not up yet (tentatively early Nov 2027); find via aclweb.org"}
+    - {name: "ICML 2027", url: "https://icml.cc/Conferences/2027/Dates", notes: "abstracts 14 Jan 2027, full papers 22 Jan 2027"}
+    - {name: "COLM 2027", url: "https://colm.cc/", notes: "Conference on Language Modeling; 2027 call not out yet"}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  eligibility: "PhD student (third year) at a US university; the advisor can be PI. Not eligible for NSF GRFP (first- and second-year only)."
+  grants_gov:
+    enabled: true                      # US federal opportunities
+    keywords: ["natural language processing", "artificial intelligence", "trustworthy artificial intelligence",
+               "machine learning", "language models"]
+  sources:
+    - {name: "NSF CISE Future Computing Research (Future CoRe), incl. Robust Intelligence", url: "https://www.nsf.gov/funding/opportunities/computer-information-science-engineering-core-programs"}
+    - {name: "NAIRR Pilot resource allocations (compute and models)", url: "https://nairrpilot.org/opportunities/allocations"}
+    - {name: "Schmidt Sciences: Science of Trustworthy AI", url: "https://www.schmidtsciences.org/safetyscience/"}
+
+policy:
+  enabled: true
+  cap: 3
+  sources: ["NIST (Center for AI Standards and Innovation)", "UK AI Security Institute",
+            "OECD (AI policy observatory)", "European Commission AI Office",
+            "Stanford HAI"]
+
+opportunities:                         # for students, postdocs and early-career readers
+  enabled: true
+  cap: 5
+  remind_within_days: 45
+  kinds: [fellowships, internships]
+  sources:                             # official pages checked every run
+    - {name: "Google PhD Fellowship", url: "https://research.google/programs-and-events/phd-fellowship/"}
+    - {name: "NVIDIA Graduate Fellowship", url: "https://research.nvidia.com/graduate-fellowships"}
+    - {name: "Ai2 internships", url: "https://allenai.org/internships"}
+  search_terms: ["NLP PhD fellowship", "LLM research internship PhD summer 2027",
+                 "natural language processing research intern"]
+
+brief:
+  title: "Weekly Research Brief"
+  # window: previous_week              # optional; when not set it follows schedule.cadence
+  week_starts: monday
+  timezone: "America/Los_Angeles"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+  verification: standard               # strict (open every paper's page) | standard (report from a complete record)
+  translate_labels: false
+
+delivery:
+  method: file                         # auto | gmail | smtp | webhook | file
+  to: []                               # file delivery: no recipients
+  subject: "{title} | {start} to {end}"
+  format: html
+  body: full
+  attach_references: false
+  webhook:
+    kind: generic
+
+schedule:                              # when the brief runs
+  cadence: weekly                      # daily | weekly | biweekly | monthly
+  day: monday
+  time: "07:30"                        # local time, HH:MM (keep the quotes)
+  timezone: "America/Los_Angeles"
+
+services:
+  contact_email: ""                    # optional; sent to Crossref/OpenAlex for faster access

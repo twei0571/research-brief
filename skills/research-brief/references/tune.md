@@ -53,6 +53,7 @@ means; do not guess.
 | "send it to Slack / Feishu" | `delivery.method: webhook` with `delivery.webhook.kind`; URL in `secrets.yaml` |
 | "shorter email" | `delivery.body: glance` |
 | "write it in Chinese" | `reader.language: zh-CN`, optionally `brief.translate_labels: true` |
+| "make it bilingual" / 中英双语 | `brief.second_language: zh-CN` (keep `reader.language: en`); remove it to go back to one language |
 | "add a recipient" | add to `delivery.to`; never add an address the reader did not give |
 
 ## After the change

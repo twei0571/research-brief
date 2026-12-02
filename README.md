@@ -17,23 +17,73 @@ Python scripts, written to the open [Agent Skills](https://agentskills.io/specif
 standard, it also installs in OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor and other
 agents that support skills ([Works with](#works-with)).
 
-[中文说明](README.zh-CN.md) · [Sample brief](examples/sample-brief/) · [Works with](#works-with) · [How it works](#how-it-works) · [Profile reference](skills/research-brief/references/profile-schema.md)
+[中文说明](README.zh-CN.md) · [Sample briefs from five fields](#sample-briefs-from-five-fields) · [Works with](#works-with) · [How it works](#how-it-works) · [Profile reference](skills/research-brief/references/profile-schema.md)
 
 <p align="center">
-  <img src="examples/sample-brief/screenshot.png" width="640" alt="The top of a sample brief rendered as an email: the week's highlights and the first verified paper summary">
+  <img src="examples/briefs/oil-gas-methane/screenshot.png" width="640" alt="The top of a sample brief rendered as an email: the week's highlights and the first verified paper summary">
 </p>
 
 <details>
 <summary><b>Show the full sample brief</b> (papers, preprints, conferences, opportunities and run notes)</summary>
 <p align="center">
-  <img src="examples/sample-brief/screenshot-full.png" width="640" alt="The complete sample brief rendered as an email, from the week's highlights to the run notes">
+  <img src="examples/briefs/oil-gas-methane/screenshot-full.png" width="640" alt="The complete sample brief rendered as an email, from the week's highlights to the run notes">
 </p>
 </details>
 
 <sub>A real brief from 2026-12-01 for the example profile of a fictional PhD student who
-studies methane emissions from oil and gas, set up from a five-sentence description. Full text: [Markdown](examples/sample-brief/brief.md) ·
-[HTML](examples/sample-brief/brief.html) · [plain text](examples/sample-brief/brief.txt) ·
-[how it was made](examples/sample-brief/README.md).</sub>
+studies methane emissions from oil and gas, set up from a five-sentence description. Full text: [Markdown](examples/briefs/oil-gas-methane/brief.md) ·
+[HTML](examples/briefs/oil-gas-methane/brief.html) · [plain text](examples/briefs/oil-gas-methane/brief.txt) ·
+[how it was made](examples/briefs/oil-gas-methane/README.md). Briefs from four more fields, and a
+bilingual one, are [below](#sample-briefs-from-five-fields).</sub>
+
+## Sample briefs from five fields
+
+Real briefs for the week of 23 to 29 November 2026. Each was compiled by the skill for a
+fictional reader set up from a five-sentence description. Open the one nearest to your field:
+the sections are the same, filled with what that field publishes and announces.
+
+| Field | Reader (fictional) | One item from that week | Open |
+|---|---|---|---|
+| **Energy and environment** | PhD student measuring methane emissions from oil and gas with satellites and aircraft | Aerial detections at 64 gas compressor stations put annual emissions 84% above the bottom-up inventory | [Brief](examples/briefs/oil-gas-methane/brief.md) · [Profile](examples/profiles/oil-gas-methane.yaml) |
+| **Ecology** | PhD student studying wild bees and other pollinators in farmland | A review of clovers, vetches and other keel-flowered legumes as food for large wild bees, and how farms can grow them | [Brief](examples/briefs/pollinator-ecology/brief.md) · [Profile](examples/profiles/pollinator-ecology.yaml) |
+| **Medicine** | Postdoc in clinical epidemiology: GLP-1 receptor agonists and SGLT2 inhibitors in real-world data | In the All of Us program, only 6.85% of eligible adults with type 2 diabetes and cardiorenal disease started an SGLT2 inhibitor within a year | [Brief](examples/briefs/clinical-epidemiology-glp1/brief.md) · [Profile](examples/profiles/clinical-epidemiology-glp1.yaml) |
+| **Sociology** | PhD student studying eviction, housing insecurity and neighborhood inequality | In subsidized housing, 21% of households are behind on rent each month; extra subsidies help them recover and stay | [Brief](examples/briefs/housing-eviction-sociology/brief.md) · [Profile](examples/profiles/housing-eviction-sociology.yaml) |
+| **Computer science** | PhD student in NLP: factual accuracy and hallucination of large language models | Only about half of the claims a verifier flagged were real hallucinations, and the correction step introduced 35% of the errors left at the end | [Brief](examples/briefs/nlp-llm-factuality/brief.md) · [Profile](examples/profiles/nlp-llm-factuality.yaml) |
+| **Bilingual (English + 中文)** | The energy and environment brief, in two languages | Headings, the opening paragraph and every summary in English and Chinese; dates, links and numbers once | [Brief](examples/briefs/oil-gas-methane-zh-en/brief.md) · [About](examples/briefs/oil-gas-methane-zh-en/README.md) |
+
+Each folder also says how its brief was made and checked. Previews:
+
+<details>
+<summary><b>Ecology</b></summary>
+<p align="center">
+  <img src="examples/briefs/pollinator-ecology/screenshot.png" width="640" alt="Ecology">
+</p>
+</details>
+<details>
+<summary><b>Medicine</b></summary>
+<p align="center">
+  <img src="examples/briefs/clinical-epidemiology-glp1/screenshot.png" width="640" alt="Medicine">
+</p>
+</details>
+<details>
+<summary><b>Sociology</b></summary>
+<p align="center">
+  <img src="examples/briefs/housing-eviction-sociology/screenshot.png" width="640" alt="Sociology">
+</p>
+</details>
+<details>
+<summary><b>Computer science</b></summary>
+<p align="center">
+  <img src="examples/briefs/nlp-llm-factuality/screenshot.png" width="640" alt="Computer science">
+</p>
+</details>
+<details>
+<summary><b>Bilingual (English + 中文)</b></summary>
+<p align="center">
+  <img src="examples/briefs/oil-gas-methane-zh-en/screenshot.png" width="640" alt="Bilingual (English + 中文)">
+</p>
+</details>
+
 
 ## What it feels like
 
@@ -277,6 +327,9 @@ schedule:
 Full reference: [profile-schema.md](skills/research-brief/references/profile-schema.md).
 Examples: [oil and gas methane (PhD student)](examples/profiles/oil-gas-methane.yaml),
 [pollinator ecology (PhD student)](examples/profiles/pollinator-ecology.yaml),
+[clinical epidemiology (postdoc)](examples/profiles/clinical-epidemiology-glp1.yaml),
+[housing and eviction (PhD student, sociology)](examples/profiles/housing-eviction-sociology.yaml),
+[LLM factuality (PhD student, computer science)](examples/profiles/nlp-llm-factuality.yaml),
 [air quality and health (faculty)](examples/profiles/air-quality-health.yaml),
 [hydrology lab (team brief)](examples/profiles/hydrology-lab-team.yaml).
 
@@ -326,6 +379,13 @@ adjust a cap), and applies them after you agree. See
 installs in any agent that supports Agent Skills (`SKILL.md`), can run Python and can search
 the web: OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Amp and others. See
 [Works with](#works-with).
+
+**Can the brief be in another language, or in two?** English is the default. When you talk to
+the agent in another language, setup asks whether you want English, your language alone
+(`reader.language`), or a bilingual brief, English first and then your language
+(`brief.second_language`, for example `zh-CN`). In a bilingual brief, headings, the opening
+paragraph and every summary appear in both languages, while dates, links and numbers appear
+once. See the [bilingual sample](examples/briefs/oil-gas-methane-zh-en/).
 
 **Does it need Claude?** No. The instructions name capabilities (a shell, web search, web
 fetch, an email tool if there is one), not vendor tools, so any agent that supports Agent
@@ -392,6 +452,10 @@ or use SMTP, which reads the files without passing them through the model.
 - A run is a long task, counted against your AI plan like any other task.
 - End-to-end testing so far is in Claude Code; reports from the other agents in
   [Works with](#works-with) are welcome.
+- In conference- and arXiv-first fields such as computer science, proceedings without an ISSN
+  (ACL, NeurIPS) are not tracked as journals, and each topic search reads its first 50 results,
+  so a busy week's preprints are sampled rather than covered in full
+  ([computer science sample](examples/briefs/nlp-llm-factuality/)).
 - The brief tells you what to read. It does not replace reading it.
 
 ## Roadmap
@@ -400,7 +464,8 @@ Done in this version: webhook delivery, Zotero library import, RIS/BibTeX export
 loop, topic feed, opportunities, standard verification mode, one-command `collect.py`,
 support for any Agent Skills tool with `tools/install.py`.
 
-Later: end-to-end tests in Codex, Gemini CLI, Copilot and Cursor; Zotero sync-back of
+Later: arXiv category feeds and deeper preprint search for arXiv-first fields; end-to-end
+tests in Codex, Gemini CLI, Copilot and Cursor; Zotero sync-back of
 selected papers; RSS for journals poorly covered by Crossref; more chat platforms; shared
 per-field conference and funding calendars.
 

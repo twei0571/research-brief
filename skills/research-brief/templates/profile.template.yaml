@@ -115,6 +115,8 @@ brief:
   at_a_glance_bullets: 5
   verification: strict              # strict (open every paper's page) | standard (report from a complete record)
   translate_labels: false           # true: section headings and field labels in reader.language
+  second_language: ""               # e.g. zh-CN: bilingual brief (lead, summaries and relevance
+                                    # repeated in this language); empty = one language
 
 delivery:
   method: auto                      # auto | gmail | smtp | webhook | file

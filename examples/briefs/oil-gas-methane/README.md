@@ -1,4 +1,4 @@
-# Sample brief
+# Sample brief: energy and environment (oil and gas methane)
 
 A real brief, compiled on 2026-12-02 (UTC) by the skill in Claude Code for a fictional PhD
 student who studies methane emissions from oil and gas, for the week of Monday 2026-11-23 to
@@ -7,7 +7,7 @@ Sunday 2026-11-29.
 The reader was set up from a five-sentence description only (no ORCID, no Google Scholar):
 Setup drafted the topics, keywords, 18 journals, conferences, funders, policy sources and
 opportunity sources, and the run followed with `verification: standard` and delivery set to
-`file`. The profile is [`oil-gas-methane.yaml`](../profiles/oil-gas-methane.yaml). After the
+`file`. The profile is [`oil-gas-methane.yaml`](../../profiles/oil-gas-methane.yaml). After the
 run, the keyword suggestions from its Run notes were applied to it: "methane detection",
 "methane budget" and "methane sources" added; "inverse modeling" moved from the core topics to
 an adjacent topic, because it pulled off-topic papers into discovery; "beef cattle" added to
@@ -33,5 +33,5 @@ blocked automated access (pubs.acs.org, ScienceDirect, agu.org, iea.org and othe
 dropped because its page dated it after the window, and what was checked without anything new
 (funding, policy).
 
-An earlier sample, for a fictional PhD student in pollinator ecology, is kept as a profile:
-[`pollinator-ecology.yaml`](../profiles/pollinator-ecology.yaml).
+A bilingual (English and Chinese) version of this brief is in
+[../oil-gas-methane-zh-en/](../oil-gas-methane-zh-en/).

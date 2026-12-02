@@ -43,8 +43,13 @@ Ask in one round:
 - "Share whatever is easiest: your **Google Scholar** profile, **ORCID**, a personal or lab
   **homepage**, a **CV** (PDF or Word), or a few recent papers. Or describe your research in
   three to five sentences."
-- Role (PhD student, postdoc, faculty, research staff, industry researcher), country (used for
-  funding eligibility), and the language the brief should be written in.
+- Role (PhD student, postdoc, faculty, research staff, industry researcher) and country (used
+  for funding eligibility).
+- Language: English by default. If the reader writes to you in another language, or names one,
+  ask once: "English, <their language>, or bilingual (English first, then <their language>)?"
+  Bilingual sets `reader.language: en` and `brief.second_language: <tag>` (for example `zh-CN`);
+  their language alone sets `reader.language: <tag>`, with `brief.translate_labels: true` if
+  they also want headings and labels translated.
 - Is the brief for **you alone** or for a **team** (a lab or project group)? For a team, ask for
   each member's name or role and focus in one line.
 
@@ -82,6 +87,7 @@ Draft, then show it compactly in one message and ask the reader to correct it:
 - **Summary** (`reader.summary`): two to five sentences in plain words, in the reader's own
   terms. This is what you will judge relevance against every week.
 - **Core topics** (2 to 4) and **adjacent topics** (2 to 4), each with 4 to 10 keywords.
+  Keep the total under 60 keywords; `validate_profile.py` warns above that.
   - Prefer specific phrases ("wildfire smoke exposure") over single generic words
     ("water", "energy"), which flood the screening list.
   - Include spelling variants and abbreviations (modeling / modelling, LCA / life cycle
@@ -98,8 +104,16 @@ Draft, then show it compactly in one message and ask the reader to correct it:
   IJERPH, Applied Sciences) with `scored_only: true`: they publish so many papers that listing
   all titles would drown the screening file, so only keyword-matched items are shown. Split them into groups when the reader wants different caps,
   typically "Key journals" (cap 5 to 8) and "Field journals" (cap 4 to 6).
-- **Preprints**: on or off, and which servers matter (arXiv, SSRN, EarthArXiv, bioRxiv,
-  medRxiv, Research Square). Cap 1 to 3.
+- **Preprints**: on or off, and which servers matter (arXiv, bioRxiv, medRxiv, EarthArXiv,
+  SSRN, SocArXiv, PsyArXiv, OSF Preprints, Research Square). A server name matches OpenAlex
+  source names as a substring ("SocArXiv" works). Cap 1 to 3; 4 to 6 where most new work
+  appears first as preprints (computer science, much of physics).
+- **Conference-first fields** (computer science, parts of engineering): proceedings such as
+  ACL or NeurIPS have no ISSN, so follow them through conference deadlines and preprints, not
+  journal groups. Set `conferences.remind_within_days` to 45 to 60 so paper deadlines show up
+  early. Discovery reads the first 50 results of each topic search, so in very active areas
+  the brief samples the week's preprints rather than covering all of them; say so to the
+  reader.
 - **Topic feed** (optional): copy the OpenAlex topic ids (`T…`) that `footprint.md` prints
   next to the reader's main topics into `papers.discovery.openalex_topics`. Each week the most
   cited new journal papers in those topics are listed without any keyword, which catches
@@ -199,6 +213,10 @@ Ask in one round: where to send the brief, and how often and when.
 1. Resolve journal ISSNs: `resolve_journals.py "<name>" "<name>" …`. Paste the ISSNs. Ask the
    reader when a name is ambiguous. Drop ISSNs of discontinued or merged titles: the JGR
    sections, for example, also return the pre-2013 all-sections ISSNs (0148-0227, 2156-2202).
+   The resolver can also pick a historic ISSN (NEJM, JAMA, The Lancet) or an edition in another
+   language (it once picked a Chinese edition for "The BMJ"): check each pick at
+   `https://api.crossref.org/journals/<issn>/works?rows=1&sort=published&order=desc` and keep
+   ISSNs with items from the past year.
 2. Start from [../templates/profile.template.yaml](../templates/profile.template.yaml) and
    write `<workspace>/profile.yaml`. Keep the comments; they help the reader edit it later.
 3. Run `validate_profile.py --workspace <workspace>`. Fix every error; mention warnings that

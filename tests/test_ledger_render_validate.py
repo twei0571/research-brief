@@ -176,6 +176,14 @@ class LedgerParsingTests(unittest.TestCase):
         self.assertEqual(items[1]["section"], "C. Other")
         self.assertEqual(items[1]["url"], "https://example.org/x")
 
+    def test_bilingual_heading_is_filed_under_its_first_language(self):
+        text = ("# Brief\n\n## B. New papers: Key journals · 新论文：重点期刊\n\n"
+                "### [B1] A title\n- **Source:** <https://doi.org/10.5555/abc>\n"
+                "- **摘要:** 中文摘要。\n")
+        items = ledger.parse_brief_items(text)
+        self.assertEqual(items[0]["section"], "B. New papers: Key journals")
+        self.assertEqual(items[0]["doi"], "10.5555/abc")
+
 
 class LedgerCommandTests(WorkspaceCase):
     def records(self):
@@ -858,6 +866,28 @@ class ValidateProfileTests(unittest.TestCase):
 
     def mismatch_warnings(self, report):
         return [w for w in report.warnings if w["code"] == "window_cadence_mismatch"]
+
+    def test_second_language(self):
+        def report_for(second, primary="en"):
+            profile = yaml.safe_load((EXAMPLES / "oil-gas-methane.yaml").read_text(encoding="utf-8"))
+            profile["reader"]["language"] = primary
+            profile["brief"]["second_language"] = second
+            return validate_profile.validate(profile)
+
+        def found(items):
+            return [(i["path"], i["code"]) for i in items if i["path"] == "brief.second_language"]
+
+        for ok in ("zh-CN", "es", "pt-BR", "", None):
+            report = report_for(ok)
+            self.assertEqual(found(report.errors), [], ok)
+            self.assertEqual(found(report.warnings), [], ok)
+        for bad in ("Chinese (simplified)", 5, "zh_CN"):
+            report = report_for(bad)
+            self.assertEqual(found(report.errors), [("brief.second_language", "bad_language")], bad)
+        report = report_for("EN")
+        self.assertEqual(found(report.warnings), [("brief.second_language", "same_language")])
+        report = report_for("en", primary="zh-CN")
+        self.assertEqual(found(report.warnings), [])
 
     def test_window_and_cadence_that_agree_do_not_warn(self):
         for cadence, window in (("daily", "last_n_days"), ("weekly", "previous_week"),

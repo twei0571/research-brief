@@ -1,0 +1,199 @@
+# Weekly Research Brief profile (schema_version 1)
+# Example profile: a postdoctoral fellow in clinical epidemiology who studies the cardiovascular and kidney outcomes of GLP-1 receptor agonists and SGLT2 inhibitors (fictional reader).
+# Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar).
+# Its first brief is in examples/briefs/clinical-epidemiology-glp1/. Copy it to ~/.research-brief/profile.yaml to try it.
+# Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
+# Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
+schema_version: 1
+
+reader:
+  name: "Example Reader (fictional)" # used in the greeting line only
+  role: "Postdoctoral fellow"       # e.g. PhD student, postdoc, faculty, research staff
+  field: "clinical epidemiology; cardiometabolic pharmacoepidemiology"
+  country: "United States"          # used to judge funding eligibility
+  language: "en"                    # language of the brief: en, zh-CN, es, ...
+  summary: >-
+    Postdoctoral fellow in clinical epidemiology at a US academic medical center. I study the
+    cardiovascular and kidney outcomes of GLP-1 receptor agonists and SGLT2 inhibitors in people
+    with type 2 diabetes and obesity. I use real-world data from electronic health records and
+    insurance claims, with target trial emulation and other causal inference methods. I follow
+    the major trials of these drugs and new guidelines and regulatory decisions on them.
+  identity:                         # optional; enables "new papers citing your work"
+    orcid: ""                       # 0000-0000-0000-0000
+    openalex_author_id: ""          # A5xxxxxxxxx
+    google_scholar_url: ""
+    homepage: ""
+    works: []                       # DOIs of your own papers; used for citation tracking when
+                                    # OpenAlex has no author record for you
+
+# audience:                         # uncomment for a team brief
+#   type: team
+#   team_name: ""
+#   members:
+#     - {name: "", focus: "", keywords: []}
+
+topics:
+  core:                             # 2-4 topics; specific multi-word phrases work best
+    - name: "GLP-1 receptor agonists and related incretin drugs"
+      keywords: ["GLP-1 receptor agonist", "GLP-1 RA", "GLP-1RA", "glucagon-like peptide-1",
+                 "semaglutide", "tirzepatide", "liraglutide", "dulaglutide", "orforglipron",
+                 "retatrutide"]
+    - name: "SGLT2 inhibitors"
+      keywords: ["SGLT2 inhibitor", "SGLT2i", "SGLT-2 inhibitor", "sodium-glucose cotransporter 2",
+                 "sodium-glucose cotransporter-2", "empagliflozin", "dapagliflozin",
+                 "canagliflozin", "ertugliflozin", "sotagliflozin"]
+    - name: "Target trial emulation and pharmacoepidemiology"
+      keywords: ["target trial emulation", "emulated target trial", "target trial",
+                 "active comparator new user", "active-comparator new-user", "new-user design",
+                 "pharmacoepidemiology"]
+  adjacent:                         # 2-4 topics of secondary interest
+    - name: "Cardiovascular and kidney outcomes in diabetes"
+      keywords: ["major adverse cardiovascular events", "MACE", "heart failure hospitalization",
+                 "hospitalization for heart failure", "chronic kidney disease", "kidney failure",
+                 "eGFR decline", "diabetic kidney disease", "cardiovascular-kidney-metabolic",
+                 "cardiorenal"]
+    - name: "Type 2 diabetes and obesity treatment"
+      keywords: ["type 2 diabetes", "obesity", "anti-obesity medication", "obesity pharmacotherapy",
+                 "incretin", "DPP-4 inhibitor", "finerenone", "metformin", "bariatric surgery"]
+    - name: "Causal inference with health records and claims"
+      keywords: ["causal inference", "propensity score", "inverse probability weighting",
+                 "electronic health records", "claims data", "real-world evidence",
+                 "comparative effectiveness", "instrumental variable", "immortal time bias"]
+  exclude_keywords: ["mice", "murine", "rat model", "zebrafish"]   # recurring false positives
+
+papers:
+  groups:                           # one section per group, each with its own cap
+    - name: "Key journals"
+      cap: 6
+      journals:                     # issn filled by resolve_journals.py
+        - {name: "New England Journal of Medicine", issn: ["0028-4793", "1533-4406"]}
+        - {name: "The Lancet", issn: ["0140-6736", "1474-547X"]}
+        - {name: "JAMA", issn: ["0098-7484", "1538-3598"]}
+        - {name: "The BMJ", issn: ["1756-1833", "0959-8138"], scored_only: true}   # many news items a week
+        - {name: "JAMA Internal Medicine", issn: ["2168-6106", "2168-6114"]}
+        - {name: "Annals of Internal Medicine", issn: ["0003-4819", "1539-3704"]}
+        - {name: "Diabetes Care", issn: ["0149-5992", "1935-5548"]}
+        - {name: "The Lancet Diabetes & Endocrinology", issn: ["2213-8587", "2213-8595"]}
+                                      # add scored_only: true for high-volume journals (Nature
+                                      # Communications, PNAS, Scientific Reports, ...): only
+                                      # keyword matches are listed
+    - name: "Field journals"
+      cap: 5
+      journals:
+        - {name: "Diabetologia", issn: ["0012-186X", "1432-0428"]}
+        - {name: "Diabetes, Obesity and Metabolism", issn: ["1462-8902", "1463-1326"]}
+        - {name: "Circulation", issn: ["0009-7322", "1524-4539"]}
+        - {name: "Journal of the American College of Cardiology", issn: ["0735-1097", "1558-3597"]}
+        - {name: "Journal of the American Society of Nephrology", issn: ["1046-6673", "1533-3450"]}
+        - {name: "Kidney International", issn: ["0085-2538", "1523-1755"]}
+        - {name: "Clinical Journal of the American Society of Nephrology", issn: ["1555-9041", "1555-905X"]}
+        - {name: "American Journal of Epidemiology", issn: ["0002-9262", "1476-6256"]}
+        - {name: "Pharmacoepidemiology and Drug Safety", issn: ["1053-8569", "1099-1557"]}
+        - {name: "JAMA Network Open", issn: ["2574-3805"], scored_only: true}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: ["medRxiv"]            # e.g. ["arXiv", "SSRN"]; empty = any server
+  discovery:
+    enabled: true                   # also search beyond the listed journals
+    cap: 3
+    openalex_topics: ["T10401", "T10408", "T12539"]   # Diabetes Treatment and Management;
+                                    # Chronic Kidney Disease and Diabetes; Pharmacology and
+                                    # Obesity Treatment (keyword-free "topic feed")
+
+watch: []                           # pages whose matching items are always reported, e.g.
+# - name: "Nature Climate Change: Analysis articles"
+#   url: "https://www.nature.com/nclimate/research-articles?type=analysis"
+#   rule: "Every article of type Analysis published in the window, regardless of topic."
+#   cap: 10
+
+people:
+  enabled: false
+  citations_of_my_work: false       # needs reader.identity
+  follow_authors: []                # e.g. {name: "", openalex_author_id: "A..."}
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 5
+  remind_within_days: 30
+  include_student_items: true
+  watch_list:
+    - {name: "ADA 87th Scientific Sessions (American Diabetes Association)", url: "https://professional.diabetes.org/scientific-sessions", notes: "June 18-21, 2027, Washington, DC; abstracts due 2027-01-05"}
+    - {name: "SER 2027 Annual Meeting (Society for Epidemiologic Research)", url: "https://epiresearch.org/annual-meeting/", notes: "June 15-18, 2027, Detroit; abstracts and travel award scholarships close 2027-01-13"}
+    - {name: "ISPE 43rd Annual Meeting (International Society for Pharmacoepidemiology)", url: "https://www.pharmacoepi.org/meetings/annual-conference", notes: "August 21-25, 2027, Seattle; call for abstracts not yet posted"}
+    - {name: "EASD 2027 (63rd Annual Meeting of the European Association for the Study of Diabetes)", url: "https://www.easd.org/annual-meeting/", notes: "21-24 September 2027, Budapest"}
+    - {name: "ASN Kidney Week 2027 (American Society of Nephrology)", url: "https://www.asn-online.org/education/kidneyweek/", notes: "October 27-31, 2027, San Diego"}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  eligibility: "Postdoctoral fellow at a US academic medical center; can apply directly for NIH career development (K99/R00, K01/K23 when eligible) and foundation fellowships; a faculty mentor can be PI on R-series and foundation research grants."
+  grants_gov:
+    enabled: true                   # US federal opportunities
+    keywords: ["type 2 diabetes", "chronic kidney disease", "cardiovascular disease", "obesity",
+               "pharmacoepidemiology", "career development award"]
+  sources:
+    - {name: "NIDDK Current Funding Opportunities", url: "https://www.niddk.nih.gov/research-funding/current-opportunities"}
+    - {name: "PCORI Funding Opportunities", url: "https://www.pcori.org/funding-opportunities"}
+    - {name: "American Diabetes Association: Current Funding Opportunities", url: "https://professional.diabetes.org/research-grants/current-funding-opportunities"}
+
+policy:
+  enabled: true
+  cap: 3
+  sources: ["U.S. Food and Drug Administration (FDA)", "European Medicines Agency (EMA)",
+            "American Diabetes Association (Standards of Care in Diabetes)",
+            "KDIGO (Kidney Disease: Improving Global Outcomes)",
+            "American Heart Association / American College of Cardiology guidelines",
+            "Centers for Medicare & Medicaid Services (CMS)"]
+
+opportunities:                      # for students, postdocs and early-career readers
+  enabled: true
+  cap: 5
+  remind_within_days: 45
+  kinds: [fellowships, jobs, awards]   # any subset
+  sources:                          # official pages checked every run
+    - {name: "NIDDK K Awards (career development)", url: "https://www.niddk.nih.gov/research-funding/process/apply/funding-mechanisms/k-awards"}
+    - {name: "NIH K99/R00 Pathway to Independence (activity code page)", url: "https://grants.nih.gov/funding/activity-codes/K99"}
+    - {name: "NIH Loan Repayment Programs", url: "https://grants.nih.gov/funding/funding-categories/lrp"}
+  search_terms: ["pharmacoepidemiology faculty position", "clinical epidemiology assistant professor diabetes",
+                 "cardiometabolic epidemiology postdoctoral fellowship"]
+
+brief:
+  title: "Weekly Research Brief"
+  # window: previous_week           # optional; when not set it follows schedule.cadence (daily ->
+                                    # last_n_days with days: 1, weekly -> previous_week, biweekly ->
+                                    # previous_two_weeks, monthly -> previous_month). Set it only to
+                                    # override: previous_week | previous_two_weeks | previous_month | last_n_days
+  # days: 7                         # only used with last_n_days
+  week_starts: monday
+  timezone: "America/New_York"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+  verification: standard            # strict (open every paper's page) | standard (report from a complete record)
+  translate_labels: false           # true: section headings and field labels in reader.language
+  second_language: ""               # e.g. zh-CN: bilingual brief (lead, summaries and relevance
+                                    # repeated in this language); empty = one language
+
+delivery:
+  method: file                      # auto | gmail | smtp | webhook | file
+  to: []                            # recipient addresses; setup proposes your AI account's email
+                                    # (when known) and writes it here only after you confirm it
+  subject: "{title} | {start} to {end}"
+  format: html                      # html (with a plain-text alternative) | text
+  body: full                        # full | glance (short body, full brief attached)
+  attach_references: false          # true: attach references.ris and references.bib (Zotero)
+  webhook:
+    kind: generic                   # slack | discord | teams | feishu | wecom | generic
+                                    # (the URL goes in secrets.yaml or WRB_WEBHOOK_URL)
+
+schedule:                           # when the brief runs; setup asks "How often, and when?"
+  cadence: weekly                   # daily | weekly | biweekly | monthly
+  day: monday                       # weekly/biweekly: a weekday; monthly: 1-28 or "first monday";
+                                    # daily: ignored
+  time: "07:30"                     # local time, HH:MM (keep the quotes)
+  timezone: "America/New_York"      # time zone of `time`; defaults to brief.timezone
+
+services:
+  contact_email: ""                 # optional; sent to Crossref/OpenAlex for faster access

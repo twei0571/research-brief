@@ -1,0 +1,180 @@
+# Weekly Research Brief profile (schema_version 1)
+# Example profile: a PhD student in sociology who studies housing insecurity, eviction and neighborhood inequality in US cities (fictional reader).
+# Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar).
+# Its first brief is in examples/briefs/housing-eviction-sociology/. Copy it to ~/.research-brief/profile.yaml to try it.
+# Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
+# Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
+schema_version: 1
+
+reader:
+  name: "Example Reader (fictional)"  # used in the greeting line only
+  role: "PhD student (fourth year)"  # e.g. PhD student, postdoc, faculty, research staff
+  field: "sociology (urban sociology, housing, demography)"
+  country: "United States"          # used to judge funding eligibility
+  language: "en"                    # language of the brief: en, zh-CN, es, ...
+  summary: >-
+    Fourth-year sociology PhD student at a US public university studying housing insecurity,
+    eviction and residential mobility, and how they shape neighborhood inequality and
+    children's outcomes in US cities. Uses administrative eviction (court) records and
+    longitudinal surveys together with in-depth interviews. Publishes in journals such as
+    American Sociological Review, Social Forces and City & Community, and follows demography
+    and urban policy research.
+  identity:                         # optional; enables "new papers citing your work"
+    orcid: ""                       # 0000-0000-0000-0000
+    openalex_author_id: ""          # A5xxxxxxxxx
+    google_scholar_url: ""
+    homepage: ""
+    works: []                       # DOIs of your own papers; used for citation tracking when
+                                    # OpenAlex has no author record for you
+
+topics:
+  core:                             # 2-4 topics; specific multi-word phrases work best
+    - name: "Eviction and housing insecurity"
+      keywords: ["eviction", "eviction filing", "housing insecurity", "housing instability",
+                 "housing hardship", "forced move", "rent burden",
+                 "rent burdened", "eviction moratorium", "landlord-tenant"]
+    - name: "Residential mobility and neighborhood inequality"
+      keywords: ["residential mobility", "residential instability", "neighborhood inequality", "neighborhood disadvantage", "neighborhood effects",
+                 "residential segregation", "concentrated poverty",
+                 "gentrification", "Moving to Opportunity"]
+    - name: "Housing, mobility and children's outcomes"
+      keywords: ["school mobility", "family homelessness", "homeless children",
+                 "children's residential mobility", "childhood residential mobility",
+                 "doubled up", "doubling up"]
+    - name: "Eviction records and housing panel data (methods)"
+      keywords: ["eviction records", "eviction court records", "housing court", "Eviction Lab",
+                 "Fragile Families", "Future of Families and Child Wellbeing Study",
+                 "Panel Study of Income Dynamics", "PSID", "American Housing Survey"]
+  adjacent:                         # 2-4 topics of secondary interest
+    - name: "Housing policy and assistance"
+      keywords: ["housing choice voucher", "public housing", "affordable housing",
+                 "Low-Income Housing Tax Credit", "LIHTC", "rental assistance",
+                 "emergency rental assistance", "right to counsel", "rent control", "homelessness"]
+    - name: "Urban poverty, family and child well-being"
+      keywords: ["urban poverty", "neighborhood poverty", "intergenerational mobility",
+                 "homeownership", "foreclosure", "child poverty", "child well-being", "children's outcomes"]
+    - name: "Qualitative and mixed methods"
+      keywords: ["in-depth interviews", "qualitative interviews", "mixed methods", "ethnography"]
+  exclude_keywords: ["histone", "nucleosome", "chromatin", "cache eviction"]   # "eviction" in biology and computing
+
+papers:
+  groups:                           # one section per group, each with its own cap
+    - name: "Key journals"
+      cap: 6
+      journals:                     # issn filled by resolve_journals.py
+        - {name: "American Sociological Review", issn: ["0003-1224", "1939-8271"]}
+        - {name: "American Journal of Sociology", issn: ["0002-9602", "1537-5390"]}
+        - {name: "Social Forces", issn: ["0037-7732", "1534-7605"]}
+        - {name: "City & Community", issn: ["1535-6841", "1540-6040"]}
+        - {name: "Demography", issn: ["0070-3370", "1533-7790"]}
+        - {name: "Social Problems", issn: ["0037-7791", "1533-8533"]}
+        - {name: "Sociological Science", issn: ["2330-6696"]}
+        - {name: "Annual Review of Sociology", issn: ["0360-0572", "1545-2115"]}
+    - name: "Field journals"
+      cap: 5
+      journals:
+        - {name: "Housing Policy Debate", issn: ["1051-1482", "2152-050X"]}
+        - {name: "Journal of Urban Affairs", issn: ["0735-2166", "1467-9906"]}
+        - {name: "Urban Affairs Review", issn: ["1078-0874", "1552-8332"]}
+        - {name: "Housing Studies", issn: ["0267-3037", "1466-1810"]}
+        - {name: "Journal of Marriage and Family", issn: ["0022-2445", "1741-3737"]}
+        - {name: "Population Research and Policy Review", issn: ["0167-5923", "1573-7829"]}
+        - {name: "Social Science Research", issn: ["0049-089X", "1096-0317"]}
+        - {name: "RSF: The Russell Sage Foundation Journal of the Social Sciences", issn: ["2377-8253", "2377-8261"]}
+        - {name: "Journal of Policy Analysis and Management", issn: ["0276-8739", "1520-6688"]}
+        - {name: "Socius: Sociological Research for a Dynamic World", issn: ["2378-0231"]}
+        - {name: "Proceedings of the National Academy of Sciences", issn: ["0027-8424", "1091-6490"], scored_only: true}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: ["SocArXiv", "SSRN", "OSF Preprints", "Center for Open Science"]   # empty = any server
+  discovery:
+    enabled: true                   # also search beyond the listed journals
+    cap: 3
+    openalex_topics: ["T11464", "T11645"]   # Homelessness and Social Issues; Urban, Neighborhood, and Segregation Studies
+
+watch: []                           # pages whose matching items are always reported
+
+people:
+  enabled: false
+  citations_of_my_work: false       # needs reader.identity
+  follow_authors: []                # e.g. {name: "", openalex_author_id: "A..."}
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 5
+  remind_within_days: 60
+  include_student_items: true
+  watch_list:
+    - {name: "ASA 2027 Annual Meeting (American Sociological Association)", url: "https://www.asanet.org/annual-meeting/", notes: "Chicago, Aug 6-10, 2027; Student Forum travel awards"}
+    - {name: "PAA 2027 Annual Meeting (Population Association of America)", url: "https://www.populationassociation.org/paa2027", notes: "Seattle, Mar 31-Apr 3, 2027"}
+    - {name: "Urban Affairs Association 2027 Conference", url: "https://urbanaffairsassociation.org/conference/", notes: "New York City, Apr 14-16, 2027"}
+    - {name: "Midwest Sociological Society 2027 Annual Meeting", url: "https://www.themss.org/", notes: "Student Paper Competition"}
+    - {name: "SSSP 2027 Annual Meeting (Society for the Study of Social Problems)", url: "", notes: "sssp1.org returned HTTP 502 during setup; find the call for papers by web search"}
+    - {name: "APPAM Fall Research Conference 2027", url: "https://www.appam.org/", notes: "Nov 11-13, 2027; call for proposals usually in spring"}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 60
+  eligibility: "Fourth-year sociology PhD student at a US public university (citizenship not stated); applies directly for student and dissertation awards; the advisor can be PI for larger grants"
+  grants_gov:
+    enabled: true                   # US federal opportunities
+    keywords: ["eviction", "housing stability", "homelessness", "doctoral dissertation", "neighborhood effects", "child poverty"]
+  sources:
+    - {name: "Russell Sage Foundation: application deadlines", url: "https://www.russellsage.org/apply/application-deadlines"}
+    - {name: "William T. Grant Foundation", url: "https://wtgrantfoundation.org/"}
+    - {name: "NSF Sociology Program", url: "https://www.nsf.gov/funding/opportunities/sociology"}
+    - {name: "Washington Center for Equitable Growth: funding opportunities", url: "https://equitablegrowth.org/engage/funding-opportunities/"}
+    - {name: "Horowitz Foundation for Social Policy", url: "https://horowitz-foundation.org/"}
+
+policy:
+  enabled: true
+  cap: 3
+  sources: ["HUD Office of Policy Development and Research", "Joint Center for Housing Studies of Harvard University",
+            "Urban Institute", "National Low Income Housing Coalition", "Eviction Lab (Princeton University)",
+            "U.S. Government Accountability Office"]
+
+opportunities:                      # for students, postdocs and early-career readers
+  enabled: true
+  cap: 5
+  remind_within_days: 60
+  kinds: [fellowships, summer_schools, jobs]
+  sources:                          # official pages checked every run
+    - {name: "Institute for Research on Poverty: training programs", url: "https://www.irp.wisc.edu/training/"}
+    - {name: "Russell Sage Foundation: summer institutes", url: "https://www.russellsage.org/apply/summer-institutes"}
+    - {name: "NAEd/Spencer Dissertation Fellowship", url: "https://www.spencer.org/grant_types/dissertation-fellowship"}
+    - {name: "AAUW American Fellowships", url: "https://www.aauw.org/resources/programs/fellowships-grants/current-opportunities/american/"}
+  search_terms: ["sociology dissertation fellowship", "housing eviction postdoctoral fellow",
+                 "summer institute poverty inequality graduate students", "assistant professor sociology urban housing"]
+
+brief:
+  title: "Weekly Research Brief"
+  # window: previous_week           # optional; when not set it follows schedule.cadence
+  week_starts: monday
+  timezone: "America/Chicago"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+  verification: standard            # strict (open every paper's page) | standard (report from a complete record)
+  translate_labels: false           # true: section headings and field labels in reader.language
+  second_language: ""               # e.g. zh-CN: bilingual brief; empty = one language
+
+delivery:
+  method: file                      # auto | gmail | smtp | webhook | file
+  to: []                            # recipient addresses; written only after the reader confirms them
+  subject: "{title} | {start} to {end}"
+  format: html                      # html (with a plain-text alternative) | text
+  body: full                        # full | glance (short body, full brief attached)
+  attach_references: false          # true: attach references.ris and references.bib (Zotero)
+  webhook:
+    kind: generic                   # slack | discord | teams | feishu | wecom | generic
+
+schedule:                           # when the brief runs
+  cadence: weekly                   # daily | weekly | biweekly | monthly
+  day: monday                       # weekly/biweekly: a weekday; monthly: 1-28 or "first monday"
+  time: "07:30"                     # local time, HH:MM (keep the quotes)
+  timezone: "America/Chicago"       # time zone of `time`; defaults to brief.timezone
+
+services:
+  contact_email: ""                 # optional; sent to Crossref/OpenAlex for faster access

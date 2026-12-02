@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](#环境要求)
 
-[English](README.md) · [样例简报](examples/sample-brief/) · [适用的 AI 工具](#适用的-ai-工具) · [配置说明](skills/research-brief/references/profile-schema.md)
+[English](README.md) · [五个学科的样例简报](#五个学科的样例简报) · [适用的 AI 工具](#适用的-ai-工具) · [配置说明](skills/research-brief/references/profile-schema.md)
 
 **一个 AI 代理 skill：每周替你通读你关注的期刊，给你发一封简短、经过核实的简报。**
 内容包括与你研究相关的新论文、谁引用了你的论文、会议截止日期、你能申请的经费和机会，以及领域内的政策报告。
@@ -17,19 +17,68 @@
 GitHub Copilot、Cursor 等支持 skill 的 AI 工具（见[适用的 AI 工具](#适用的-ai-工具)）。
 
 <p align="center">
-  <img src="examples/sample-brief/screenshot.png" width="640" alt="样例简报的邮件效果：本周要点和第一篇经过核实的论文摘要">
+  <img src="examples/briefs/oil-gas-methane/screenshot.png" width="640" alt="样例简报的邮件效果：本周要点和第一篇经过核实的论文摘要">
 </p>
 
 <details>
 <summary><b>展开完整样例简报</b>（论文、预印本、会议、机会与运行说明）</summary>
 <p align="center">
-  <img src="examples/sample-brief/screenshot-full.png" width="640" alt="完整样例简报的邮件效果，从本周要点到运行说明">
+  <img src="examples/briefs/oil-gas-methane/screenshot-full.png" width="640" alt="完整样例简报的邮件效果，从本周要点到运行说明">
 </p>
 </details>
 
 <sub>2026-12-01 真实生成的样例，读者是示例配置里一位虚构的博士生，研究油气生产的甲烷排放，配置由五句话的研究描述自动生成。全文：
-[Markdown](examples/sample-brief/brief.md) · [HTML](examples/sample-brief/brief.html) ·
-[纯文本](examples/sample-brief/brief.txt) · [生成说明](examples/sample-brief/README.md)。</sub>
+[Markdown](examples/briefs/oil-gas-methane/brief.md) · [HTML](examples/briefs/oil-gas-methane/brief.html) ·
+[纯文本](examples/briefs/oil-gas-methane/brief.txt) · [生成说明](examples/briefs/oil-gas-methane/README.md)。
+另外四个学科的简报和一份中英双语简报见[下文](#五个学科的样例简报)。</sub>
+
+## 五个学科的样例简报
+
+下面都是 2026 年 11 月 23–29 日这一周真实生成的简报，读者都是虚构的，各自只用五句话描述研究方向后自动完成设置。
+挑离你最近的领域看：栏目结构相同，内容是各领域当周真实发表和公布的信息。
+
+| 领域 | 读者（虚构） | 当周的一条内容 | 查看 |
+|---|---|---|---|
+| **能源与环境** | 用卫星和航测研究油气甲烷排放的博士生 | 航测数据显示 64 座天然气压气站的年排放比自下而上清单高 84% | [简报](examples/briefs/oil-gas-methane/brief.md) · [配置](examples/profiles/oil-gas-methane.yaml) |
+| **生态学** | 研究农田野生蜂和其他传粉昆虫的博士生 | 一篇综述：三叶草、野豌豆等蝶形花豆科植物如何为大型野生蜂提供食物，农田又能怎样种植它们 | [简报](examples/briefs/pollinator-ecology/brief.md) · [配置](examples/profiles/pollinator-ecology.yaml) |
+| **医学** | 临床流行病学博士后，用真实世界数据研究 GLP-1 受体激动剂和 SGLT2 抑制剂 | All of Us 数据中，符合条件的 2 型糖尿病合并心肾疾病成人一年内只有 6.85% 开始使用 SGLT2 抑制剂 | [简报](examples/briefs/clinical-epidemiology-glp1/brief.md) · [配置](examples/profiles/clinical-epidemiology-glp1.yaml) |
+| **社会学** | 研究驱逐、住房不稳定和社区不平等的博士生 | 补贴住房中每月平均 21% 的住户拖欠房租，额外补贴能帮他们恢复缴租并留下 | [简报](examples/briefs/housing-eviction-sociology/brief.md) · [配置](examples/profiles/housing-eviction-sociology.yaml) |
+| **计算机** | 研究大语言模型事实准确性与幻觉的自然语言处理博士生 | 核查器标记的论断只有约一半真是幻觉，最终剩下的错误里 35% 是修正这一步引入的 | [简报](examples/briefs/nlp-llm-factuality/brief.md) · [配置](examples/profiles/nlp-llm-factuality.yaml) |
+| **中英双语** | 能源与环境那份简报的双语版 | 栏目标题、导语和每条摘要都有中英两种语言；日期、链接和数字只写一次 | [简报](examples/briefs/oil-gas-methane-zh-en/brief.md) · [说明](examples/briefs/oil-gas-methane-zh-en/README.md) |
+
+每个文件夹里都写明了这份简报是怎么生成和核实的。预览：
+
+<details>
+<summary><b>生态学</b></summary>
+<p align="center">
+  <img src="examples/briefs/pollinator-ecology/screenshot.png" width="640" alt="生态学">
+</p>
+</details>
+<details>
+<summary><b>医学</b></summary>
+<p align="center">
+  <img src="examples/briefs/clinical-epidemiology-glp1/screenshot.png" width="640" alt="医学">
+</p>
+</details>
+<details>
+<summary><b>社会学</b></summary>
+<p align="center">
+  <img src="examples/briefs/housing-eviction-sociology/screenshot.png" width="640" alt="社会学">
+</p>
+</details>
+<details>
+<summary><b>计算机</b></summary>
+<p align="center">
+  <img src="examples/briefs/nlp-llm-factuality/screenshot.png" width="640" alt="计算机">
+</p>
+</details>
+<details>
+<summary><b>中英双语</b></summary>
+<p align="center">
+  <img src="examples/briefs/oil-gas-methane-zh-en/screenshot.png" width="640" alt="中英双语">
+</p>
+</details>
+
 
 ## 用起来是什么样
 
@@ -249,6 +298,9 @@ schedule:
 完整说明：[profile-schema.md](skills/research-brief/references/profile-schema.md)。
 示例：[油气甲烷排放（博士生）](examples/profiles/oil-gas-methane.yaml)、
 [传粉昆虫生态（博士生）](examples/profiles/pollinator-ecology.yaml)、
+[临床流行病学（博士后）](examples/profiles/clinical-epidemiology-glp1.yaml)、
+[住房与驱逐（社会学博士生）](examples/profiles/housing-eviction-sociology.yaml)、
+[大语言模型事实性（计算机博士生）](examples/profiles/nlp-llm-factuality.yaml)、
 [空气质量与健康（教师）](examples/profiles/air-quality-health.yaml)、
 [水文课题组（团队简报）](examples/profiles/hydrology-lab-team.yaml)。
 
@@ -296,6 +348,10 @@ schedule:
 
 **适用于哪些 AI 工具？** 在 Claude Code 中开发并完整实测；也能装进任何支持 Agent Skills（`SKILL.md`）、能运行 Python
 并能联网搜索的 AI 代理：OpenAI Codex、Gemini CLI、GitHub Copilot、Cursor、OpenCode、Amp 等。见[适用的 AI 工具](#适用的-ai-工具)。
+
+**简报能用其他语言，或者做成双语吗？** 默认是英文。如果你用其他语言和 AI 代理交流，设置时会问你要英文、只用你的语言
+（`reader.language`），还是双语：先英文、后你的语言（`brief.second_language`，例如 `zh-CN`）。双语简报里，栏目标题、
+导语和每条摘要都有两种语言，日期、链接和数字只写一次。见[中英双语样例](examples/briefs/oil-gas-methane-zh-en/)。
 
 **一定要用 Claude 吗？** 不需要。skill 里的指令写的是所需能力（命令行、网页搜索、网页抓取、有的话再加邮件工具），
 不绑定某家的工具名，所以任何支持 Agent Skills、能运行 Python 和网页搜索的 AI 代理都能照着执行。
@@ -346,6 +402,8 @@ schedule:
 - Crossref 覆盖不好的期刊暂时无法跟踪（见路线图）。
 - 每次运行是一个较长的任务，和其他任务一样计入你所用 AI 服务的用量。
 - 目前在 Claude Code 中完整实测；欢迎反馈在[其他工具](#适用的-ai-工具)里的使用情况。
+- 在以会议和 arXiv 为主的领域（如计算机），没有 ISSN 的会议论文集（ACL、NeurIPS）无法按期刊跟踪；每次主题检索只读前
+  50 条结果，所以新论文很多的那一周，简报只能抽样看到其中一部分预印本（见[计算机样例](examples/briefs/nlp-llm-factuality/)）。
 - 简报告诉你该读什么，不能代替阅读本身。
 
 ## 路线图
@@ -353,7 +411,7 @@ schedule:
 本版已完成：webhook 发送、Zotero 文献库导入、RIS/BibTeX 导出、反馈调整、主题订阅、机会栏目、standard 核实模式、一条命令 `collect.py`、
 通过 `tools/install.py` 支持所有 Agent Skills 工具。
 
-之后：在 Codex、Gemini CLI、Copilot 和 Cursor 中完整实测；把选中的论文写回 Zotero；为 Crossref 覆盖不好的期刊提供 RSS；更多聊天平台；按领域共享的会议和经费日历。
+之后：为以 arXiv 为主的领域提供 arXiv 分类订阅和更深的预印本检索；在 Codex、Gemini CLI、Copilot 和 Cursor 中完整实测；把选中的论文写回 Zotero；为 Crossref 覆盖不好的期刊提供 RSS；更多聊天平台；按领域共享的会议和经费日历。
 
 ## 相关项目
 

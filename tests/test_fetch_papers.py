@@ -163,13 +163,17 @@ class DropReasonTests(unittest.TestCase):
         for title in ("Correction: Flaring rates", "Corrigendum to “Wetland fluxes”",
                       "Erratum for Smith et al.", "Publisher Correction: X", "Author Correction: Y",
                       "Retraction Note: Z", "Retraction: Z", "Expression of Concern: W",
-                      "Withdrawal notice", "WITHDRAWN: duplicate", "  correction to: spacing"):
+                      "Withdrawal notice", "WITHDRAWN: duplicate", "  correction to: spacing",
+                      "Notice of Retraction and Replacement: Lee et al.", "Error in Figure 2",
+                      "Errors in Results and Table 3", "Coding Errors Affecting Results",
+                      "Incorrect Data in Table 1", "Error in Author Affiliations"):
             self.assertTrue(fp.drop_reason(title).startswith("correction or notice"), title)
 
     def test_keeps_research_titles(self):
         for title in ("Correctional facilities and energy use", "Errata-free methane inventories",
                       "Retractable roofs for solar parks", "Methane leak risk",
-                      "Editorial board diversity in energy journals"):
+                      "Editorial board diversity in energy journals",
+                      "Errors in self-reported methane emissions", "Incorrect beliefs about wetlands"):
             self.assertIsNone(fp.drop_reason(title), title)
 
     def test_update_to_openalex_type_front_matter_and_missing_title(self):

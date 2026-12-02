@@ -47,7 +47,7 @@ research-brief/
 │                    fetch_funding.py  ledger.py  render_brief.py
 │                    send_email.py  validate_profile.py
 ├── examples/profiles/*.yaml               ← example profiles (fictional readers)
-├── examples/sample-brief/                 ← a real sample run
+├── examples/briefs/                       ← real sample runs, one folder per field
 ├── tests/                                 ← unittest, offline fixtures
 └── docs/  DESIGN.md  PRODUCT.md
 ```
@@ -829,6 +829,17 @@ create the scheduled task (scheduling.md) and what setup asks for ("How often, a
 Validator: `cadence` from the set; `day` a weekday name, an integer 1–28 or "first <weekday>";
 `time` `^\d{2}:\d{2}$`; `timezone` non-empty text. All optional; defaults weekly, monday,
 07:30, `brief.timezone`.
+
+### 10.14 Bilingual briefs (2026-12-02)
+
+`brief.second_language` (optional language tag, for example `zh-CN`) makes the brief bilingual.
+The brief is written in `reader.language` (English by default) first; headings show both
+languages; the lead paragraph and each item's summary and relevance line are repeated in the
+second language, and paper titles get a translated line; facts (dates, links, amounts, IDs)
+appear once, so the two versions cannot disagree. Run notes stay in the first language. Setup
+asks when the reader talks to the agent in another language: English, that language, or
+bilingual. `validate_profile.py` checks the tag and warns when it equals `reader.language`.
+Format: references/sections.md "Bilingual briefs".
 
 ### 10.13 Multi-agent support (2026-12-01)
 

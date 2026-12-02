@@ -34,6 +34,12 @@ All notable changes to this project are listed here. The format follows
 - Recipient default: the email of the reader's AI account when the agent knows it (otherwise
   asked), written only after the reader confirms it at setup.
 - Flexible brief layout: empty sections omitted, shorter HTML, muted run notes.
+- Bilingual briefs: `brief.second_language` (for example `zh-CN`) repeats the headings, the
+  opening paragraph, summaries and relevance lines in a second language, with facts written
+  once; setup asks when the reader writes in another language.
+- Sample briefs from five fields (energy and environment, ecology, medicine, sociology,
+  computer science) and a bilingual English and Chinese sample, each a real run with its
+  profile, under `examples/briefs/`.
 - Portable to any agent that supports the Agent Skills standard (OpenAI Codex, Gemini CLI,
   GitHub Copilot, Cursor, OpenCode, Amp and others): agent-neutral skill
   instructions, `tools/install.py` (installs to `~/.agents/skills/` and `~/.claude/skills/`),

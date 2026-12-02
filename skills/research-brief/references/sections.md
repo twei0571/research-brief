@@ -64,7 +64,9 @@ are present, so letters differ between readers and weeks. IDs are the letter plu
 
 ## Language
 
-The prose (opening, summaries, relevance lines, Run notes) is written in `reader.language`.
+The prose (opening, summaries, relevance lines, Run notes) is written in `reader.language`
+(English by default); a bilingual brief adds a second language
+([Bilingual briefs](#bilingual-briefs)).
 Titles stay as published. Section headings and field labels stay in English unless
 `brief.translate_labels: true`; then use the reader's language. For `zh-CN`:
 
@@ -91,10 +93,49 @@ them: "Also noted (title only)" and "Checked, nothing new".
 The parser does not depend on the other label text; headings still need the `## <Letter>. ` prefix
 and items the `### [<ID>] ` form.
 
+### Bilingual briefs
+
+When `brief.second_language` is set (for example `zh-CN`) and differs from `reader.language`,
+the brief is bilingual: it is written in `reader.language` first, and the prose a reader acts on
+is repeated in the second language.
+
+- Section headings carry both languages, joined by ` · `:
+  `## B. New papers: Key journals · 新论文：重点期刊`. The `# ` title line, the header line and the
+  Run notes stay in `reader.language` only.
+- The opening lead paragraph is followed by the same paragraph in the second language. Opening
+  bullets (such as Counts) may be repeated in the second language right below each one; the
+  pair counts as one bullet for `brief.at_a_glance_bullets`.
+- Each item keeps one title (as published), one Source or Link line and its facts (dates,
+  deadlines, amounts, links) once. After the item's own fields, add with labels in the second
+  language: for papers, the translated title, the summary and the relevance line (level
+  translated too); for conferences, funding, opportunities and policy items, the summary, and
+  the Note when it asks the reader to act (zh-CN label `备注`).
+- Numbers, units and IDs are identical in both versions. Dates and names follow the second
+  language's usual forms (2027 年 1 月 12 日; standard translated names of places and
+  organizations). Use the field's standard term; when there is none, give the English term in
+  parentheses at first use. Tags such as "(Summary from the indexed abstract.)" and "Not yet
+  peer reviewed." are translated too (zh-CN: （摘要依据索引摘要撰写。）, 尚未经同行评审。).
+- Keep the `- **Label:** value` form with an ASCII colon, so the renderer reads the labels.
+- `brief.length_words` counts the first-language text. The ledger records each section under
+  its first-language heading, so a bilingual brief and a one-language brief file items alike.
+
+For `zh-CN`:
+
+```markdown
+### [B1] Exact title as published
+- **Source:** Journal · Article · Published online 2026-11-24 · <https://doi.org/10.xxxx/…>
+- **Summary:** What was done, the main finding with its key number, why it matters.
+- **Relevance:** High — one short reason.
+- **标题:** 标题的中文译名
+- **摘要:** 与英文摘要内容一致的中文摘要，数字相同。
+- **相关性:** 高——理由。
+```
+
 ## A. This week
 
 A short lead paragraph (2 to 4 sentences, written for this reader) says what mattered, with IDs
-in brackets; bullets are optional. If bullets are used, they follow this pattern:
+in brackets; bullets are optional (a lone Counts bullet after the paragraph is fine). If
+highlight bullets are used, they follow this pattern:
 
 - First bullet: `**Top item:**` the single most important item, why it matters to this
   reader, and its ID.
@@ -126,13 +167,16 @@ in brackets; bullets are optional. If bullets are used, they follow this pattern
   | Only the record's `online_date` with `date_basis: published-online` | `Published online YYYY-MM-DD` |
   | Only the DOI registration date (`date_basis: doi-registered`) | `Online YYYY-MM-DD` |
   | Discovery item (`date_basis: openalex-publication-date`) | the publisher page's date with the matching label; if none is shown, `Published YYYY-MM-DD` |
+  | Discovery item whose page is blocked, dated from Crossref (`https://api.crossref.org/works/<doi>`) | `Published online YYYY-MM-DD` when Crossref has an online date, else `Online YYYY-MM-DD` |
   | Accepted manuscript posted before the final version | `Accepted manuscript online YYYY-MM-DD` |
   | Paper first indexed this week but online earlier ([verification.md](verification.md), late indexing) | `Published online YYYY-MM-DD (newly indexed)` |
 
 - **Summary**: when it is based on the indexed abstract instead of the publisher page (the
   page blocked automated access, or showed no abstract), end it with
-  `(Summary from the indexed abstract.)` An openly available PDF of the same paper counts as
-  the publisher page.
+  `(Summary from the indexed abstract.)` This applies to every item whose page you opened or
+  tried, including discovery items and preprints opened only for their date. An openly
+  available PDF of the same paper counts as the publisher page. A preprint that needs both
+  ends with "Not yet peer reviewed." and then the tag.
 - **Relevance**: `High` (directly on a core topic or method) or `Medium` (adjacent, or useful
   context). Do not report Low.
 - **For** appears only in team briefs.
@@ -158,7 +202,9 @@ Each entry needs a DOI or URL and a date inside the window. The ledger records t
 
 Papers found by discovery (outside the reader's journal list) and preprints. Same format as
 papers. Preprints use `Preprint (<server>) · Posted YYYY-MM-DD · <link>`, and their summary
-ends with "Not yet peer reviewed." Discovery results are noisier than journal tables of
+ends with "Not yet peer reviewed." When the preprint record says the paper was accepted
+somewhere, end with that instead: "Preprint; the arXiv record states that it was accepted at
+<venue>." Discovery results are noisier than journal tables of
 contents (news reposts, vendor lists, off-topic matches): report only research papers that
 clearly fit the reader.
 
@@ -202,7 +248,10 @@ reader's team asked for them.
 
 - **Key date** is an action deadline (abstract or paper submission, registration, award or
   travel-grant application). The meeting's own dates go in **Event**.
-- Label: `New` (announced in the window) or `Reminder` (announced earlier). Deadlines are
+- Label: `New` (announced in the window) or `Reminder` (announced earlier). On a first run,
+  use `New` only when the page shows an announcement date inside the window. Open calls due
+  after the reminder horizon are not reported yet: record them with `ledger.py deadline-add`
+  and list them in the Run notes ("Recorded for later reminders"). Deadlines are
   counted from the **run date** (the day the brief is compiled), not from the window end:
   report only deadlines on or after the run date, and as reminders only those within
   `conferences.remind_within_days` of it. A deadline that passed before the run date is not
@@ -233,6 +282,9 @@ reader's team asked for them.
   only for a later phase or for earlier awardees), letters of intent or pre-proposals due
   earlier, limited submissions handled by the institution. Report the next deadline the
   reader can meet, with the same run-date rule as conferences.
+- For NIH notices, the Grants.gov close date is the notice's expiration date, not the next
+  application due date: take the due dates from the notice itself, and leave the item out
+  when they have all passed.
 - Grants.gov detail pages often do not load in automated tools. The Grants.gov record in
   `funding.json` (with its details) is then the verification source, plus the agency's own
   program page when it is linked. Still give the Grants.gov page as the link; it opens in a
@@ -257,7 +309,8 @@ Sources: the `opportunities.sources` pages, web search with `search_terms` plus 
 role and field, and funder pages already in `funding.sources`. Official pages only. Deadline
 rules are the same as for conferences (counted from the run date; reminders within
 `opportunities.remind_within_days`). Record each verified future deadline with
-`ledger.py deadline-add --kind opportunity`. Required fields: title, **Link**, **Summary**; **Who can apply** and **Deadline** whenever the page states them.
+`ledger.py deadline-add --kind opportunity`. A posting with no deadline is labeled
+`not stated (rolling)`. Required fields: title, **Link**, **Summary**; **Who can apply** and **Deadline** whenever the page states them.
 
 ## Policy and reports
 

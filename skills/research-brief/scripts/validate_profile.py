@@ -7,7 +7,7 @@ brief.week_starts, malformed ISSN, ORCID or OpenAlex author ids, URLs that do no
 with http(s), and delivery by gmail/smtp without a valid recipient.
 Also checked (DESIGN.md 10.2, 10.10): reader.identity.works (DOIs), journals[].scored_only,
 papers.discovery.openalex_topics (T123), brief.verification (strict | standard),
-brief.translate_labels, delivery.method webhook, delivery.body (full | glance),
+brief.translate_labels, brief.second_language, delivery.method webhook, delivery.body (full | glance),
 delivery.attach_references, delivery.webhook.kind, and the whole `opportunities` block.
 Schedule block (DESIGN.md 10.12): schedule.cadence (daily | weekly | biweekly | monthly),
 schedule.day (weekday; monthly: 1-28 or "first <weekday>"), schedule.time (HH:MM) and
@@ -38,6 +38,7 @@ import wrb_common as wc  # noqa: E402
 ISSN = re.compile(r"^\d{4}-\d{3}[\dXx]$")
 ORCID = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 OPENALEX_AUTHOR = re.compile(r"^A\d+$")
+LANGUAGE_TAG = re.compile(r"^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 OPENALEX_TOPIC = re.compile(r"^T\d+$")
 URL = re.compile(r"^https?://\S+$", re.I)
 EMAIL = re.compile(r"^[^@\s<>(),;:\"]+@[^@\s<>(),;:\"]+\.[^@\s<>(),;:\"]+$")
@@ -450,6 +451,18 @@ def _check_brief(r: Report, profile: dict) -> None:
         r.error("brief.week_starts", "bad_week_starts", f"must be a weekday name such as monday; got {week_starts!r}")
     _choice(r, brief, "verification", "brief.verification", VERIFICATION_MODES, "bad_verification")
     _boolean(r, brief, "translate_labels", "brief.translate_labels")
+    second = brief.get("second_language")
+    if second not in (None, ""):
+        if not isinstance(second, str) or not LANGUAGE_TAG.match(second.strip()):
+            r.error("brief.second_language", "bad_language",
+                    f"must be a language tag such as zh-CN, es or fr; got {second!r}")
+        else:
+            reader = profile.get("reader") if isinstance(profile.get("reader"), dict) else {}
+            primary = str(reader.get("language") or "en").strip()
+            if second.strip().lower() == primary.lower():
+                r.warn("brief.second_language", "same_language",
+                       f"is the same as reader.language ({primary}), so the brief is not bilingual; "
+                       "remove it or choose another language")
     _whole_number(r, brief, "days", "brief.days", "non_positive_days")
     _whole_number(r, brief, "at_a_glance_bullets", "brief.at_a_glance_bullets", "bad_number", allow_zero=True)
     words = brief.get("length_words")

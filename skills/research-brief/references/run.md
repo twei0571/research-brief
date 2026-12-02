@@ -86,7 +86,8 @@ Read `R/papers_screening.md` (open `R/papers.json` only for details you need).
    reposts, generic repositories, items with no abstract and no DOI), but discovery still
    needs your judgment. If `papers.discovery.openalex_topics` is set, the screening file ends
    with a "Topic feed" section (new journal papers in the reader's topics, scored items first,
-   then the most cited); treat its items like discovery items.
+   then the most cited); treat its items like discovery items. They count toward
+   `papers.discovery.cap`.
 5. Team briefs: use `matched_members` and each member's focus to note who should read it.
 6. Shortlist about twice each group's cap. Skip `previously_reported` and `excluded` items.
 
@@ -157,7 +158,8 @@ and the formats in [sections.md](sections.md):
 - Write the prose (lead, summaries, relevance, Run notes) in `reader.language`; keep titles
   exactly as published (do not translate them). Use American English when the language is
   English. Section headings and field labels stay in English unless `brief.translate_labels`
-  is true ([sections.md](sections.md#language)).
+  is true ([sections.md](sections.md#language)). When `brief.second_language` is set, write a
+  bilingual brief ([sections.md](sections.md#bilingual-briefs)).
 - The template is a reference for item formats, not a form. Leave out sections with nothing to
   report and name them once in a "Checked, nothing new:" line in the Run notes. Open with a
   short lead paragraph (2 to 4 sentences, written for this reader), with bullets only if they

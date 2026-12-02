@@ -48,10 +48,11 @@ A commented starting point is [../templates/profile.template.yaml](../templates/
 | `brief.window` | `previous_week`, `previous_two_weeks`, `previous_month`, `last_n_days` (with `brief.days`). When not set it follows `schedule.cadence`; an explicit value wins | from the cadence (`previous_week`) |
 | `brief.week_starts` | First day of the week for the window | `monday` |
 | `brief.timezone` | Shown in the header | `America/New_York` |
-| `brief.length_words` | Target length `[min, max]` | `[800, 2000]` |
+| `brief.length_words` | Target length `[min, max]`: approximate words of `brief.md`, Run notes included, links not counted | `[800, 2000]` |
 | `brief.at_a_glance_bullets` | Bullets in the opening section, if bullets are used | `5` |
 | `brief.verification` | `strict` (open every paper's page) or `standard` (report from a complete record; see [verification.md](verification.md)) | `strict` |
 | `brief.translate_labels` | `true`: section headings and field labels in `reader.language` | `false` |
+| `brief.second_language` | A second language for a bilingual brief (for example `zh-CN`): headings show both languages, and the lead, summaries and relevance lines are repeated in it; titles get a translated line | empty |
 | `delivery.method` | `auto`, `gmail`, `smtp`, `webhook`, `file` | `auto` |
 | `delivery.body` | `full` (whole brief in the body) or `glance` (short body, full brief attached) | `full` |
 | `delivery.attach_references` | `true`: attach `references.ris` and `references.bib` | `false` |
@@ -147,6 +148,10 @@ opportunities:
 
 **Brief in Chinese.** `reader.language: zh-CN`; add `brief.translate_labels: true` to translate
 headings and field labels too.
+
+**Bilingual brief (English and Chinese).** Keep `reader.language: en` and add
+`brief.second_language: zh-CN`. Facts appear once; the lead, summaries and relevance lines appear
+in both languages ([sections.md](sections.md#bilingual-briefs)).
 
 **Several briefs** (for example a personal one and a lab one): use one workspace per brief and
 pass `--workspace` (or set `WRB_HOME`) in each scheduled task.

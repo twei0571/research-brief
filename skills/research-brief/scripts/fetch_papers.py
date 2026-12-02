@@ -81,7 +81,11 @@ MIN_TITLE_KEY = 15                 # shorter normalized titles ("Editorial") nev
 
 NOTICE_TITLE = re.compile(
     r"^(correction|corrigendum|erratum|publisher correction|author correction|"
-    r"retraction( note)?|expression of concern|withdrawal|withdrawn)\b", re.I)
+    r"retraction( note)?|notice of retraction|expression of concern|withdrawal|withdrawn|"
+    r"coding errors? affecting|"
+    r"(errors?|incorrect (data|values?|wording)) in (the )?(figures?|tables?|text|results|abstract|"
+    r"methods|discussion|byline|author|affiliations?|key points|supplement|data|title|visual abstract))\b",
+    re.I)
 # Crossmark: the item itself is a notice that updates another work.
 NOTICE_UPDATE_TYPES = {"correction", "corrigendum", "erratum", "retraction", "partial_retraction",
                        "expression_of_concern", "withdrawal", "removal", "addendum", "clarification"}
