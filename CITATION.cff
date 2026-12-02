@@ -9,7 +9,7 @@ version: 0.1.0
 date-released: 2026-12-02
 license: MIT
 repository-code: "https://github.com/twei0571/research-brief"
-abstract: "An AI agent skill (Agent Skills standard) that compiles a short, verified weekly brief of new papers, citations, conference deadlines, funding calls, opportunities and policy reports for a researcher or a research team."
+abstract: "An AI agent skill (Agent Skills standard) that compiles a short, verified brief (weekly by default) of new papers, citations, conference deadlines, funding calls, opportunities and policy reports for a researcher or a research team."
 keywords:
   - research digest
   - literature monitoring

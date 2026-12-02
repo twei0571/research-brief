@@ -86,7 +86,7 @@ database topics, which can be coarse or outdated.
 Draft, then show it compactly in one message and ask the reader to correct it:
 
 - **Summary** (`reader.summary`): two to five sentences in plain words, in the reader's own
-  terms. This is what you will judge relevance against every week.
+  terms. This is what you will judge relevance against in every run.
 - **Core topics** (2 to 4) and **adjacent topics** (2 to 4), each with 4 to 10 keywords.
   Keep the total under 60 keywords; `validate_profile.py` warns above that.
   - Prefer specific phrases ("wildfire smoke exposure") over single generic words
@@ -113,16 +113,16 @@ Draft, then show it compactly in one message and ask the reader to correct it:
   ACL or NeurIPS have no ISSN, so follow them through conference deadlines and preprints, not
   journal groups. Set `conferences.remind_within_days` to 45 to 60 so paper deadlines show up
   early. Discovery reads the first 50 results of each topic search, so in very active areas
-  the brief samples the week's preprints rather than covering all of them; say so to the
+  the brief samples the window's preprints rather than covering all of them; say so to the
   reader.
 - **Topic feed** (optional): copy the OpenAlex topic ids (`T…`) that `footprint.md` prints
-  next to the reader's main topics into `papers.discovery.openalex_topics`. Each week the most
+  next to the reader's main topics into `papers.discovery.openalex_topics`. Each run the most
   cited new journal papers in those topics are listed without any keyword, which catches
   papers the keywords miss. Show the topic names and ask which to keep. Without a footprint
   (setup from a description), look ids up with
   `https://api.openalex.org/topics?search=<phrase>&select=id,display_name`, or leave the list
   empty.
-- **Watch pages** (optional): a page to check every week where everything matching a rule is
+- **Watch pages** (optional): a page to check in every run where everything matching a rule is
   reported regardless of topic, such as one journal's "Analysis" article listing.
 - **People** (optional): `reader.identity` (ORCID or OpenAlex id) enables "new papers citing
   your work"; frequent coauthors from the footprint are candidates for `follow_authors`. Ask

@@ -1,6 +1,6 @@
 ---
 name: research-brief
-description: Builds and delivers a verified weekly research brief for a researcher or a research team, covering new papers from chosen journals and preprint servers, tracked journal sections, new citations of the reader's own work, conference deadlines, funding calls, opportunities (fellowships, internships, jobs) and policy reports, sent by email (a connected mail account or SMTP), posted by webhook (Slack, Discord, Teams, Feishu, WeCom) or saved as Markdown and HTML. Use when the user wants to set up, run, test, schedule or change a research brief, literature digest, paper alert or "what's new in my field this week", including when they share a Google Scholar, ORCID or homepage link so their research interests can be identified, and when a scheduled task asks for the weekly brief. 中文触发：科研简报、每周文献简报、论文周报、文献推送、关注领域每周动态、设置/运行/发送我的科研简报。
+description: Builds and delivers a verified research brief (weekly by default, or daily to monthly) for a researcher or a research team, covering new papers from chosen journals and preprint servers, tracked journal sections, new citations of the reader's own work, conference deadlines, funding calls, opportunities (fellowships, internships, jobs) and policy reports, sent by email (a connected mail account or SMTP), posted by webhook (Slack, Discord, Teams, Feishu, WeCom) or saved as Markdown and HTML. Use when the user wants to set up, run, test, schedule or change a research brief, literature digest, paper alert or "what's new in my field this week", including when they share a Google Scholar, ORCID or homepage link so their research interests can be identified, and when a scheduled task asks for the brief. 中文触发：科研简报、每周文献简报、论文周报、文献推送、关注领域每周动态、设置/运行/发送我的科研简报。
 allowed-tools: Bash(python *scripts/*.py*) Bash(python3 *scripts/*.py*) WebFetch WebSearch Read Write
 license: MIT
 metadata:
@@ -9,10 +9,10 @@ metadata:
 
 # Research Brief
 
-Compile a short, verified brief of what happened in the reader's field during the last
-week (papers, people, conferences, funding, policy) and deliver it. Scripts do the API work
-and bookkeeping; you do the judgment: what is relevant, what the source actually says, what
-matters most this week.
+Compile a short, verified brief of what happened in the reader's field during the coverage
+window (the last week by default; `schedule.cadence` sets it) and deliver it: papers, people,
+conferences, funding, policy. Scripts do the API work and bookkeeping; you do the judgment:
+what is relevant, what the source actually says, what matters most.
 
 ## Pick the mode
 
@@ -21,7 +21,7 @@ matters most this week.
 | start, or shares a Google Scholar / ORCID / homepage / CV link, a Zotero library ("import from Zotero"), or no `profile.yaml` exists. Recipient defaults to the email of the reader's AI account when you know it, written once they confirm it; `schedule.cadence` (daily, weekly, biweekly, monthly) sets when it runs and the date window | **Setup** | [references/setup.md](references/setup.md) |
 | run, compile, preview or send the brief (including scheduled and headless runs) | **Run** | [references/run.md](references/run.md) |
 | change topics, journals, recipients, cadence, follow an author, track a journal section, or reply to a brief with feedback ("more like C2") | **Tune** | [references/tune.md](references/tune.md) (profile edits: [profile-schema.md](references/profile-schema.md)) |
-| run it automatically every week | **Schedule** | [references/scheduling.md](references/scheduling.md) |
+| run it automatically on a schedule | **Schedule** | [references/scheduling.md](references/scheduling.md) |
 
 When a request is ambiguous and a profile exists, assume **Run**.
 
@@ -55,7 +55,7 @@ app); without one, use SMTP or a webhook ([references/delivery.md](references/de
   output still written) or 2 (configuration problem; read the message and fix the profile).
   The fetch scripts write JSON into the run folder.
 
-## The weekly run at a glance
+## A run at a glance
 
 Full procedure and decision rules: [references/run.md](references/run.md).
 
@@ -132,11 +132,11 @@ Full procedure and decision rules: [references/run.md](references/run.md).
 ## Reference files
 
 - [references/setup.md](references/setup.md): onboarding, identifying research interests from links
-- [references/run.md](references/run.md): the weekly run, step by step
+- [references/run.md](references/run.md): a run, step by step
 - [references/sections.md](references/sections.md): sections, caps and item formats
 - [references/verification.md](references/verification.md): sourcing rules, verification modes, final check
 - [references/tune.md](references/tune.md): feedback loop and profile changes
 - [references/profile-schema.md](references/profile-schema.md): every profile field, with editing recipes
 - [references/delivery.md](references/delivery.md): email connector, SMTP, webhook, file output
-- [references/scheduling.md](references/scheduling.md): running it every week
+- [references/scheduling.md](references/scheduling.md): running it on a schedule
 - [templates/profile.template.yaml](templates/profile.template.yaml), [templates/brief.template.md](templates/brief.template.md)

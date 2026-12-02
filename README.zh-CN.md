@@ -6,7 +6,7 @@
 
 [English](README.md) · [五个学科的样例简报](#五个学科的样例简报) · [适用的 AI 工具](#适用的-ai-工具) · [配置说明](skills/research-brief/references/profile-schema.md)
 
-**一个 AI 代理 skill：每周替你通读你关注的期刊，给你发一封简短、经过核实的简报。**
+**一个 AI 代理 skill：按你设定的频率（默认每周）替你通读你关注的期刊，给你发一封简短、经过核实的简报。**
 内容包括与你研究相关的新论文、谁引用了你的论文、会议截止日期、你能申请的经费和机会，以及领域内的政策报告。
 
 它面向主要在期刊上发表成果的领域（生态、能源、环境、地学、工程、公共卫生、社会科学等），而不只是 arXiv。
@@ -84,7 +84,7 @@ GitHub Copilot、Cursor 等支持 skill 的 AI 工具（见[适用的 AI 工具]
 ## 用起来是什么样
 
 ```text
-设置  你：     帮我设置每周科研简报：https://scholar.google.com/citations?user=...
+设置  你：     帮我设置科研简报：https://scholar.google.com/citations?user=...
       代理：   识别出三个方向（油气甲烷排放、卫星与航测羽流探测、与排放清单对照的反演）
                和你常投的九本期刊。下面是配置草稿，请确认。
 运行  你：     运行我的科研简报。
@@ -102,7 +102,7 @@ GitHub Copilot、Cursor 等支持 skill 的 AI 工具（见[适用的 AI 工具]
 |---|---|---|
 | 数据来源 | 一刊一个提醒，或只看 arXiv | 你选的期刊的完整目录（Crossref），外加预印本和清单外的相关论文（OpenAlex） |
 | 覆盖范围 | 只有论文 | 论文、引用你的新论文、关注学者的新作、会议、经费、机会、政策报告 |
-| 频率 | 每天一大堆 | 每周一封（也可每天、每两周或每月），每节有上限，不重复推送 |
+| 频率 | 每天一大堆 | 按你设定的频率一封（默认每周，也可每天、每两周或每月），每节有上限，不重复推送 |
 | 可信度 | 摘要可能是编的 | 每一条都来自本次运行中实际打开过的页面或数据库记录；查不到的信息写 "not stated" |
 | 设置 | 自己写关键词 | 贴上 Scholar / ORCID / 主页链接，AI 代理起草研究方向、关键词和期刊，你确认即可 |
 | 团队 | 只有一个读者 | 团队模式会标出每条内容和哪位成员相关 |
@@ -139,7 +139,7 @@ GitHub Copilot、Cursor 等支持 skill 的 AI 工具（见[适用的 AI 工具]
 用 cron 或 Windows 任务计划程序定时运行时的无交互命令（需允许工具不经询问就运行 Python 并访问网络）：
 
 ```bash
-PROMPT="Use the research-brief skill to compile and deliver this week's brief. This is an unattended run: do not ask questions."
+PROMPT="Use the research-brief skill to compile and deliver my research brief. This is an unattended run: do not ask questions."
 claude -p "$PROMPT" --allowedTools "Bash(python *scripts/*.py*),WebSearch,WebFetch,Read,Write"
 codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true -c web_search=live "$PROMPT"
 gemini -p "$PROMPT"    # with a policy file that allows python and the web tools
@@ -203,14 +203,14 @@ npx skills add twei0571/research-brief --skill research-brief -a <agent> -g
 
 ### 设置（约 5 分钟）
 
-对你的 AI 代理说「帮我设置每周科研简报」，并给出 Google Scholar、ORCID、个人主页、简历，或者几句话描述你的研究。
+对你的 AI 代理说「帮我设置科研简报」，并给出 Google Scholar、ORCID、个人主页、简历，或者几句话描述你的研究。
 它会识别你的研究方向、常投期刊和合作者，起草一份配置请你确认，再问你关注哪些会议、经费和机会、发给谁、什么时间发。
 收件地址默认是你所用 AI 账号的邮箱（代理知道时），否则会问你；无论哪种情况都经你确认后才写入。
 频率可选每天、每周、每两周或每月，并约定具体时间。配置保存在 `~/.research-brief/profile.yaml`。
 
 ### 运行
 
-说「运行我的科研简报」。AI 代理会收集、筛选、核实本周内容，写成简报并发送，同时在
+说「运行我的科研简报」。AI 代理会收集、筛选、核实新内容，写成简报并发送，同时在
 `~/.research-brief/runs/<周>/` 保存 `brief.md`、`brief.html` 和 `brief.txt`。
 
 ### 定时运行
@@ -259,7 +259,7 @@ flowchart LR
 ```
 
 脚本负责确定性的工作：调用接口、判断发表日期、去重、渲染、发送。AI 代理负责判断：
-与你研究的相关度、阅读来源、撰写摘要、决定本周最重要的内容。
+与你研究的相关度、阅读来源、撰写摘要、决定哪些内容最重要。
 
 `collect.py` 一条命令完成校验、日期窗口和各个抓取步骤，24 小时内的输出会复用，并把每一步的状态写入 `collect.json`。
 
@@ -423,7 +423,7 @@ schedule:
 - [research-article-weekly](https://github.com/aipoch/medical-research-skills)：按关键词生成每周 PubMed 报告。
 - [ConferenceWatch](https://github.com/Zsun79/ConferenceWatch) 和 [ai-deadlines](https://github.com/mlciv/ai-deadlines)：AI/ML 会议截止日期。
 
-本项目面向以期刊为主的领域，把论文、同行、会议、经费和政策汇成一封经过核实的每周邮件。
+本项目面向以期刊为主的领域，把论文、同行、会议、经费和政策汇成一封经过核实、按你设定频率发送的邮件。
 
 ## 参与贡献
 

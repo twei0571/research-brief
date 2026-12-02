@@ -141,8 +141,8 @@ class Client:
 class Reported:
     """Items sent in earlier briefs (ledger/reported.jsonl), matched by DOI, URL or title.
 
-    Records of the current run are ignored, so rebuilding this week's brief does not hide
-    this week's items.
+    Records of the current run are ignored, so rebuilding the current brief does not hide
+    its own items.
     """
 
     def __init__(self, workspace: Path, current_run_id: str | None, warnings: list):

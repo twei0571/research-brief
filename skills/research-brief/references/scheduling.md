@@ -22,7 +22,7 @@ Scheduler can wake it ("Wake the computer to run this task" on the Conditions ta
 
 Every scheduled run uses the same instruction:
 
-> Use the research-brief skill to compile and deliver this week's brief. This is an
+> Use the research-brief skill to compile and deliver my research brief. This is an
 > unattended run: do not ask questions.
 
 Pick the option that matches the agent the reader uses. Option A is simpler where it exists;
@@ -65,7 +65,7 @@ Runs in Anthropic's cloud, on a schedule, even when the computer is off. Create 
   put the secrets in the environment's secret settings, not in the repository.
 - **State**: the cloud workspace starts fresh each run, so the local ledger is empty. Keep the
   profile in the repository (for example `brief/profile.yaml` with `WRB_HOME=brief`) and let
-  the run fall back to searching Gmail for last week's brief to avoid repeats, or commit the
+  the run fall back to searching Gmail for the previous brief to avoid repeats, or commit the
   `ledger/` folder back to the repository after each run.
 - Connectors such as Gmail are available to cloud tasks.
 

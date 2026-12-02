@@ -13,7 +13,7 @@ when an interface changes.
  (Scholar,  │ Claude reads homepage / CV / Scholar page  │
   ORCID,    └────────────────────────────────────────────┘
   homepage)
-            ┌────────────── weekly run ──────────────────────────────────────────┐
+            ┌────────────── each run ────────────────────────────────────────────┐
             │ collect.py (one call): validate_profile.py, window.py, then         │
             │ the fetch scripts and ledger.py deadline-list:                      │
             │ window.py ─▶ fetch_papers.py   (Crossref + OpenAlex)               │

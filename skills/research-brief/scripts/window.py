@@ -25,7 +25,7 @@ import wrb_common as wc  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Print the coverage window of a weekly run.")
+    parser = argparse.ArgumentParser(description="Print the coverage window of a run.")
     wc.add_common_args(parser)
     parser.add_argument("--write", action="store_true",
                         help="Create the run folder and write window.json there")

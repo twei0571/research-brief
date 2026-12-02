@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the data-collection steps of a weekly run in one command.
+"""Run the data-collection steps of a brief in one command.
 
 Steps, in order: validate (profile check) -> window (coverage window, creates the run folder)
 -> papers (fetch_papers.py) -> people (fetch_people.py) -> funding (fetch_funding.py)

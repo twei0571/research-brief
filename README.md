@@ -4,8 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](#requirements)
 
-**An AI agent skill that reads your journals every week and sends you one short, verified
-brief:** the new papers that matter to your research, who cited your work, conference
+**An AI agent skill that reads your journals on the schedule you set (weekly by default) and
+sends you one short, verified brief:** the new papers that matter to your research, who cited your work, conference
 deadlines, funding calls and opportunities you can apply for, and policy reports in your field.
 
 It is built for researchers and research teams in fields that publish in journals (ecology,
@@ -90,7 +90,7 @@ Each folder also says how its brief was made and checked. Previews:
 ## What it feels like
 
 ```text
-Setup  You:    Set up my weekly research brief: https://scholar.google.com/citations?user=...
+Setup  You:    Set up my research brief: https://scholar.google.com/citations?user=...
        Agent:  I found three areas (oil and gas methane, satellite and aircraft plume
                detection, inversions checked against inventories) and nine journals you
                publish in. Draft profile below; confirm?
@@ -109,7 +109,7 @@ Tune   You:    More like B1, less like D2.
 |---|---|---|
 | Sources | One journal per alert, or arXiv only | Complete tables of contents of the journals you choose (Crossref), plus preprints and discovery beyond your list (OpenAlex) |
 | Scope | Papers | Papers, citations of your work, followed authors, conferences, funding, opportunities, policy reports |
-| Volume | Daily floods | One brief per week (or daily, every two weeks, or monthly), capped per section, no repeats |
+| Volume | Daily floods | One brief on your schedule (weekly by default; daily, every two weeks or monthly), capped per section, no repeats |
 | Trust | Summaries can be invented | Every item comes from a page or record opened during the run; missing facts say "not stated" |
 | Setup | Keyword lists | Paste a Scholar / ORCID / homepage link; the agent drafts topics, keywords and journals for you to confirm |
 | Teams | One reader | Team mode tags each item with the members it concerns |
@@ -152,7 +152,7 @@ Headless commands for cron or Windows Task Scheduler (the tools must be allowed 
 Python and reach the web without asking):
 
 ```bash
-PROMPT="Use the research-brief skill to compile and deliver this week's brief. This is an unattended run: do not ask questions."
+PROMPT="Use the research-brief skill to compile and deliver my research brief. This is an unattended run: do not ask questions."
 claude -p "$PROMPT" --allowedTools "Bash(python *scripts/*.py*),WebSearch,WebFetch,Read,Write"
 codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true -c web_search=live "$PROMPT"
 gemini -p "$PROMPT"    # with a policy file that allows python and the web tools
@@ -224,7 +224,7 @@ gives the most complete results.
 
 ### Set up
 
-About five minutes. Tell your agent "Set up my weekly research brief" and give a Google
+About five minutes. Tell your agent "Set up my research brief" and give a Google
 Scholar, ORCID or homepage link, a CV, or a few sentences about your work. The agent
 identifies your research areas, journals and frequent coauthors, drafts a profile, and asks
 you to confirm it. It then asks about conferences, funding, opportunities, recipients and
@@ -234,7 +234,7 @@ monthly) and at what time. The profile is saved in `~/.research-brief/profile.ya
 
 ### Run
 
-Say "Run my research brief." The agent collects, screens and verifies the week's items,
+Say "Run my research brief." The agent collects, screens and verifies the new items,
 writes the brief, delivers it, and saves `brief.md`, `brief.html` and `brief.txt` in
 `~/.research-brief/runs/<week>/`.
 
@@ -289,7 +289,7 @@ flowchart LR
 
 Scripts do the deterministic work: API calls, publication-date logic, deduplication,
 rendering, sending. The AI agent does the judgment: relevance to your research, reading the source,
-writing the summary, deciding what matters most this week.
+writing the summary, deciding what matters most.
 
 `collect.py` runs validation, the date window and every fetch step in one command, reuses
 outputs younger than 24 hours, and writes `collect.json` with the status of each step.
@@ -488,7 +488,7 @@ per-field conference and funding calendars.
   [ai-deadlines](https://github.com/mlciv/ai-deadlines): AI/ML conference deadlines.
 
 This project focuses on journal-based fields and on putting papers, people, conferences,
-funding and policy into one verified weekly email.
+funding and policy into one verified email on your schedule.
 
 ## Contributing
 

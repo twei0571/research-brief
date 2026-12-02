@@ -125,7 +125,7 @@ def load_profile(workspace: Path, profile: str | None = None) -> dict:
     if not path.exists():
         raise ConfigError(
             f"No profile found at {path}. Run the setup first "
-            "(ask your AI agent: 'set up my weekly research brief')."
+            "(ask your AI agent: 'set up my research brief')."
         )
     return load_yaml(path)
 

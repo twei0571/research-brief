@@ -30,7 +30,8 @@ conferences, funding calls and policy reports that also shape a researcher's wee
 1. **Verified**: every item comes from a page or record opened during the run; nothing is
    invented; missing facts are written as "not stated".
 2. **Relevant, not exhaustive**: caps per section; empty sections are fine.
-3. **Weekly and quiet**: one email per week (or daily, every two weeks, or monthly), no repeats.
+3. **Regular and quiet**: one email on the reader's schedule (weekly by default; daily, every two
+   weeks or monthly), no repeats.
 4. **Journal-first**: complete tables of contents of chosen journals via Crossref, with the
    publisher-specific date pitfalls handled, plus discovery beyond the list.
 5. **Private by default**: profile, secrets and history stay on the reader's machine.
