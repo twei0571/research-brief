@@ -1,0 +1,133 @@
+# Example profile: one shared brief for a hydrology research group (fictional team).
+# Shows: team mode (members with their own keywords; items get a "For:" line), a biweekly
+# cadence, preprint servers used in the geosciences, and delivery to a lab mailing list.
+schema_version: 1
+
+reader:
+  name: ""
+  role: "Research group"
+  field: "hydrology and water resources"
+  country: "United States"
+  language: "en"
+  summary: >-
+    A university hydrology group working on flood and drought risk under climate change. We
+    combine process-based hydrologic models, remote sensing of snow, soil moisture and
+    surface water, and statistical analysis of extremes, and we study how water quality
+    responds to land use and extreme events.
+  identity:
+    orcid: ""
+    openalex_author_id: ""
+    google_scholar_url: ""
+    homepage: ""
+
+audience:
+  type: team
+  team_name: "Watershed Hydrology Group"
+  members:
+    - name: "PI"
+      focus: "hydrologic modeling and climate change impacts"
+      keywords: ["hydrologic model", "streamflow projection", "model calibration"]
+    - name: "Postdoc (floods)"
+      focus: "flood risk and inundation mapping from remote sensing"
+      keywords: ["flood inundation", "flood risk", "SAR flood mapping"]
+    - name: "PhD student (snow)"
+      focus: "snowpack, snow drought and water supply"
+      keywords: ["snow water equivalent", "snow drought", "snowmelt"]
+    - name: "PhD student (water quality)"
+      focus: "nutrient export and water quality after extreme events"
+      keywords: ["nutrient export", "nitrate", "water quality"]
+
+topics:
+  core:
+    - name: "Floods and droughts under climate change"
+      keywords: ["flood frequency", "drought propagation", "hydrologic extremes", "compound flooding"]
+    - name: "Remote sensing of the water cycle"
+      keywords: ["soil moisture retrieval", "SWOT", "GRACE", "surface water extent"]
+    - name: "Hydrologic modeling"
+      keywords: ["hydrologic model", "land surface model", "streamflow prediction"]
+  adjacent:
+    - name: "Water resources management"
+      keywords: ["reservoir operation", "water allocation", "groundwater depletion"]
+    - name: "Machine learning in hydrology"
+      keywords: ["LSTM streamflow", "deep learning hydrology"]
+  exclude_keywords: []
+
+papers:
+  groups:
+    - name: "Hydrology journals"
+      cap: 8
+      journals:
+        - {name: "Water Resources Research", issn: ["0043-1397", "1944-7973"]}
+        - {name: "Hydrology and Earth System Sciences", issn: ["1027-5606", "1607-7938"]}
+        - {name: "Journal of Hydrology", issn: ["0022-1694", "1879-2707"]}
+        - {name: "Nature Water", issn: ["2731-6084"]}
+    - name: "Broader geoscience journals"
+      cap: 4
+      journals:
+        - {name: "Geophysical Research Letters", issn: ["0094-8276", "1944-8007"]}
+        - {name: "Remote Sensing of Environment", issn: ["0034-4257", "1879-0704"]}
+        - {name: "Nature Geoscience", issn: ["1752-0894", "1752-0908"]}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: ["EarthArXiv", "ESS Open Archive"]
+  discovery:
+    enabled: true
+    cap: 2
+
+watch: []
+
+people:
+  enabled: false
+  citations_of_my_work: false
+  follow_authors: []
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 5
+  remind_within_days: 30
+  include_student_items: true
+  watch_list:
+    - {name: "AGU Annual Meeting (Fall Meeting)", url: "https://www.agu.org/annual-meeting", notes: "Hydrology section"}
+    - {name: "EGU General Assembly", url: "https://www.egu.eu/", notes: "Hydrological Sciences division"}
+    - {name: "CUAHSI Biennial Colloquium", url: "https://www.cuahsi.org/", notes: ""}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  eligibility: "Faculty PI at a US university; students eligible for graduate fellowships and travel awards."
+  grants_gov:
+    enabled: true
+    keywords: ["hydrology", "flood risk", "drought", "water resources"]
+  sources:
+    - {name: "NSF Hydrologic Sciences program", url: ""}
+    - {name: "NOAA Climate Program Office funding opportunities", url: ""}
+
+policy:
+  enabled: false
+  cap: 2
+  sources: []
+
+brief:
+  title: "Hydrology Group Brief"
+  week_starts: monday
+  timezone: "America/Denver"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+
+delivery:
+  method: auto
+  to: ["hydro-lab@example.org"]
+  subject: "{title} | {start} to {end}"
+  format: html
+
+schedule:
+  cadence: biweekly
+  day: monday
+  time: "09:00"
+  timezone: "America/Denver"
+
+services:
+  contact_email: ""

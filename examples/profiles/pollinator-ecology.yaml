@@ -1,0 +1,170 @@
+# Weekly Research Brief profile (schema_version 1)
+# Example profile: a PhD student in pollinator ecology (fictional reader).
+# Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar),
+# then tuned once with the suggestions from the first run's Run notes. Copy it to
+# ~/.research-brief/profile.yaml to try it.
+# Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
+# Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
+schema_version: 1
+
+reader:
+  name: "Example Reader (fictional)"  # used in the greeting line only
+  role: "PhD student (third year)"
+  field: "entomology; pollinator ecology in agricultural landscapes"
+  country: "United States"            # used to judge funding eligibility
+  language: "en"
+  summary: >-
+    Third-year PhD student in entomology at a US land-grant university. I study how
+    agricultural landscapes affect wild bee and other pollinator populations: habitat loss,
+    pesticide exposure (especially neonicotinoids and fungicide mixtures), and how flower
+    strips, hedgerows and cover crops support pollinators on farms. Methods: field surveys,
+    landscape analysis with GIS and remote sensing, and hierarchical (occupancy and abundance)
+    models in R. I also follow pollinator decline under climate change and crop pollination
+    services.
+  identity:                           # none: no ORCID or Scholar profile, so no citation tracking
+    orcid: ""
+    openalex_author_id: ""
+    google_scholar_url: ""
+    homepage: ""
+    works: []
+
+topics:
+  core:
+    - name: "Wild bees and pollinators in agricultural landscapes"
+      keywords: ["wild bee", "native bee", "bumble bee", "bumblebee", "solitary bee",
+                 "hoverfly", "pollinator community", "pollinator abundance",
+                 "agricultural landscape", "semi-natural habitat", "landscape heterogeneity",
+                 "habitat loss"]
+    - name: "Pesticide exposure"
+      keywords: ["neonicotinoid", "imidacloprid", "clothianidin", "thiamethoxam",
+                 "fungicide", "pesticide exposure", "pesticide mixture", "sublethal effect",
+                 "pesticide risk"]
+    - name: "On-farm pollinator habitat"
+      keywords: ["flower strip", "wildflower strip", "hedgerow", "cover crop",
+                 "pollinator habitat", "field margin", "agri-environment scheme",
+                 "pollinator planting", "prairie strip", "flower cover", "floral resources"]
+    - name: "Methods: hierarchical models and landscape analysis"
+      keywords: ["occupancy model", "N-mixture model", "hierarchical model",
+                 "imperfect detection", "detection probability", "abundance model"]
+  adjacent:
+    - name: "Pollinator decline and climate change"
+      keywords: ["pollinator decline", "insect decline", "bee decline",
+                 "phenological mismatch", "range shift"]
+    - name: "Landscape context (only scores with bee or habitat terms in practice)"
+      keywords: ["landscape composition", "land-use intensity", "remote sensing of habitat"]
+    - name: "Crop pollination services"
+      keywords: ["crop pollination", "pollination service", "pollination deficit",
+                 "pollinator-dependent crop", "honey bee"]
+  exclude_keywords: []                # add recurring false positives after the first runs
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 6
+      journals:
+        - {name: "Journal of Applied Ecology", issn: ["0021-8901", "1365-2664"]}
+        - {name: "Agriculture, Ecosystems & Environment", issn: ["0167-8809", "1873-2305"]}
+        - {name: "Global Change Biology", issn: ["1354-1013", "1365-2486"]}
+        - {name: "Ecology Letters", issn: ["1461-023X", "1461-0248"]}
+        - {name: "Proceedings of the Royal Society B: Biological Sciences", issn: ["0962-8452", "1471-2954"]}
+        - {name: "Biological Conservation", issn: ["0006-3207", "1873-2917"]}
+        - {name: "Proceedings of the National Academy of Sciences", issn: ["0027-8424", "1091-6490"], scored_only: true}
+    - name: "Field journals"
+      cap: 5
+      journals:
+        - {name: "Apidologie", issn: ["0044-8435", "1297-9678"]}
+        - {name: "Insect Conservation and Diversity", issn: ["1752-458X", "1752-4598"]}
+        - {name: "Journal of Insect Conservation", issn: ["1366-638X", "1572-9753"]}
+        - {name: "Ecological Applications", issn: ["1051-0761", "1939-5582"]}
+        - {name: "Landscape Ecology", issn: ["0921-2973", "1572-9761"]}
+        - {name: "Basic and Applied Ecology", issn: ["1439-1791", "1618-0089"]}
+        - {name: "Environmental Toxicology and Chemistry", issn: ["0730-7268", "1552-8618"]}
+        - {name: "Science of the Total Environment", issn: ["0048-9697", "1879-1026"], scored_only: true}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: ["bioRxiv"]              # the scripts filter by server, not by bioRxiv subject
+                                      # area; ecology relevance comes from the keywords
+  discovery:
+    enabled: true
+    cap: 3
+    openalex_topics: ["T10487", "T11641"]   # "Plant and animal studies" (pollinator decline,
+                                            # plant-pollinator interactions); "Insect and
+                                            # Pesticide Research" (neonicotinoids, bee health)
+
+watch: []
+
+people:
+  enabled: false                      # no ORCID, OpenAlex id or DOIs to track
+  citations_of_my_work: false
+  follow_authors: []
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 5
+  remind_within_days: 30
+  include_student_items: true
+  watch_list:
+    - {name: "Entomology 2027 (Entomological Society of America Annual Meeting)", url: "https://entsoc.org/events/annual-meeting", notes: "Nov 14-17, 2027, Orlando; student competition"}
+    - {name: "ESA Eastern Branch Meeting 2027", url: "https://www.entsoc.org/membership/branches/eastern/meeting", notes: "Entomological Society of America branch meeting; Mar 6-9, 2027, Ocean City, MD"}
+    - {name: "Ecological Society of America Annual Meeting 2027", url: "https://esa.org/toronto2027/", notes: "Toronto, 2027; acronym collides with the Entomological Society (both 'ESA')"}
+    - {name: "IALE-North America Annual Meeting 2027", url: "https://www.ialena.org/", notes: "Apr 24-30, 2027, Minneapolis; student travel awards"}
+    - {name: "International Conference on Pollinator Biology, Health and Policy", url: "", notes: "Penn State / Montana State; last held June 2026"}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  eligibility: "PhD student at a US land-grant university; the advisor can be PI"
+  grants_gov:
+    enabled: true
+    keywords: ["pollinator", "pollinator habitat", "native bees", "pesticide risk"]
+  sources:
+    - {name: "USDA NIFA AFRI Education and Workforce Development (predoctoral fellowships)", url: "https://www.nifa.usda.gov/grants/programs/agriculture-food-research-initiative/afri-education-workforce-development"}
+    - {name: "SARE Graduate Student Grants (four US regions)", url: "https://www.sare.org/grants/"}
+    - {name: "USDA NIFA AFRI Foundational and Applied Science (pollinator health)", url: ""}
+
+policy:
+  enabled: true
+  cap: 3
+  sources: ["USDA", "U.S. EPA Office of Pesticide Programs (pesticide registration and registration review)", "IPBES"]
+
+opportunities:
+  enabled: true
+  cap: 5
+  remind_within_days: 45
+  kinds: [fellowships, internships, awards, summer_schools]
+  sources:
+    - {name: "FFAR Fellows Program", url: "https://foundationfar.org/grants-funding/opportunities/2026-2029-ffar-fellows-program/"}
+    - {name: "Entomological Society of America: student awards", url: "https://entsoc.org/awards/student"}
+    - {name: "Entomological Society of America: travel awards", url: "https://entsoc.org/awards/travel-awards"}
+  search_terms: ["pollinator ecology graduate fellowship", "entomology PhD student award",
+                 "pollinator summer school", "bee ecology internship"]
+
+brief:
+  title: "Weekly Research Brief"
+  week_starts: monday
+  timezone: "America/New_York"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+  verification: standard              # report papers from complete records; pages still opened
+                                      # for the Top item and doubtful cases
+  translate_labels: false
+
+delivery:
+  method: file                        # saved as Markdown and HTML only; no email is sent
+  to: []
+  subject: "{title} | {start} to {end}"
+  format: html
+  body: full
+  attach_references: false
+
+schedule:
+  cadence: weekly
+  day: monday
+  time: "07:30"
+  timezone: "America/New_York"
+
+services:
+  contact_email: ""

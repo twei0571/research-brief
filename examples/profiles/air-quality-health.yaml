@@ -1,0 +1,121 @@
+# Example profile: a faculty member in environmental epidemiology (fictional reader).
+# Shows: preprints limited to medRxiv, exclude_keywords, US federal funding via Grants.gov.
+schema_version: 1
+
+reader:
+  name: "Dr. Rivera"
+  role: "Associate professor"
+  field: "environmental epidemiology"
+  country: "United States"
+  language: "en"
+  summary: >-
+    I study how air pollution, especially fine particulate matter and wildfire smoke, affects
+    respiratory and cardiovascular health. My group builds exposure models from satellite
+    data and low-cost sensor networks and uses causal inference designs (difference-in-
+    differences, synthetic control) on health records. We also work on who bears the burden:
+    environmental justice and policy evaluation.
+  identity:
+    orcid: ""
+    openalex_author_id: ""
+    google_scholar_url: ""
+    homepage: ""
+
+topics:
+  core:
+    - name: "Wildfire smoke and health"
+      keywords: ["wildfire smoke", "smoke exposure", "wildfire PM2.5", "smoke days"]
+    - name: "Fine particulate matter exposure and health effects"
+      keywords: ["PM2.5", "fine particulate matter", "air pollution mortality",
+                 "air pollution exposure", "respiratory hospitalization", "cardiovascular outcomes"]
+    - name: "Exposure assessment and causal methods"
+      keywords: ["exposure assessment", "low-cost sensor", "satellite aerosol optical depth",
+                 "difference-in-differences", "synthetic control", "causal inference"]
+  adjacent:
+    - name: "Heat and health"
+      keywords: ["extreme heat", "heat-related mortality", "heatwave"]
+    - name: "Environmental justice"
+      keywords: ["environmental justice", "exposure disparities", "redlining"]
+    - name: "Air quality policy"
+      keywords: ["air quality standard", "NAAQS", "clean air policy"]
+  exclude_keywords: ["indoor radon", "occupational asbestos"]
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 6
+      journals:
+        - {name: "The Lancet Planetary Health", issn: ["2542-5196"]}
+        - {name: "Environmental Health Perspectives", issn: ["0091-6765", "1552-9924"]}
+        - {name: "Environment International", issn: ["0160-4120", "1873-6750"]}
+        - {name: "Environmental Science & Technology", issn: ["0013-936X", "1520-5851"]}
+        - {name: "Environmental Science & Technology Letters", issn: ["2328-8930"]}
+    - name: "Field journals"
+      cap: 4
+      journals:
+        - {name: "American Journal of Epidemiology", issn: ["0002-9262", "1476-6256"]}
+        - {name: "Atmospheric Environment", issn: ["1352-2310", "1873-2844"]}
+        - {name: "Environmental Research", issn: ["0013-9351", "1096-0953"]}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: ["medRxiv"]
+  discovery:
+    enabled: true
+    cap: 3
+
+watch: []
+
+people:
+  enabled: false
+  citations_of_my_work: false
+  follow_authors: []
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 4
+  remind_within_days: 30
+  include_student_items: false
+  watch_list:
+    - {name: "International Society for Environmental Epidemiology (ISEE) Annual Conference", url: "https://www.iseepi.org/", notes: ""}
+    - {name: "International Society of Exposure Science (ISES) Annual Meeting", url: "https://www.intlexposurescience.org/", notes: ""}
+    - {name: "American Public Health Association (APHA) Annual Meeting", url: "https://www.apha.org/events-and-meetings/annual", notes: "Environment section"}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 60
+  eligibility: "Faculty PI at a US research university."
+  grants_gov:
+    enabled: true
+    keywords: ["air pollution health", "wildfire smoke", "environmental health disparities", "climate and health"]
+  sources:
+    - {name: "NIEHS funding opportunities", url: ""}
+    - {name: "Health Effects Institute requests for applications", url: ""}
+
+policy:
+  enabled: true
+  cap: 3
+  sources: ["U.S. Environmental Protection Agency", "World Health Organization", "California Air Resources Board"]
+
+brief:
+  title: "Air & Health Weekly"
+  week_starts: monday
+  timezone: "America/Los_Angeles"
+  length_words: [600, 1500]
+  at_a_glance_bullets: 4
+
+delivery:
+  method: file
+  to: []
+  subject: "{title} | {start} to {end}"
+  format: html
+
+schedule:
+  cadence: weekly
+  day: monday
+  time: "08:00"
+  timezone: "America/Los_Angeles"
+
+services:
+  contact_email: ""

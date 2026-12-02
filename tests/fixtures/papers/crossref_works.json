@@ -1,0 +1,132 @@
+{
+  "_comment": "Crossref /journals/{issn}/works responses keyed by ISSN, query kind (created = from-created-date, online = from-online-pub-date) and cursor. ISSN 9999-9999 is absent on purpose (404). Window under test: 2026-11-23 to 2026-11-29.",
+  "1752-0894": {
+    "created": [
+      {"cursor": "*", "message": {"total-results": 5, "next-cursor": "ne-created-2", "items": [
+        {"DOI": "10.1038/s41561-026-00001-1", "title": ["Flaring signals in wetland methane budgets"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 24]], "date-time": "2026-11-24T10:12:00Z"},
+         "published-online": {"date-parts": [[2026, 11, 24]]}, "issued": {"date-parts": [[2026, 11, 24]]},
+         "author": [{"given": "Ada", "family": "Stone", "sequence": "first"},
+                    {"given": "Bo", "family": "Li", "sequence": "additional"},
+                    {"name": "Flux Consortium", "sequence": "additional"},
+                    {"given": "Cy", "family": "Park", "sequence": "additional"}],
+         "abstract": "<jats:title>Abstract</jats:title>\n  <jats:p>We assess flooding of well pads in coastal basins.</jats:p>"},
+        {"DOI": "10.1038/s41561-026-00002-2", "title": ["Wind turbine blades at sea"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 28]], "date-time": "2026-11-28T09:00:00Z"},
+         "published-online": {"date-parts": [[2026, 12, 1]]}},
+        {"DOI": "10.1038/s41561-026-00003-3", "title": ["Author Correction: Flaring signals in wetland methane budgets"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 26]], "date-time": "2026-11-26T09:00:00Z"},
+         "published-online": {"date-parts": [[2026, 11, 26]]}},
+        {"DOI": "10.1038/s41561-026-00004-4", "title": ["Retraction Note: Peat carbon for everyone"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 26]], "date-time": "2026-11-26T09:30:00Z"},
+         "published-online": {"date-parts": [[2026, 11, 26]]}},
+        {"DOI": "10.1038/s41561-026-00007-7", "title": ["Thermal storage materials"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 28]], "date-time": "2026-11-28T11:00:00Z"},
+         "published-online": {"date-parts": [[2026, 11, 28]]}}
+      ]}}
+    ],
+    "online": [
+      {"cursor": "*", "message": {"total-results": 3, "next-cursor": "ne-online-2", "items": [
+        {"DOI": "10.1038/S41561-026-00001-1", "title": ["Flaring signals in wetland methane budgets"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 24]], "date-time": "2026-11-24T10:12:00Z"},
+         "published-online": {"date-parts": [[2026, 11, 24]]}},
+        {"DOI": "10.1038/s41561-026-00005-5", "title": ["Perovskite solar modules under field conditions"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 10]], "date-time": "2026-11-10T08:00:00Z"},
+         "published-online": {"date-parts": [[2026, 11, 27]]},
+         "abstract": "<jats:p>Field tests near a satellite ground station show stable output.</jats:p>"},
+        {"DOI": "10.1038/s41561-026-00006-6", "title": ["Offshore wind supply chains"],
+         "container-title": ["Nature Geoscience"], "ISSN": ["1752-0894"], "publisher": "Springer Science and Business Media LLC",
+         "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 25]], "date-time": "2026-11-25T07:00:00Z"},
+         "published-online": {"date-parts": [[2026, 11]]}}
+      ]}}
+    ]
+  },
+  "1352-2310": {
+    "created": [
+      {"cursor": "*", "message": {"total-results": 6, "next-cursor": "atmosenv-created-2", "items": [
+        {"DOI": "10.1016/j.atmosenv.2026.000001", "title": ["Satellite mapping of flooding in wetland basins"],
+         "container-title": ["Atmospheric Environment"], "ISSN": ["1352-2310"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 26]], "date-time": "2026-11-26T08:00:00Z"},
+         "published-print": {"date-parts": [[2027, 2]]}, "issued": {"date-parts": [[2027, 2]]},
+         "author": [{"given": "Dana", "family": "Ng", "sequence": "first"},
+                    {"given": "Eli", "family": "Ortiz", "sequence": "additional"}]},
+        {"DOI": "10.1016/j.atmosenv.2026.000002", "title": ["Editorial Board"],
+         "container-title": ["Atmospheric Environment"], "ISSN": ["1352-2310"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 26]], "date-time": "2026-11-26T08:05:00Z"},
+         "published-print": {"date-parts": [[2027, 2]]}, "issued": {"date-parts": [[2027, 2]]}},
+        {"DOI": "10.1016/j.atmosenv.2026.000003", "title": ["Landfill gas capture and flaring"],
+         "container-title": ["Atmospheric Environment"], "ISSN": ["1352-2310"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 27]], "date-time": "2026-11-27T08:00:00Z"},
+         "published-print": {"date-parts": [[2027, 3]]}, "issued": {"date-parts": [[2027, 3]]}},
+        {"DOI": "10.1016/j.atmosenv.2026.000004", "title": ["Erratum to “Flaring volumes in 2040” [Atmos. Environ. 9 (2025) 101]"],
+         "container-title": ["Atmospheric Environment"], "ISSN": ["1352-2310"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 27]], "date-time": "2026-11-27T09:00:00Z"},
+         "issued": {"date-parts": [[2027, 2]]}},
+        {"DOI": "10.1016/j.atmosenv.2026.000005", "title": ["Notice of duplicate publication"],
+         "container-title": ["Atmospheric Environment"], "ISSN": ["1352-2310"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 28]], "date-time": "2026-11-28T09:00:00Z"},
+         "issued": {"date-parts": [[2027, 2]]},
+         "update-to": [{"DOI": "10.1016/j.atmosenv.2025.100001", "type": "retraction", "label": "Retraction",
+                        "updated": {"date-parts": [[2026, 11, 28]]}}]},
+        {"DOI": "10.1016/j.atmosenv.2026.000006", "title": ["Gas flaring price shocks"],
+         "container-title": ["Atmospheric Environment"], "ISSN": ["1352-2310"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 22]], "date-time": "2026-11-22T23:59:59Z"},
+         "issued": {"date-parts": [[2027, 2]]}}
+      ]}}
+    ],
+    "online": [
+      {"cursor": "*", "message": {"total-results": 0, "next-cursor": "atmosenv-online-2", "items": []}}
+    ]
+  },
+  "0306-2619": {
+    "created": [
+      {"cursor": "*", "message": {"total-results": 6, "next-cursor": "ae-c2", "items": [
+        {"DOI": "10.1016/j.apenergy.2026.000001", "title": ["Underground gas storage dispatch under price uncertainty"],
+         "container-title": ["Applied Energy"], "ISSN": ["0306-2619"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 23]], "date-time": "2026-11-23T01:00:00Z"},
+         "published-print": {"date-parts": [[2027, 1]]}, "issued": {"date-parts": [[2027, 1]]}},
+        {"DOI": "10.1016/j.apenergy.2026.000002", "title": ["Heat pumps in cold climates and district heating"],
+         "container-title": ["Applied Energy"], "ISSN": ["0306-2619"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 29]], "date-time": "2026-11-29T23:30:00Z"},
+         "issued": {"date-parts": [[2027, 1]]}}
+      ]}},
+      {"cursor": "ae-c2", "message": {"total-results": 6, "next-cursor": "ae-c3", "items": [
+        {"DOI": "10.1016/j.apenergy.2026.000003", "title": ["Associated gas utilization in shale basins"],
+         "container-title": ["Applied Energy"], "ISSN": ["0306-2619"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 24]], "date-time": "2026-11-24T05:00:00Z"},
+         "issued": {"date-parts": [[2027, 1]]},
+         "abstract": "<jats:p>CO\n  <jats:sub>2</jats:sub>\n  emissions fall when flaring-free completions replace venting.</jats:p>"},
+        {"DOI": "10.1016/j.apenergy.2026.000004", "title": ["Contents continued"],
+         "container-title": ["Applied Energy"], "ISSN": ["0306-2619"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 25]], "date-time": "2026-11-25T05:00:00Z"},
+         "issued": {"date-parts": [[2027, 1]]}},
+        {"DOI": "10.1016/j.apenergy.2026.000005", "title": ["Notice about Table 3"],
+         "container-title": ["Applied Energy"], "ISSN": ["0306-2619"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 25]], "date-time": "2026-11-25T06:00:00Z"},
+         "issued": {"date-parts": [[2027, 1]]}},
+        {"DOI": "10.1016/j.apenergy.2026.000006", "title": ["Solar forecasting with sky cameras"],
+         "container-title": ["Applied Energy"], "ISSN": ["0306-2619"], "publisher": "Elsevier BV", "type": "journal-article",
+         "created": {"date-parts": [[2026, 11, 25]], "date-time": "2026-11-25T07:00:00Z"},
+         "issued": {"date-parts": [[2027, 1]]}}
+      ]}}
+    ],
+    "online": [
+      {"cursor": "*", "message": {"total-results": 0, "next-cursor": "ae-online-2", "items": []}}
+    ]
+  }
+}

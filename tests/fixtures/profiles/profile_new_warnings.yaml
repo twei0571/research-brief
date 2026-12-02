@@ -1,0 +1,28 @@
+# Valid, but each marked value must produce one of the new warnings (DESIGN.md 10.2).
+schema_version: 1
+
+reader:
+  identity:
+    works: []
+
+topics:
+  core:
+    - name: "Wetland methane"
+      keywords: ["wetland methane fluxes"]
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 5
+      journals:
+        - {name: "Nature Communications", issn: ["2041-1723"]}                    # warning
+        - {name: "PNAS", issn: ["0027-8424"], scored_only: false}                 # warning
+        - {name: "Scientific Reports", issn: ["2045-2322"], scored_only: true}    # fine
+        - {name: "Nature Geoscience", issn: ["1752-0894"]}                            # fine
+
+people:
+  enabled: true
+  citations_of_my_work: true                 # warning: no id and no works
+
+delivery:
+  method: webhook                            # warning: no webhook.kind

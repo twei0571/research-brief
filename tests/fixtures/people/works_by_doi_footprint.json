@@ -1,0 +1,269 @@
+{
+ "meta": {
+  "count": 2,
+  "next_cursor": null,
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W2000000001",
+   "doi": "https://doi.org/10.1111/gcb.2026.0001",
+   "title": "Flaring emissions near coastal wetlands",
+   "display_name": "Flaring emissions near coastal wetlands",
+   "publication_year": 2026,
+   "publication_date": "2026-10-05",
+   "type": "article",
+   "primary_location": {
+    "id": "doi:10.1111/gcb.2026.0001",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1111/gcb.2026.0001",
+    "source": {
+     "id": "https://openalex.org/S9000000001",
+     "display_name": "Global Change Biology",
+     "issn_l": "1354-1013",
+     "issn": [
+      "1365-2486",
+      "1354-1013"
+     ],
+     "is_oa": false,
+     "host_organization": null,
+     "host_organization_name": "Wiley",
+     "type": "journal"
+    },
+    "version": "publishedVersion"
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5000000001",
+      "display_name": "Alex Rivera",
+      "orcid": null
+     },
+     "institutions": [
+      {
+       "id": "https://openalex.org/I9000000001",
+       "ror": null,
+       "display_name": "University of Example",
+       "country_code": "US",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I9000000001"
+       ]
+      }
+     ],
+     "countries": [
+      "US"
+     ],
+     "is_corresponding": true,
+     "raw_author_name": "Alex Rivera",
+     "raw_affiliation_strings": [
+      "University of Example"
+     ]
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5000000010",
+      "display_name": "Sam Chen",
+      "orcid": null
+     },
+     "institutions": [
+      {
+       "id": "https://openalex.org/I9000000001",
+       "ror": null,
+       "display_name": "University of Example",
+       "country_code": "US",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I9000000001"
+       ]
+      }
+     ],
+     "countries": [
+      "US"
+     ],
+     "is_corresponding": false,
+     "raw_author_name": "Sam Chen",
+     "raw_affiliation_strings": [
+      "University of Example"
+     ]
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5000000011",
+      "display_name": "Priya Natarajan",
+      "orcid": null
+     },
+     "institutions": [
+      {
+       "id": "https://openalex.org/I9000000004",
+       "ror": null,
+       "display_name": "National Laboratory of Somewhere",
+       "country_code": "US",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I9000000004"
+       ]
+      }
+     ],
+     "countries": [
+      "US"
+     ],
+     "is_corresponding": false,
+     "raw_author_name": "Priya Natarajan",
+     "raw_affiliation_strings": [
+      "National Laboratory of Somewhere"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "id": "https://openalex.org/T9000000001",
+    "display_name": "Wetland Methane Fluxes and Hydrology",
+    "subfield": {
+     "id": "https://openalex.org/subfields/1",
+     "display_name": "Global and Planetary Change"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/1",
+     "display_name": "Environmental Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    },
+    "score": 0.99
+   },
+   "keywords": [
+    {
+     "id": "https://openalex.org/keywords/wetlands",
+     "display_name": "wetlands",
+     "score": 0.8
+    },
+    {
+     "id": "https://openalex.org/keywords/flaring",
+     "display_name": "flaring",
+     "score": 0.8
+    }
+   ],
+   "cited_by_count": 3
+  },
+  {
+   "id": "https://openalex.org/W2000000002",
+   "doi": "https://doi.org/10.1016/j.rse.2026.0002",
+   "title": "Methane emissions and flood risk under wetland expansion",
+   "display_name": "Methane emissions and flood risk under wetland expansion",
+   "publication_year": 2026,
+   "publication_date": "2026-03-12",
+   "type": "article",
+   "primary_location": {
+    "id": "doi:10.1016/j.rse.2026.0002",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1016/j.rse.2026.0002",
+    "source": {
+     "id": "https://openalex.org/S9000000002",
+     "display_name": "Remote Sensing of Environment",
+     "issn_l": "0034-4257",
+     "issn": [
+      "0034-4257",
+      "1879-0704"
+     ],
+     "is_oa": false,
+     "host_organization": null,
+     "host_organization_name": "Elsevier BV",
+     "type": "journal"
+    },
+    "version": "publishedVersion"
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5000000010",
+      "display_name": "Sam Chen",
+      "orcid": null
+     },
+     "institutions": [
+      {
+       "id": "https://openalex.org/I9000000001",
+       "ror": null,
+       "display_name": "University of Example",
+       "country_code": "US",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I9000000001"
+       ]
+      }
+     ],
+     "countries": [
+      "US"
+     ],
+     "is_corresponding": true,
+     "raw_author_name": "Sam Chen",
+     "raw_affiliation_strings": [
+      "University of Example"
+     ]
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5000000001",
+      "display_name": "Alex Rivera",
+      "orcid": null
+     },
+     "institutions": [
+      {
+       "id": "https://openalex.org/I9000000001",
+       "ror": null,
+       "display_name": "University of Example",
+       "country_code": "US",
+       "type": "education",
+       "lineage": [
+        "https://openalex.org/I9000000001"
+       ]
+      }
+     ],
+     "countries": [
+      "US"
+     ],
+     "is_corresponding": false,
+     "raw_author_name": "Alex Rivera",
+     "raw_affiliation_strings": [
+      "University of Example"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "id": "https://openalex.org/T9000000002",
+    "display_name": "Satellite Remote Sensing of Methane Emissions",
+    "subfield": {
+     "id": "https://openalex.org/subfields/1",
+     "display_name": "Atmospheric Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/1",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    },
+    "score": 0.99
+   },
+   "keywords": [
+    {
+     "id": "https://openalex.org/keywords/methane-emissions",
+     "display_name": "methane emissions",
+     "score": 0.8
+    },
+    {
+     "id": "https://openalex.org/keywords/flood-risk",
+     "display_name": "flood risk",
+     "score": 0.8
+    }
+   ],
+   "cited_by_count": 10
+  }
+ ]
+}

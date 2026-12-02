@@ -1,0 +1,121 @@
+[
+ {
+  "key": "AAAA0001",
+  "data": {
+   "key": "AAAA0001",
+   "itemType": "journalArticle",
+   "title": "Wetland restoration pathways for methane emissions",
+   "date": "2025-03-01",
+   "dateAdded": "2026-11-25T10:00:00Z",
+   "creators": [
+    {
+     "creatorType": "author",
+     "firstName": "Ana",
+     "lastName": "Rivera"
+    },
+    {
+     "creatorType": "author",
+     "firstName": "Li",
+     "lastName": "Chen"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "methane"
+    },
+    {
+     "tag": "restoration"
+    }
+   ],
+   "publicationTitle": "Fictional Journal of Energy",
+   "ISSN": "1234-5678",
+   "DOI": "10.1000/a1"
+  }
+ },
+ {
+  "key": "AAAA0002",
+  "data": {
+   "key": "AAAA0002",
+   "itemType": "journalArticle",
+   "title": "Methane emissions from flood control reservoirs",
+   "date": "2024-06",
+   "dateAdded": "2026-11-24T10:00:00Z",
+   "creators": [
+    {
+     "creatorType": "author",
+     "firstName": "Ana",
+     "lastName": "Rivera"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "restoration"
+    },
+    {
+     "tag": "floods"
+    }
+   ],
+   "publicationTitle": "Fictional Journal of Energy",
+   "ISSN": "1234-5678",
+   "DOI": "10.1000/a2"
+  }
+ },
+ {
+  "key": "AAAA0003",
+  "data": {
+   "key": "AAAA0003",
+   "itemType": "journalArticle",
+   "title": "Flood control costs under policy scenarios",
+   "date": "2023",
+   "dateAdded": "2026-11-23T10:00:00Z",
+   "creators": [
+    {
+     "creatorType": "author",
+     "firstName": "Li",
+     "lastName": "Chen"
+    },
+    {
+     "creatorType": "editor",
+     "firstName": "Ed",
+     "lastName": "Itor"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "floods"
+    }
+   ],
+   "publicationTitle": "Example Reviews of Policy"
+  }
+ },
+ {
+  "key": "AAAA0004",
+  "data": {
+   "key": "AAAA0004",
+   "itemType": "journalArticle",
+   "title": "Policy scenarios for wetland restoration",
+   "date": "2022-01-05",
+   "dateAdded": "2026-11-22T10:00:00Z",
+   "creators": [
+    {
+     "creatorType": "author",
+     "name": "Example Consortium"
+    }
+   ],
+   "tags": [],
+   "publicationTitle": "Example Reviews of Policy"
+  }
+ },
+ {
+  "key": "AAAA0005",
+  "data": {
+   "key": "AAAA0005",
+   "itemType": "report",
+   "title": "An untitled venue-less report",
+   "date": "",
+   "dateAdded": "2026-11-21T10:00:00Z",
+   "creators": [],
+   "tags": []
+  }
+ }
+]

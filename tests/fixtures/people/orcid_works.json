@@ -1,0 +1,285 @@
+{
+ "last-modified-date": {
+  "value": 1
+ },
+ "path": "/0000-0002-1825-0097/works",
+ "group": [
+  {
+   "last-modified-date": {
+    "value": 1
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1111/GCB.2026.0001",
+      "external-id-normalized": {
+       "value": "10.1111/gcb.2026.0001",
+       "transient": true
+      },
+      "external-id-url": {
+       "value": "https://doi.org/10.1111/GCB.2026.0001"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 1,
+     "title": {
+      "title": {
+       "value": "Flaring emissions near coastal wetlands"
+      },
+      "subtitle": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1111/GCB.2026.0001",
+        "external-id-normalized": {
+         "value": "10.1111/gcb.2026.0001",
+         "transient": true
+        },
+        "external-id-url": {
+         "value": "https://doi.org/10.1111/GCB.2026.0001"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "journal-title": {
+      "value": "Global Change Biology"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "01"
+      },
+      "day": null
+     }
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1016/j.rse.2026.0002",
+      "external-id-normalized": {
+       "value": "10.1016/j.rse.2026.0002",
+       "transient": true
+      },
+      "external-id-url": {
+       "value": "https://doi.org/10.1016/j.rse.2026.0002"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 1,
+     "title": {
+      "title": {
+       "value": "Methane emissions and flood risk under wetland expansion"
+      },
+      "subtitle": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1016/j.rse.2026.0002",
+        "external-id-normalized": {
+         "value": "10.1016/j.rse.2026.0002",
+         "transient": true
+        },
+        "external-id-url": {
+         "value": "https://doi.org/10.1016/j.rse.2026.0002"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "journal-title": {
+      "value": "Remote Sensing of Environment"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "01"
+      },
+      "day": null
+     }
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 1,
+     "title": {
+      "title": {
+       "value": "Flaring at well pads near wetlands"
+      },
+      "subtitle": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "journal-title": {
+      "value": "Global Change Biology"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2025"
+      },
+      "month": {
+       "value": "01"
+      },
+      "day": null
+     }
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.5555/orcid.only.2024",
+      "external-id-normalized": {
+       "value": "10.5555/orcid.only.2024",
+       "transient": true
+      },
+      "external-id-url": {
+       "value": "https://doi.org/10.5555/orcid.only.2024"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 1,
+     "title": {
+      "title": {
+       "value": "A conference paper only on ORCID"
+      },
+      "subtitle": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.5555/orcid.only.2024",
+        "external-id-normalized": {
+         "value": "10.5555/orcid.only.2024",
+         "transient": true
+        },
+        "external-id-url": {
+         "value": "https://doi.org/10.5555/orcid.only.2024"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "journal-title": {
+      "value": "Proceedings of the Example Conference"
+     },
+     "type": "conference-paper",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": {
+       "value": "01"
+      },
+      "day": null
+     }
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.5555/old.1970",
+      "external-id-normalized": {
+       "value": "10.5555/old.1970",
+       "transient": true
+      },
+      "external-id-url": {
+       "value": "https://doi.org/10.5555/old.1970"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 1,
+     "title": {
+      "title": {
+       "value": "An old thesis"
+      },
+      "subtitle": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.5555/old.1970",
+        "external-id-normalized": {
+         "value": "10.5555/old.1970",
+         "transient": true
+        },
+        "external-id-url": {
+         "value": "https://doi.org/10.5555/old.1970"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "journal-title": null,
+     "type": "dissertation-thesis",
+     "publication-date": {
+      "year": {
+       "value": "1970"
+      },
+      "month": {
+       "value": "01"
+      },
+      "day": null
+     }
+    }
+   ]
+  }
+ ]
+}

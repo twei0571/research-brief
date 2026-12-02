@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Research Brief"
+type: software
+authors:
+  - family-names: Wei
+    given-names: Tianlan
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/twei0571/research-brief"
+abstract: "An AI agent skill (Agent Skills standard) that compiles a short, verified weekly brief of new papers, citations, conference deadlines, funding calls, opportunities and policy reports for a researcher or a research team."
+keywords:
+  - research digest
+  - literature monitoring
+  - agent skills
+  - AI agents
+  - Crossref
+  - OpenAlex

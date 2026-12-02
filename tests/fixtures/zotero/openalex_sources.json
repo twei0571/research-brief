@@ -1,0 +1,20 @@
+{
+ "results": [
+  {
+   "display_name": "Example Reviews of Policy",
+   "issn": [
+    "2222-3333",
+    "4444-555X"
+   ],
+   "issn_l": "2222-3333",
+   "type": "journal"
+  },
+  {
+   "display_name": "Other",
+   "issn": [
+    "9999-9999"
+   ],
+   "issn_l": "9999-9999"
+  }
+ ]
+}

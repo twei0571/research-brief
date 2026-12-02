@@ -1,0 +1,24 @@
+Weekly Research Brief | 2026-11-23 to 2026-11-29
+================================================
+
+Prepared for Example Reader (fictional) · Coverage Monday 2026-11-23 to Sunday
+2026-11-29 (America/New_York) · 726 items screened
+
+A. This week
+------------
+
+The paper closest to your work this week merges aerial methane detections into
+a source-level inventory for 64 natural gas compressor stations and finds
+annual emissions 84% above the bottom-up estimate [B1]. Two satellite papers
+follow: a TROPOMI inversion for ten Southeast Asian countries that finds rice
+and livestock emissions well above UNFCCC reports [B2], and an operational
+machine-learning detector for public multispectral imagery whose alerts led to
+verified fixes at six persistent emitters [B3]. On methods, a deep-learning
+estimator lowers emission-rate error for aircraft plume imagery without wind
+data [B4]. Dates to keep: EGU27 abstracts are due 12 January [E1] and EDF
+Climate Corps applications close 20 December [F1].
+
+- Counts: 8 papers (plus 1 title only) · 2 from other journals and preprints ·
+  1 conference item · 1 opportunity
+
+The full brief is attached (brief.html).

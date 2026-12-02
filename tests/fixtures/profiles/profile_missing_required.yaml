@@ -1,0 +1,18 @@
+# Broken on purpose: no schema_version, no topics.core, no papers.groups, and Gmail delivery
+# without recipients. Each must be an error.
+reader:
+  name: "Test Reader"
+  field: "atmospheric science"
+
+topics:
+  adjacent:
+    - name: "Floods"
+      keywords: ["flood resilience"]
+
+papers:
+  preprints:
+    enabled: true
+
+delivery:
+  method: gmail
+  to: []

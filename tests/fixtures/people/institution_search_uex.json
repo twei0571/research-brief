@@ -1,0 +1,19 @@
+{
+ "meta": {
+  "count": 1,
+  "cost_usd": 0.001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/I9000000001",
+   "display_name": "University of Example",
+   "display_name_acronyms": [
+    "UEx"
+   ],
+   "display_name_alternatives": [
+    "Univ. of Example"
+   ],
+   "country_code": "US"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+# Test profile for tests/test_fetch_papers.py (fictional team).
+schema_version: 1
+
+reader:
+  name: "Test Reader"
+  role: "PhD student"
+  field: "atmospheric science"
+  country: "United States"
+  language: "en"
+  summary: "Fixture profile."
+
+audience:
+  type: team
+  team_name: "Methane lab"
+  members:
+    - name: "Member A"
+      focus: "satellite remote sensing"
+      keywords: ["satellite"]
+
+topics:
+  core:
+    - name: "Oil and gas methane"
+      keywords: ["methane emissions", "flaring"]
+    - name: "Wetlands"
+      keywords: ["wetland"]
+  adjacent:
+    - name: "Flooding"
+      keywords: ["flooding"]
+  exclude_keywords: ["landfill"]
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 3
+      journals:
+        - {name: "Nature Geoscience", issn: ["1752-0894"]}
+        - {name: "Atmospheric Environment", issn: ["9999-9999", "1352-2310"]}
+    - name: "Field journals"
+      cap: 2
+      journals:
+        - {name: "Applied Energy", issn: ["0306-2619"]}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: []
+  discovery:
+    enabled: true
+    cap: 2
+
+brief:
+  window: previous_week
+  week_starts: monday
+
+services:
+  contact_email: ""

@@ -1,0 +1,23 @@
+{
+ "meta": {
+  "count": 2,
+  "next_cursor": null,
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W3000000001",
+   "doi": "https://doi.org/10.5555/newcomer.0001",
+   "display_name": "Methane fluxes from fictional fens",
+   "publication_year": 2025,
+   "cited_by_count": 4
+  },
+  {
+   "id": "https://openalex.org/W3000000002",
+   "doi": "https://doi.org/10.5555/newcomer.0002",
+   "display_name": "Flood pulses in fictional marshes",
+   "publication_year": 2026,
+   "cited_by_count": 1
+  }
+ ]
+}

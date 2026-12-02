@@ -1,0 +1,37 @@
+{
+ "results": [
+  {
+   "id": "https://openalex.org/W9300000001",
+   "doi": "https://doi.org/10.1016/j.enpol.2026.930001",
+   "display_name": "A paper citing a newcomer's work",
+   "publication_date": "2026-11-26",
+   "type": "article",
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.1016/j.enpol.2026.930001",
+    "source": {
+     "id": "https://openalex.org/S9000000010",
+     "display_name": "Energy Policy",
+     "type": "journal"
+    }
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5200000001",
+      "display_name": "Robin Diaz"
+     }
+    }
+   ],
+   "abstract_inverted_index": {
+    "Fens.": [
+     0
+    ]
+   },
+   "referenced_works": [
+    "https://openalex.org/W3000000002",
+    "https://openalex.org/W5555555555"
+   ]
+  }
+ ]
+}

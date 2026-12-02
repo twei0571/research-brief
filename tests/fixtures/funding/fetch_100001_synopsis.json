@@ -1,0 +1,73 @@
+{
+ "errorcode": 0,
+ "msg": "Webservice Succeeds",
+ "token": "x",
+ "data": {
+  "id": 100001,
+  "revision": 0,
+  "opportunityNumber": "EX-FOA-0001",
+  "opportunityTitle": "Methane Emissions Monitoring Research & Development",
+  "owningAgencyCode": "DOE-EX",
+  "docType": "synopsis",
+  "ost": "POSTED",
+  "opportunityCategory": {
+   "category": "D",
+   "description": "Discretionary"
+  },
+  "topAgencyDetails": {
+   "code": "DOE",
+   "agencyName": "Department of Energy",
+   "agencyCode": "DOE"
+  },
+  "agencyDetails": {
+   "code": "EX",
+   "agencyName": "Example Office of Energy",
+   "agencyCode": "DOE-EX"
+  },
+  "synopsis": {
+   "opportunityId": 100001,
+   "agencyCode": "DOE-EX",
+   "agencyName": "Jane Roe\nGrants Management Specialist",
+   "synopsisDesc": "<p>The <strong>Example Office</strong> will fund research on methane emissions &amp; monitoring.</p><p>Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. Details. </p>",
+   "responseDate": "Dec 10, 2026 12:00:00 AM EST",
+   "responseDateStr": "2026-12-10-00-00-00",
+   "responseDateDesc": "",
+   "postingDate": "Nov 25, 2026 12:00:00 AM EST",
+   "postingDateStr": "2026-11-25-00-00-00",
+   "fundingDescLinkUrl": "https://example.org/foa-0001",
+   "costSharing": true,
+   "awardCeiling": "1,500,000",
+   "awardCeilingFormatted": "1,500,000",
+   "awardFloor": "0",
+   "awardFloorFormatted": "0",
+   "estimatedFunding": "12000000",
+   "numberOfAwards": "8",
+   "applicantEligibilityDesc": "Institutions of higher education and national laboratories.",
+   "applicantTypes": [
+    {
+     "id": "20",
+     "description": "Private institutions of higher education"
+    }
+   ],
+   "fundingInstruments": [
+    {
+     "id": "G",
+     "description": "Grant"
+    }
+   ],
+   "fundingActivityCategories": [
+    {
+     "id": "EN",
+     "description": "Energy"
+    }
+   ],
+   "lastUpdatedDate": "Nov 25, 2026 02:57:03 PM EST"
+  },
+  "cfdas": [
+   {
+    "cfdaNumber": "81.000",
+    "programTitle": "Example Energy Research"
+   }
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+# Every key added in DESIGN.md 10.2 and 10.10, all valid: no errors and no warnings.
+schema_version: 1
+
+reader:
+  name: "Test Reader"
+  role: "PhD student"
+  identity:
+    works: ["10.1038/s41561-026-00456-w", "https://doi.org/10.5555/wrb-test-0001", "doi:10.5555/isci.2026.11.004"]
+
+topics:
+  core:
+    - name: "Wetland methane"
+      keywords: ["wetland methane fluxes", "methane emissions"]
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 8
+      journals:
+        - {name: "Nature Geoscience", issn: ["1752-0894"]}
+        - {name: "Nature Communications", issn: ["2041-1723"], scored_only: true}
+        - {name: "PNAS", issn: ["0027-8424"], scored_only: true}
+  discovery:
+    enabled: true
+    cap: 3
+    openalex_topics: ["T10123", "T12345"]
+
+people:
+  enabled: true
+  citations_of_my_work: true        # fine: identity.works is set
+
+opportunities:
+  enabled: true
+  cap: 5
+  remind_within_days: 45
+  kinds: [fellowships, internships, jobs, awards, summer_schools]
+  sources:
+    - {name: "DOE SCGSR", url: "https://science.osti.gov/wdts/scgsr"}
+    - "NREL internships"
+  search_terms: ["wetland ecology postdoc", "methane emissions internship"]
+
+brief:
+  verification: standard
+  translate_labels: true
+
+delivery:
+  method: webhook
+  body: glance
+  attach_references: true
+  webhook:
+    kind: slack

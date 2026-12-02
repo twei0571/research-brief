@@ -1,0 +1,14 @@
+{
+  "name": "research-brief",
+  "description": "Research Brief: an AI agent skill (Agent Skills standard), packaged here as a Claude Code plugin, that compiles a verified digest of papers, citations, conferences, funding, opportunities and policy for researchers and research teams, daily to monthly, with email or webhook delivery.",
+  "owner": {
+    "name": "Tianlan Wei"
+  },
+  "plugins": [
+    {
+      "name": "research-brief",
+      "source": "./",
+      "description": "A short, verified research brief from the journals you follow (weekly by default): new papers, citations of your work, conference deadlines, funding calls, opportunities and policy reports, with email or webhook delivery."
+    }
+  ]
+}

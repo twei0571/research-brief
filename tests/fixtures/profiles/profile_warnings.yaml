@@ -1,0 +1,32 @@
+# Valid (no errors) but each marked value must produce a warning.
+# The "more than 40 journals" and "more than 60 keywords" warnings are tested by building
+# large profiles in the test itself.
+schema_version: 1
+
+reader:
+  name: "Test Reader"
+  identity:
+    orcid: ""
+    openalex_author_id: ""
+
+topics:
+  core:
+    - name: "Wetland methane"
+      keywords: ["wetland methane fluxes", "CH4"]   # warning: keyword of three characters or fewer
+  adjacent: []
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 5
+      journals:
+        - {name: "Nature Geoscience", issn: ["1752-0894"]}
+        - {name: "Journal Without ISSN"}            # warning: no ISSN
+
+people:
+  enabled: true
+  citations_of_my_work: true                        # warning: no ORCID or OpenAlex id above
+  follow_authors: []
+
+delivery:
+  method: file

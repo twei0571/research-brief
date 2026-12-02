@@ -1,0 +1,41 @@
+# One error per new key (DESIGN.md 10.2 and 10.10).
+schema_version: 1
+
+reader:
+  identity:
+    works: ["10.1038/s41561-026-00456-w", "not a doi", 5]      # works[1], works[2]
+
+topics:
+  core:
+    - name: "Wetland methane"
+      keywords: ["wetland methane fluxes"]
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 5
+      journals:
+        - {name: "Nature Geoscience", issn: ["1752-0894"], scored_only: "yes"}   # not true/false
+  discovery:
+    openalex_topics: ["T123", "topic-1", 7]                    # [1], [2]
+
+opportunities:
+  enabled: "sometimes"
+  cap: 0
+  remind_within_days: -3
+  kinds: [fellowships, scholarships, 4]                         # kinds[1], kinds[2]
+  sources:
+    - {name: "Bad link", url: "ftp://example.org/x"}
+    - 12
+  search_terms: ["ok", ""]                                      # search_terms[1]
+
+brief:
+  verification: lenient
+  translate_labels: "no"
+
+delivery:
+  method: webhook
+  body: short
+  attach_references: 1
+  webhook:
+    kind: mattermost

@@ -1,0 +1,139 @@
+# Weekly Research Brief profile (schema_version 1)
+# Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
+# Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
+schema_version: 1
+
+reader:
+  name: ""                          # used in the greeting line only
+  role: ""                          # e.g. PhD student, postdoc, faculty, research staff
+  field: ""                         # e.g. hydrology, environmental epidemiology
+  country: ""                       # used to judge funding eligibility
+  language: "en"                    # language of the brief: en, zh-CN, es, ...
+  summary: >-
+    Two to five sentences, in plain words, on what you work on and the methods you use.
+    This is what every item is judged against.
+  identity:                         # optional; enables "new papers citing your work"
+    orcid: ""                       # 0000-0000-0000-0000
+    openalex_author_id: ""          # A5xxxxxxxxx
+    google_scholar_url: ""
+    homepage: ""
+    works: []                       # DOIs of your own papers; used for citation tracking when
+                                    # OpenAlex has no author record for you
+
+# audience:                         # uncomment for a team brief
+#   type: team
+#   team_name: ""
+#   members:
+#     - {name: "", focus: "", keywords: []}
+
+topics:
+  core:                             # 2-4 topics; specific multi-word phrases work best
+    - name: ""
+      keywords: []
+  adjacent:                         # 2-4 topics of secondary interest
+    - name: ""
+      keywords: []
+  exclude_keywords: []              # recurring false positives
+
+papers:
+  groups:                           # one section per group, each with its own cap
+    - name: "Key journals"
+      cap: 6
+      journals:                     # issn filled by resolve_journals.py
+        - {name: "", issn: []}        # add scored_only: true for high-volume journals (Nature
+                                      # Communications, PNAS, Scientific Reports, ...): only
+                                      # keyword matches are listed
+    - name: "Field journals"
+      cap: 5
+      journals:
+        - {name: "", issn: []}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: []                     # e.g. ["arXiv", "SSRN"]; empty = any server
+  discovery:
+    enabled: true                   # also search beyond the listed journals
+    cap: 3
+    openalex_topics: []             # OpenAlex topic ids (T...) from footprint.md: a keyword-free
+                                    # "topic feed" of new journal papers in these topics
+
+watch: []                           # pages whose matching items are always reported, e.g.
+# - name: "Nature Climate Change: Analysis articles"
+#   url: "https://www.nature.com/nclimate/research-articles?type=analysis"
+#   rule: "Every article of type Analysis published in the window, regardless of topic."
+#   cap: 10
+
+people:
+  enabled: false
+  citations_of_my_work: false       # needs reader.identity
+  follow_authors: []                # e.g. {name: "", openalex_author_id: "A..."}
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 5
+  remind_within_days: 30
+  include_student_items: true
+  watch_list:
+    - {name: "", url: "", notes: ""}
+
+funding:
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  eligibility: ""                   # e.g. "PhD student at a US university; advisor can be PI"
+  grants_gov:
+    enabled: false                  # US federal opportunities
+    keywords: []
+  sources:
+    - {name: "", url: ""}
+
+policy:
+  enabled: true
+  cap: 3
+  sources: []                       # organizations whose reports matter to you
+
+# opportunities:                    # for students, postdocs and early-career readers; off by default
+#   enabled: false
+#   cap: 5
+#   remind_within_days: 45
+#   kinds: [fellowships, internships, jobs, awards, summer_schools]   # any subset
+#   sources:                        # official pages checked every run
+#     - {name: "", url: ""}
+#   search_terms: []                # e.g. ["hydrology postdoc"]
+
+brief:
+  title: "Weekly Research Brief"
+  # window: previous_week           # optional; when not set it follows schedule.cadence (daily ->
+                                    # last_n_days with days: 1, weekly -> previous_week, biweekly ->
+                                    # previous_two_weeks, monthly -> previous_month). Set it only to
+                                    # override: previous_week | previous_two_weeks | previous_month | last_n_days
+  # days: 7                         # only used with last_n_days
+  week_starts: monday
+  timezone: "America/New_York"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+  verification: strict              # strict (open every paper's page) | standard (report from a complete record)
+  translate_labels: false           # true: section headings and field labels in reader.language
+
+delivery:
+  method: auto                      # auto | gmail | smtp | webhook | file
+  to: []                            # recipient addresses; setup proposes your AI account's email
+                                    # (when known) and writes it here only after you confirm it
+  subject: "{title} | {start} to {end}"
+  format: html                      # html (with a plain-text alternative) | text
+  body: full                        # full | glance (short body, full brief attached)
+  attach_references: false          # true: attach references.ris and references.bib (Zotero)
+  webhook:
+    kind: generic                   # slack | discord | teams | feishu | wecom | generic
+                                    # (the URL goes in secrets.yaml or WRB_WEBHOOK_URL)
+
+schedule:                           # when the brief runs; setup asks "How often, and when?"
+  cadence: weekly                   # daily | weekly | biweekly | monthly
+  day: monday                       # weekly/biweekly: a weekday; monthly: 1-28 or "first monday";
+                                    # daily: ignored
+  time: "07:30"                     # local time, HH:MM (keep the quotes)
+  timezone: "America/New_York"      # time zone of `time`; defaults to brief.timezone
+
+services:
+  contact_email: ""                 # optional; sent to Crossref/OpenAlex for faster access

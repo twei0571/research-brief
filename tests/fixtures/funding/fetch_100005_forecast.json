@@ -1,0 +1,55 @@
+{
+ "errorcode": 0,
+ "msg": "Webservice Succeeds",
+ "token": "x",
+ "data": {
+  "id": 100005,
+  "revision": 2,
+  "opportunityNumber": "RFA-EX-27-005",
+  "docType": "forecast",
+  "ost": "FORECASTED",
+  "topAgencyDetails": {
+   "agencyName": "Department of Health and Human Services"
+  },
+  "agencyDetails": {
+   "agencyName": "Example Health Agency"
+  },
+  "forecast": {
+   "opportunityId": 100005,
+   "postingDate": "Jul 22, 2026 12:00:00 AM EDT",
+   "postingDateStr": "2026-07-22-00-00-00",
+   "forecastDesc": "<p><strong>Purpose</strong><br>Applied research on drones for safer leak surveys.</p>",
+   "costSharing": false,
+   "numberOfAwards": "0",
+   "estimatedFunding": "10000000",
+   "awardCeiling": "none",
+   "awardFloor": "1",
+   "applicantEligibilityDesc": "Foreign institutions are not eligible.",
+   "estSynopsisPostingDate": "Dec 14, 2026 12:00:00 AM EST",
+   "estSynopsisPostingDateStr": "2026-12-14-00-00-00",
+   "estApplicationResponseDate": "Feb 16, 2027 12:00:00 AM EST",
+   "estApplicationResponseDateStr": "2027-02-16-00-00-00",
+   "estApplicationResponseDateDesc": "February 16, 2027; October 14, 2027",
+   "applicantTypes": [
+    {
+     "id": "25",
+     "description": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+    }
+   ],
+   "fundingInstruments": [
+    {
+     "id": "CA",
+     "description": "Cooperative Agreement"
+    }
+   ],
+   "fundingActivityCategories": [
+    {
+     "id": "HL",
+     "description": "Health"
+    }
+   ],
+   "lastUpdatedDate": "Nov 12, 2026 07:24:15 AM EST"
+  },
+  "cfdas": []
+ }
+}

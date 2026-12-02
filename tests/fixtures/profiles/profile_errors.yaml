@@ -1,0 +1,60 @@
+# Broken on purpose: every value marked "error" must be reported by validate_profile.py.
+schema_version: 2                                   # error: unsupported schema version
+
+reader:
+  name: "Test Reader"
+  identity:
+    orcid: "https://orcid.org/0000-0002-1825-0097"   # error: URL form instead of the bare iD
+    openalex_author_id: "https://openalex.org/A5023888391"   # error: URL form
+    homepage: "www.example.edu/~reader"             # error: no http(s)
+
+topics:
+  core:
+    - name: "Topic without keywords"
+      keywords: []                                  # error: core topic without keywords
+    - name: "Flaring"
+      keywords: ["flaring efficiency", "flare monitoring"]
+
+papers:
+  groups:
+    - name: "Key journals"
+      cap: 0                                        # error: non-positive cap
+      journals:
+        - {name: "Nature Geoscience", issn: ["1752-0894"]}
+    - name: "Field journals"
+      cap: -2                                       # error: non-positive cap
+      journals:
+        - {name: "Applied Energy", issn: ["0306-2619"]}
+        - {name: "Energy Policy", issn: ["0301-4215"]}
+        - {name: "Water Research", issn: ["0043-1354"]}
+        - {name: "Typo Journal", issn: ["0306-261"]}  # error: malformed ISSN
+  discovery:
+    enabled: true
+    cap: "3"                                        # error: text, not a number
+
+watch:
+  - name: "Journal page"
+    url: "nature.com/ngeo/research-articles"     # error: no http(s)
+    rule: "Every Analysis article."
+    cap: 0                                          # error: non-positive cap
+
+people:
+  enabled: true
+  follow_authors:
+    - {name: "Someone", openalex_author_id: "5012345"}   # error: missing the A prefix
+
+conferences:
+  watch_list:
+    - {name: "Some conference", url: "ftp://example.org/conference"}   # error: not http(s)
+
+funding:
+  sources:
+    - {name: "Some funder", url: "example.org/funding"}   # error: no http(s)
+
+brief:
+  window: weekly                                    # error: not a window mode
+  week_starts: mon                                  # error: not a weekday name
+
+delivery:
+  method: smtp
+  to: ["not-an-email-address"]                      # errors: bad address, so no valid recipient

@@ -1,0 +1,26 @@
+# Personal data never belongs in this repository.
+# (The default workspace is ~/.research-brief/, outside the repo; these lines are a
+# safety net in case someone points WRB_HOME at the repository folder.)
+/profile.yaml
+/ledger/
+/runs/
+/setup/
+secrets.yaml
+*.secrets.yaml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build output
+/dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

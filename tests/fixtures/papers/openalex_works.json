@@ -1,0 +1,112 @@
+{
+  "_comment": "OpenAlex responses. by_doi: works returned by the doi: batch filter (DOIs not listed are 'not in OpenAlex'). search: results per discovery search, chosen by a quoted keyword in the query. sources: /sources?search= results.",
+  "by_doi": {
+    "10.1038/s41561-026-00001-1": {
+      "id": "https://openalex.org/W4000000001", "doi": "https://doi.org/10.1038/s41561-026-00001-1",
+      "type": "article", "cited_by_count": 2,
+      "abstract_inverted_index": {"OpenAlex": [0], "text": [1]},
+      "primary_topic": {"display_name": "Gas Flaring and Venting"},
+      "open_access": {"oa_url": null}
+    },
+    "10.1016/j.atmosenv.2026.000001": {
+      "id": "https://openalex.org/W4000000011", "doi": "https://doi.org/10.1016/J.ATMOSENV.2026.000001",
+      "type": "article", "cited_by_count": 0, "abstract_inverted_index": null,
+      "primary_topic": {"display_name": "Remote Sensing of Wetlands"},
+      "open_access": {"oa_url": "https://www.sciencedirect.com/science/article/pii/S1352231026000011"}
+    },
+    "10.1016/j.apenergy.2026.000001": {
+      "id": "https://openalex.org/W4000000021", "doi": "https://doi.org/10.1016/j.apenergy.2026.000001",
+      "type": "article", "cited_by_count": 0,
+      "abstract_inverted_index": {"Methane": [0], "emissions": [1], "constrain": [2], "storage": [3], "deployment.": [4]},
+      "primary_topic": {"display_name": "Energy storage systems"},
+      "open_access": {"oa_url": null}
+    },
+    "10.1016/j.apenergy.2026.000002": {
+      "id": "https://openalex.org/W4000000022", "doi": "https://doi.org/10.1016/j.apenergy.2026.000002",
+      "type": "article", "cited_by_count": 0, "abstract_inverted_index": null,
+      "primary_topic": null, "open_access": {"oa_url": null}
+    },
+    "10.1016/j.apenergy.2026.000003": {
+      "id": "https://openalex.org/W4000000023", "doi": "https://doi.org/10.1016/j.apenergy.2026.000003",
+      "type": "article", "cited_by_count": 1,
+      "abstract_inverted_index": {"A": [0], "different": [1], "abstract.": [2]},
+      "primary_topic": {"display_name": "Natural Gas Processing"},
+      "open_access": {"oa_url": null}
+    },
+    "10.1016/j.apenergy.2026.000004": {
+      "id": "https://openalex.org/W4000000024", "doi": "https://doi.org/10.1016/j.apenergy.2026.000004",
+      "type": "paratext", "cited_by_count": 0, "abstract_inverted_index": null,
+      "primary_topic": null, "open_access": {"oa_url": null}
+    },
+    "10.1016/j.apenergy.2026.000005": {
+      "id": "https://openalex.org/W4000000025", "doi": "https://doi.org/10.1016/j.apenergy.2026.000005",
+      "type": "erratum", "cited_by_count": 0, "abstract_inverted_index": null,
+      "primary_topic": null, "open_access": {"oa_url": null}
+    }
+  },
+  "search": {
+    "methane emissions": [
+      {"id": "https://openalex.org/W5000000001", "doi": "https://doi.org/10.1088/1748-9326/disc001",
+       "title": "Mapping methane emissions across gas basins", "publication_date": "2026-11-25", "type": "article",
+       "primary_location": {"landing_page_url": "https://doi.org/10.1088/1748-9326/disc001",
+         "source": {"display_name": "Environmental Research Letters", "issn_l": "1748-9326", "issn": ["1748-9326"],
+                    "type": "journal", "host_organization_name": "IOP Publishing"}},
+       "authorships": [{"author": {"display_name": "Dee One"}}, {"author": {"display_name": "Dee Two"}}],
+       "abstract_inverted_index": {"We": [0], "map": [1], "plumes.": [2]},
+       "primary_topic": {"display_name": "Atmospheric Methane Sources"}, "cited_by_count": 0,
+       "open_access": {"oa_url": "https://example.org/disc001.pdf"}},
+      {"id": "https://openalex.org/W5000000002", "doi": "https://doi.org/10.1038/s41561-026-00001-1",
+       "title": "Flaring signals in wetland methane budgets", "publication_date": "2026-11-24", "type": "article",
+       "primary_location": {"source": {"display_name": "Mirror record", "issn_l": null, "issn": null, "type": "journal"}},
+       "authorships": [], "abstract_inverted_index": null, "primary_topic": null, "cited_by_count": 0,
+       "open_access": {"oa_url": null}},
+      {"id": "https://openalex.org/W5000000004", "doi": "https://doi.org/10.1016/j.atmosenv.2026.999999",
+       "title": "Flaring reduction at gas plants", "publication_date": "2026-11-25", "type": "article",
+       "primary_location": {"source": {"display_name": "Atmospheric Environment", "issn_l": "1352-2310", "issn": ["1352-2310", "1873-2844"],
+                                       "type": "journal", "host_organization_name": "Elsevier BV"}},
+       "authorships": [], "abstract_inverted_index": null, "primary_topic": null, "cited_by_count": 0,
+       "open_access": {"oa_url": null}},
+      {"id": "https://openalex.org/W5000000005", "doi": "https://doi.org/10.5555/eco.5",
+       "title": "Unrelated forest ecology survey", "publication_date": "2026-11-25", "type": "article",
+       "primary_location": {"source": {"display_name": "Forest Journal", "issn_l": "1234-5679", "issn": ["1234-5679"],
+                                       "type": "journal", "host_organization_name": "Example Press"}},
+       "authorships": [{"author": {"display_name": "Fay Tree"}}],
+       "abstract_inverted_index": {"Birds": [0], "and": [1], "trees.": [2]},
+       "primary_topic": null, "cited_by_count": 0, "open_access": {"oa_url": null}}
+    ],
+    "wetland": [
+      {"id": "https://openalex.org/W5000000003", "doi": "https://doi.org/10.48550/arxiv.2611.00001",
+       "title": "Wetland water-level scenarios", "publication_date": "2026-11-26", "type": "preprint",
+       "primary_location": {"landing_page_url": "https://arxiv.org/abs/2611.00001",
+         "source": {"display_name": "arXiv (Cornell University)", "issn_l": null, "issn": null,
+                    "type": "repository", "host_organization_name": "Cornell University"}},
+       "authorships": [{"author": {"display_name": "Gus Hale"}}],
+       "abstract_inverted_index": {"Scenarios": [0], "of": [1], "inundation.": [2]},
+       "primary_topic": {"display_name": "Wetland Hydrology and Methane"}, "cited_by_count": 0,
+       "open_access": {"oa_url": "https://arxiv.org/pdf/2611.00001"}},
+      {"id": "https://openalex.org/W5000000001", "doi": "https://doi.org/10.1088/1748-9326/disc001",
+       "title": "Mapping methane emissions across gas basins", "publication_date": "2026-11-25", "type": "article",
+       "primary_location": {"source": {"display_name": "Environmental Research Letters", "issn_l": "1748-9326",
+                                       "issn": ["1748-9326"], "type": "journal", "host_organization_name": "IOP Publishing"}},
+       "authorships": [], "abstract_inverted_index": null, "primary_topic": null, "cited_by_count": 0,
+       "open_access": {"oa_url": null}},
+      {"id": "https://openalex.org/W5000000007", "doi": "https://doi.org/10.2139/ssrn.5000007",
+       "title": "Wetland drainage costs", "publication_date": "2026-11-24", "type": "preprint",
+       "primary_location": {"source": {"display_name": "SSRN Electronic Journal", "issn_l": "1556-5068",
+                                       "issn": ["1556-5068"], "type": "repository", "host_organization_name": "Elsevier BV"}},
+       "authorships": [{"author": {"display_name": "Hal Wu"}}],
+       "abstract_inverted_index": null, "primary_topic": null, "cited_by_count": 0,
+       "open_access": {"oa_url": null}}
+    ]
+  },
+  "sources": {
+    "Nature Geoscience": [
+      {"id": "https://openalex.org/S101", "display_name": "Nature Geoscience Reviews", "issn_l": "1111-1111",
+       "issn": ["1111-1111"], "host_organization_name": "Example Press", "works_count": 10, "type": "journal",
+       "homepage_url": null},
+      {"id": "https://openalex.org/S100", "display_name": "Nature Geoscience", "issn_l": "1752-0894",
+       "issn": ["1752-0894"], "host_organization_name": "Springer Nature", "works_count": 3000, "type": "journal",
+       "homepage_url": "https://www.nature.com/ngeo/"}
+    ]
+  }
+}

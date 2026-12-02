@@ -1,0 +1,99 @@
+{
+ "errorcode": 0,
+ "msg": "Webservice Succeeds",
+ "token": "x",
+ "data": {
+  "searchParams": {
+   "rows": 50
+  },
+  "hitCount": 60,
+  "startRecord": 0,
+  "oppHits": [
+   {
+    "id": "100001",
+    "number": "EX-FOA-0001",
+    "title": "Methane Emissions Monitoring Research &amp; Development",
+    "agencyCode": "DOE-EX",
+    "agency": "Example Office of Energy",
+    "openDate": "11/25/2026",
+    "closeDate": "12/10/2026",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100003",
+    "number": "EX-FOA-0003",
+    "title": "Closed Before The Window Ends",
+    "agencyCode": "NSF",
+    "agency": "U.S. National Science Foundation",
+    "openDate": "09/01/2026",
+    "closeDate": "11/20/2026",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100004",
+    "number": "PD-26-0004",
+    "title": "Chemical Process Systems",
+    "agencyCode": "NSF",
+    "agency": "U.S. National Science Foundation",
+    "openDate": "04/24/2026",
+    "closeDate": "",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100005",
+    "number": "RFA-EX-27-005",
+    "title": "Forecast: Drones for Safer Surveys of Methane Emissions",
+    "agencyCode": "HHS-EX",
+    "agency": "Example Health Agency",
+    "openDate": "07/22/2026",
+    "closeDate": "",
+    "oppStatus": "forecasted",
+    "docType": "forecast",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100006",
+    "number": "EX-FOA-0006",
+    "title": "Closes On The Last Day Of The Window",
+    "agencyCode": "DOE-EX",
+    "agency": "Example Office of Energy",
+    "openDate": "10/01/2026",
+    "closeDate": "11/29/2026",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100007",
+    "number": "EX-FOA-0007",
+    "title": "Closed The Day Before The Window End",
+    "agencyCode": "DOE-EX",
+    "agency": "Example Office of Energy",
+    "openDate": "10/01/2026",
+    "closeDate": "11/28/2026",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   }
+  ],
+  "errorMsgs": []
+ }
+}

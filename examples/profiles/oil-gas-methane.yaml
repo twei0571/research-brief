@@ -1,0 +1,201 @@
+# Weekly Research Brief profile (schema_version 1)
+# Example profile: a PhD student who studies methane emissions from oil and gas (fictional reader).
+# Drafted by the skill's Setup from a five-sentence description (no ORCID, no Google Scholar),
+# then tuned once with the suggestions from the first run's Run notes. Its first brief is in
+# examples/sample-brief/. Copy it to ~/.research-brief/profile.yaml to try it.
+# Field reference: references/profile-schema.md. Check this file with validate_profile.py after editing.
+# Secrets (OpenAlex API key, SMTP password, webhook URL, Zotero key) do NOT belong here; use secrets.yaml or environment variables.
+schema_version: 1
+
+reader:
+  name: "Example Reader (fictional)"   # used in the greeting line only
+  role: "PhD student (third year)"     # e.g. PhD student, postdoc, faculty, research staff
+  field: "environmental engineering (atmospheric methane measurement)"
+  country: "United States"             # used to judge funding eligibility
+  language: "en"                       # language of the brief: en, zh-CN, es, ...
+  summary: >-
+    I study methane emissions from oil and gas production. I use satellite and aircraft
+    observations to find large emitters (super-emitters and point sources) and to estimate
+    basin-wide emissions. I compare these measurement-based estimates with national greenhouse
+    gas inventories and reported data (such as the EPA Greenhouse Gas Reporting Program) to
+    inform methane regulation.
+  identity:                            # optional; enables "new papers citing your work"
+    orcid: ""                          # 0000-0000-0000-0000
+    openalex_author_id: ""             # A5xxxxxxxxx
+    google_scholar_url: ""
+    homepage: ""
+    works: []                          # DOIs of your own papers; used for citation tracking when
+                                       # OpenAlex has no author record for you
+
+# audience:                          # uncomment for a team brief
+#   type: team
+#   team_name: ""
+#   members:
+#     - {name: "", focus: "", keywords: []}
+
+topics:
+  core:                              # 2-4 topics; specific multi-word phrases work best
+    - name: "Oil and gas methane emissions"
+      keywords: ["methane emissions", "oil and gas production", "oil and gas methane",
+                 "natural gas leakage", "fugitive methane", "methane leak", "super-emitter",
+                 "methane point source", "flaring", "Permian Basin"]
+    - name: "Satellite and aircraft methane remote sensing (methods)"
+      keywords: ["TROPOMI", "Sentinel-5P", "GHGSat", "MethaneSAT", "Carbon Mapper", "AVIRIS-NG",
+                 "imaging spectrometer", "methane plume", "methane retrieval", "airborne methane",
+                 "methane detection"]
+    - name: "Basin-scale emission estimation and inversion (methods)"
+      keywords: ["atmospheric inversion", "methane inversion", "top-down estimate",
+                 "top-down emissions", "basin-wide emissions",
+                 "emission rate quantification", "Integrated Methane Inversion", "GEOS-Chem"]
+  adjacent:                          # 2-4 topics of secondary interest
+    - name: "Greenhouse gas inventories and reported data"
+      keywords: ["greenhouse gas inventory", "emission inventory", "emissions inventory",
+                 "Greenhouse Gas Reporting Program", "GHGRP", "bottom-up inventory",
+                 "measurement-based inventory", "OGMP 2.0", "inventory reconciliation",
+                 "UNFCCC reporting"]
+    - name: "Methane policy and regulation"
+      keywords: ["methane regulation", "methane fee", "Waste Emissions Charge",
+                 "leak detection and repair", "LDAR", "Global Methane Pledge", "methane intensity",
+                 "methane mitigation", "EU methane regulation"]
+    - name: "Other anthropogenic methane sources"
+      keywords: ["abandoned wells", "orphaned wells", "coal mine methane", "landfill methane",
+                 "natural gas distribution", "liquefied natural gas", "methane isotopes"]
+    # Generic method terms stay adjacent: as core keywords they pulled off-topic papers into discovery.
+    - name: "Methane budget and inverse modeling"
+      keywords: ["methane budget", "methane sources", "inverse modeling", "inverse modelling"]
+  exclude_keywords: ["rumen", "dairy cows", "beef cattle"]   # recurring false positives (livestock methane)
+
+papers:
+  groups:                            # one section per group, each with its own cap
+    - name: "Key journals"
+      cap: 6
+      journals:                      # issn filled by resolve_journals.py
+        - {name: "Environmental Science & Technology", issn: ["0013-936X", "1520-5851"]}
+        - {name: "Environmental Research Letters", issn: ["1748-9326"]}
+        - {name: "Atmospheric Chemistry and Physics", issn: ["1680-7316", "1680-7324"]}
+        - {name: "Atmospheric Measurement Techniques", issn: ["1867-1381", "1867-8548"]}
+        - {name: "Environmental Science & Technology Letters", issn: ["2328-8930"]}
+        - {name: "Geophysical Research Letters", issn: ["0094-8276", "1944-8007"]}
+        - {name: "Remote Sensing of Environment", issn: ["0034-4257", "1879-0704"]}
+        - {name: "Elementa: Science of the Anthropocene", issn: ["2325-1026"]}
+        - {name: "ACS ES&T Air", issn: ["2837-1402"]}
+    - name: "Field journals"
+      cap: 4
+      journals:
+        # JGR Atmospheres: only the current section ISSNs; 0148-0227 and 2156-2202 belong to
+        # the pre-2013 all-sections JGR.
+        - {name: "Journal of Geophysical Research: Atmospheres", issn: ["2169-897X", "2169-8996"]}
+        - {name: "Earth System Science Data", issn: ["1866-3508", "1866-3516"]}
+        - {name: "Atmospheric Environment", issn: ["1352-2310", "1873-2844"]}
+        - {name: "Nature Climate Change", issn: ["1758-678X", "1758-6798"]}
+        - {name: "Nature Communications", issn: ["2041-1723"], scored_only: true}
+        - {name: "Proceedings of the National Academy of Sciences", issn: ["0027-8424", "1091-6490"], scored_only: true}
+        - {name: "Science Advances", issn: ["2375-2548"], scored_only: true}
+        - {name: "Nature", issn: ["0028-0836", "1476-4687"], scored_only: true}
+        - {name: "Science", issn: ["0036-8075", "0193-4511", "1095-9203"], scored_only: true}
+  preprints:
+    enabled: true
+    cap: 2
+    servers: []                      # empty = any server (EGUsphere, EarthArXiv, ESS Open Archive, arXiv, ...)
+  discovery:
+    enabled: true                    # also search beyond the listed journals
+    cap: 3
+    openalex_topics: []              # OpenAlex topic ids (T...) from footprint.md: a keyword-free
+                                     # "topic feed" of new journal papers in these topics
+
+watch: []                            # pages whose matching items are always reported
+
+people:
+  enabled: false                     # no reader.identity, so no citation tracking
+  citations_of_my_work: false        # needs reader.identity
+  follow_authors: []                 # e.g. {name: "", openalex_author_id: "A..."}
+  cap: 5
+
+conferences:
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  include_student_items: true
+  watch_list:
+    - {name: "EGU General Assembly 2027 (EGU27)", url: "https://www.egu27.eu/", notes: "Vienna and online, 4-9 April 2027; atmospheric sciences (AS) sessions on greenhouse gases"}
+    - {name: "AGU Annual Meeting (AGU26 and later)", url: "", notes: "agu.org returned 403 to automated access during setup; find and check the official page by hand"}
+    - {name: "AMS Annual Meeting 2027", url: "", notes: "annual.ametsoc.org returned 403 to automated access during setup; includes the AMS Student Conference"}
+    - {name: "International Workshop on Greenhouse Gas Measurements from Space (IWGGMS)", url: "", notes: "annual; host and site change each year (IWGGMS-22: ECMWF with DLR, 29 June-2 July 2026, https://events.ecmwf.int/event/533/)"}
+    - {name: "Atmospheric Chemistry Gordon Research Conference 2027", url: "https://www.grc.org/atmospheric-chemistry-conference/2027/", notes: "Newry, Maine, 1-6 August 2027; Gordon Research Seminar 31 July-1 August 2027"}
+    - {name: "NOAA GML Global Monitoring Annual Conference (GMAC)", url: "https://gml.noaa.gov/gmac/", notes: "Boulder, Colorado; 2027 meeting not yet announced"}
+    - {name: "CanCH4 Symposium", url: "https://carleton.ca/canch4/", notes: "Carleton University, Ottawa; annual methane symposium; 2027 not yet announced"}
+    - {name: "EEMDL Annual Event (Energy Emissions Modeling and Data Lab)", url: "https://www.eemdl.utexas.edu/", notes: "UT Austin with Colorado State and Colorado School of Mines; oil and gas methane measurement; student posters"}
+
+funding:
+  enabled: true
+  cap: 3
+  remind_within_days: 45
+  eligibility: "Third-year PhD student at a US university (citizenship not stated); the advisor can be PI"
+  grants_gov:
+    enabled: true                    # US federal opportunities
+    keywords: ["methane", "greenhouse gas", "atmospheric chemistry", "satellite remote sensing",
+               "air quality monitoring", "natural gas"]
+  sources:
+    - {name: "NSF Geosciences Core Research (GEO Core, NSF 26-516; atmospheric sciences)", url: "https://www.nsf.gov/funding/opportunities/geo-core-geosciences-core-research-atmospheric-geospace-earth-ocean"}
+    - {name: "NASA Science Mission Directorate solicitations (ROSES, including FINESST)", url: "https://science.nasa.gov/researchers/sara/grant-solicitations"}
+    - {name: "DOE Methane Mitigation Technologies (Methane Emissions Reduction Program)", url: "https://www.energy.gov/fecm/methane-mitigation-technologies"}
+    - {name: "NOAA Climate Program Office, Atmospheric Chemistry, Carbon Cycle and Climate (AC4)", url: ""}   # cpo.noaa.gov returned 403 during setup
+
+policy:
+  enabled: true
+  cap: 3
+  sources:                           # organizations whose reports matter to you
+    - "US Environmental Protection Agency (GHG Inventory, GHGRP, oil and gas methane rules, Waste Emissions Charge)"
+    - "UNEP International Methane Emissions Observatory (IMEO, Methane Alert and Response System)"
+    - "International Energy Agency (Global Methane Tracker)"
+    - "Climate and Clean Air Coalition (Global Methane Pledge)"
+    - "European Commission (EU Methane Regulation)"
+
+opportunities:                       # for students, postdocs and early-career readers
+  enabled: true
+  cap: 4
+  remind_within_days: 45
+  kinds: [fellowships, internships, awards, summer_schools]
+  sources:                           # official pages checked every run
+    - {name: "DOE Office of Science Graduate Student Research (SCGSR) Program", url: "https://science.osti.gov/wdts/scgsr"}
+    - {name: "NASA OSTEM Internships", url: "https://www.nasa.gov/learning-resources/internship-programs/"}
+    - {name: "EDF Climate Corps (US fellows)", url: "https://business.edf.org/climate-corps/fellows/us/"}
+    - {name: "NSF NCAR Advanced Study Program Graduate Visitor Program", url: "https://edec.ucar.edu/advanced-study-program/graduate-visitor-program"}
+  search_terms: ["methane emissions PhD internship", "atmospheric science graduate fellowship",
+                 "greenhouse gas remote sensing summer school", "national laboratory graduate summer internship atmospheric"]
+
+brief:
+  title: "Weekly Research Brief"
+  # window: previous_week            # optional; when not set it follows schedule.cadence (daily ->
+                                     # last_n_days with days: 1, weekly -> previous_week, biweekly ->
+                                     # previous_two_weeks, monthly -> previous_month). Set it only to
+                                     # override: previous_week | previous_two_weeks | previous_month | last_n_days
+  # days: 7                          # only used with last_n_days
+  week_starts: monday
+  timezone: "America/New_York"
+  length_words: [800, 2000]
+  at_a_glance_bullets: 5
+  verification: standard             # strict (open every paper's page) | standard (report from a complete record)
+  translate_labels: false            # true: section headings and field labels in reader.language
+
+delivery:
+  method: file                       # auto | gmail | smtp | webhook | file
+  to: []                             # recipient addresses; setup proposes your AI account's email
+                                     # (when known) and writes it here only after you confirm it
+  subject: "{title} | {start} to {end}"
+  format: html                       # html (with a plain-text alternative) | text
+  body: full                         # full | glance (short body, full brief attached)
+  attach_references: false          # true: attach references.ris and references.bib (Zotero)
+  webhook:
+    kind: generic                    # slack | discord | teams | feishu | wecom | generic
+                                     # (the URL goes in secrets.yaml or WRB_WEBHOOK_URL)
+
+schedule:                            # when the brief runs; setup asks "How often, and when?"
+  cadence: weekly                    # daily | weekly | biweekly | monthly
+  day: monday                        # weekly/biweekly: a weekday; monthly: 1-28 or "first monday";
+                                     # daily: ignored
+  time: "07:30"                      # local time, HH:MM (keep the quotes)
+  timezone: "America/New_York"       # time zone of `time`; defaults to brief.timezone
+
+services:
+  contact_email: ""                  # optional; sent to Crossref/OpenAlex for faster access

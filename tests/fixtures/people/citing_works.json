@@ -1,0 +1,125 @@
+{
+ "results": [
+  {
+   "id": "https://openalex.org/W9000000001",
+   "doi": "https://doi.org/10.1016/j.enpol.2026.900001",
+   "display_name": "A citing paper that cites two of the reader's works",
+   "publication_date": "2026-11-25",
+   "type": "article",
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.1016/j.enpol.2026.900001",
+    "source": {
+     "id": "https://openalex.org/S9000000010",
+     "display_name": "Energy Policy",
+     "type": "journal"
+    }
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5200000001",
+      "display_name": "Robin Diaz"
+     },
+     "raw_author_name": "Robin Diaz"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5200000002",
+      "display_name": "Kim Okafor"
+     },
+     "raw_author_name": "Kim Okafor"
+    }
+   ],
+   "abstract_inverted_index": {
+    "We": [
+     0
+    ],
+    "use": [
+     1
+    ],
+    "flaring": [
+     2
+    ],
+    "intensity": [
+     3
+    ],
+    "data.": [
+     4
+    ]
+   },
+   "referenced_works": [
+    "https://openalex.org/W1000000001",
+    "https://openalex.org/W1000000075",
+    "https://openalex.org/W5555555555"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W9000000002",
+   "doi": "https://doi.org/10.1016/j.enpol.2026.900002",
+   "display_name": "The reader's own new paper citing an older one",
+   "publication_date": "2026-11-27",
+   "type": "article",
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.1016/j.enpol.2026.900002",
+    "source": {
+     "id": "https://openalex.org/S9000000010",
+     "display_name": "Energy Policy",
+     "type": "journal"
+    }
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5200000001",
+      "display_name": "Robin Diaz"
+     },
+     "raw_author_name": "Robin Diaz"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5000000001",
+      "display_name": "Alex Rivera"
+     },
+     "raw_author_name": "Alex Rivera"
+    }
+   ],
+   "abstract_inverted_index": null,
+   "referenced_works": [
+    "https://openalex.org/W1000000110"
+   ]
+  },
+  {
+   "id": "https://openalex.org/W9000000003",
+   "doi": null,
+   "display_name": "A third citing paper",
+   "publication_date": "2026-11-23",
+   "type": "article",
+   "primary_location": {
+    "landing_page_url": null,
+    "source": {
+     "id": "https://openalex.org/S9000000010",
+     "display_name": "Energy Policy",
+     "type": "journal"
+    }
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5200000002",
+      "display_name": "Kim Okafor"
+     },
+     "raw_author_name": "Kim Okafor"
+    }
+   ],
+   "abstract_inverted_index": null,
+   "referenced_works": [
+    "https://openalex.org/W1000000002"
+   ]
+  }
+ ]
+}

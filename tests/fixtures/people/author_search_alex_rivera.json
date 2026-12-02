@@ -1,0 +1,232 @@
+{
+ "meta": {
+  "count": 3,
+  "page": 1,
+  "per_page": 100,
+  "cost_usd": 0.001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/A5000000001",
+   "display_name": "Alex Rivera",
+   "display_name_alternatives": [
+    "A. Rivera",
+    "Alex M. Rivera"
+   ],
+   "orcid": "https://orcid.org/0000-0002-1825-0097",
+   "works_count": 120,
+   "cited_by_count": 1200,
+   "summary_stats": {
+    "2yr_mean_citedness": 2.5,
+    "h_index": 20,
+    "i10_index": 30
+   },
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I9000000001",
+     "ror": null,
+     "display_name": "University of Example",
+     "country_code": "US",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I9000000001"
+     ]
+    }
+   ],
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I9000000001",
+      "ror": null,
+      "display_name": "University of Example",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9000000001"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I9000000003",
+      "ror": null,
+      "display_name": "Old College",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9000000003"
+      ]
+     },
+     "years": [
+      2019,
+      2018
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "id": "https://openalex.org/T9000000001",
+     "display_name": "Wetland Methane Fluxes and Hydrology",
+     "subfield": {
+      "id": "https://openalex.org/subfields/1",
+      "display_name": "Global and Planetary Change"
+     },
+     "field": {
+      "id": "https://openalex.org/fields/1",
+      "display_name": "Environmental Science"
+     },
+     "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+     },
+     "count": 30
+    },
+    {
+     "id": "https://openalex.org/T9000000002",
+     "display_name": "Satellite Remote Sensing of Methane Emissions",
+     "subfield": {
+      "id": "https://openalex.org/subfields/1",
+      "display_name": "Atmospheric Science"
+     },
+     "field": {
+      "id": "https://openalex.org/fields/1",
+      "display_name": "Earth and Planetary Sciences"
+     },
+     "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+     },
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": "https://openalex.org/A5000000002",
+   "display_name": "Alex Rivera",
+   "display_name_alternatives": [],
+   "orcid": null,
+   "works_count": 3,
+   "cited_by_count": 30,
+   "summary_stats": {
+    "2yr_mean_citedness": 2.5,
+    "h_index": 1,
+    "i10_index": 0
+   },
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I9000000001",
+     "ror": null,
+     "display_name": "University of Example",
+     "country_code": "US",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I9000000001"
+     ]
+    }
+   ],
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I9000000001",
+      "ror": null,
+      "display_name": "University of Example",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9000000001"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "id": "https://openalex.org/T9000000001",
+     "display_name": "Wetland Methane Fluxes and Hydrology",
+     "subfield": {
+      "id": "https://openalex.org/subfields/1",
+      "display_name": "Global and Planetary Change"
+     },
+     "field": {
+      "id": "https://openalex.org/fields/1",
+      "display_name": "Environmental Science"
+     },
+     "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+     },
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "https://openalex.org/A5000000003",
+   "display_name": "Alex J. Rivera",
+   "display_name_alternatives": [],
+   "orcid": null,
+   "works_count": 40,
+   "cited_by_count": 400,
+   "summary_stats": {
+    "2yr_mean_citedness": 2.5,
+    "h_index": 6,
+    "i10_index": 10
+   },
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I9000000002",
+     "ror": null,
+     "display_name": "Other Institute of Technology",
+     "country_code": "US",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I9000000002"
+     ]
+    }
+   ],
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I9000000002",
+      "ror": null,
+      "display_name": "Other Institute of Technology",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9000000002"
+      ]
+     },
+     "years": [
+      2026,
+      2025
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "id": "https://openalex.org/T9000000009",
+     "display_name": "Plasma Physics",
+     "subfield": {
+      "id": "https://openalex.org/subfields/1",
+      "display_name": "Nuclear and High Energy Physics"
+     },
+     "field": {
+      "id": "https://openalex.org/fields/1",
+      "display_name": "Physics and Astronomy"
+     },
+     "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+     },
+     "count": 30
+    }
+   ]
+  }
+ ]
+}

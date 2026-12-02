@@ -1,0 +1,57 @@
+{
+ "errorcode": 0,
+ "msg": "Webservice Succeeds",
+ "token": "x",
+ "data": {
+  "searchParams": {
+   "rows": 50
+  },
+  "hitCount": 3,
+  "startRecord": 0,
+  "oppHits": [
+   {
+    "id": "100002",
+    "number": "EX-FOA-0002",
+    "title": "Flood Resilience Modernization Program",
+    "agencyCode": "DOE-EX",
+    "agency": "Example Office of Energy",
+    "openDate": "08/07/2026",
+    "closeDate": "01/15/2027",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100001",
+    "number": "EX-FOA-0001",
+    "title": "Methane Emissions Monitoring Research &amp; Development",
+    "agencyCode": "DOE-EX",
+    "agency": "Example Office of Energy",
+    "openDate": "11/25/2026",
+    "closeDate": "12/10/2026",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   },
+   {
+    "id": "100008",
+    "number": "EX-FOA-0008",
+    "title": "Levee and Flood Resilience Workforce",
+    "agencyCode": "DOL-EX",
+    "agency": "Example Labor Agency",
+    "openDate": "11/23/2026",
+    "closeDate": "03/01/2027",
+    "oppStatus": "posted",
+    "docType": "synopsis",
+    "cfdaList": [
+     "81.000"
+    ]
+   }
+  ],
+  "errorMsgs": []
+ }
+}
