@@ -40,7 +40,9 @@ bilingual one, are [below](#sample-briefs-from-five-fields).</sub>
 
 Real briefs for the week of 23 to 29 November 2026. Each was compiled by the skill for a
 fictional reader set up from a five-sentence description. Open the one nearest to your field:
-the sections are the same, filled with what that field publishes and announces.
+the sections are the same, filled with what that field publishes and announces. Each sample
+folder also holds the run's log and the full screening list, so you can see what was checked
+and what was left out.
 
 | Field | Reader (fictional) | One item from that week | Open |
 |---|---|---|---|

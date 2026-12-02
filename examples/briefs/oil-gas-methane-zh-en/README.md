@@ -24,3 +24,5 @@ HTML and text files were rendered again; nothing else in the brief was changed.
 - [brief.md](brief.md) · [brief.html](brief.html) · [brief.txt](brief.txt) ·
   [brief_glance.html](brief_glance.html) / [brief_glance.txt](brief_glance.txt)
 - [screenshot.png](screenshot.png): the top of the HTML as an email client shows it
+- [../oil-gas-methane/run/](../oil-gas-methane/run/): the log and screening list of the English
+  run this brief was written from

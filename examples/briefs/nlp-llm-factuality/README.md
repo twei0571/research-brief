@@ -25,6 +25,9 @@ HTML and text files were rendered again; nothing else in the brief was changed.
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`
 - [brief.txt](brief.txt): the plain-text alternative
+- [run/run_log.md](run/run_log.md): the run log (scripts run, pages opened, pages that blocked
+  access), and [run/papers_screening.md](run/papers_screening.md): every paper in the window as
+  the agent screened it (abstract excerpts removed; local paths replaced by `<workspace>`)
 - [brief_glance.html](brief_glance.html) / [brief_glance.txt](brief_glance.txt): the short
   body used by `delivery.body: glance`
 - [screenshot.png](screenshot.png): the top of the HTML as an email client shows it

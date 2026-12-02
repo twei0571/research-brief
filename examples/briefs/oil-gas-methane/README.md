@@ -22,6 +22,9 @@ abstract for clarity, and the title line was set to the skill's default title, "
 - [brief.md](brief.md): the Markdown source the agent wrote
 - [brief.html](brief.html): the email body produced by `render_brief.py`
 - [brief.txt](brief.txt): the plain-text alternative
+- [run/run_log.md](run/run_log.md): the run log (scripts run, pages opened, pages that blocked
+  access), and [run/papers_screening.md](run/papers_screening.md): every paper in the window as
+  the agent screened it (abstract excerpts removed; local paths replaced by `<workspace>`)
 - [brief_glance.html](brief_glance.html) / [brief_glance.txt](brief_glance.txt): the short
   body used by `delivery.body: glance` (the full brief goes as an attachment)
 - [screenshot.png](screenshot.png) / [screenshot-full.png](screenshot-full.png): the top and
